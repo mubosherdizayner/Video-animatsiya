@@ -1,0 +1,107 @@
+[
+ {
+  "check": "format mp4/h264/yuv420p/1080x1920/30fps/aac",
+  "pass": true,
+  "detail": "h264 yuv420p 1080x1920 30/1 aac 48000Hz"
+ },
+ {
+  "check": "video duration == processed voice track",
+  "pass": true,
+  "detail": "video 64.367s (1931 frames), audio 64.367s, processed voice 64.367s"
+ },
+ {
+  "check": "voice-over leading silence <= 0.3 s (trim rule)",
+  "pass": true,
+  "detail": "first sound at 0.075s, trim applied 0.0s"
+ },
+ {
+  "check": "1.8 s silence inserted; scene 5 fills exactly the gap",
+  "pass": true,
+  "detail": "gap 11.300-13.100s (1.800s, peak 0.0e+00); scene 5 frames 339-392 (54 frames)"
+ },
+ {
+  "check": "1.8 s silence inserted; scene 20 fills exactly the gap",
+  "pass": true,
+  "detail": "gap 55.067-56.867s (1.800s, peak 0.0e+00); scene 20 frames 1652-1705 (54 frames)"
+ },
+ {
+  "check": "scene changes on the first word of each sentence (<= 1 frame)",
+  "pass": true,
+  "detail": "max offset 0.95 frames"
+ },
+ {
+  "check": "each subtitle word appears when spoken (<= 1 frame)",
+  "pass": true,
+  "detail": "max offset 0.50 frames over 102 words"
+ },
+ {
+  "check": "no subtitle during sound-only scenes",
+  "pass": true,
+  "detail": "words overlapping gaps: []"
+ },
+ {
+  "check": "frame 0.0 s shows k01 + moving beams/rain + hook text",
+  "pass": true,
+  "detail": "mse vs k01 0.0009, hook white pixels 0.293, motion f0->f3 0.0126"
+ },
+ {
+  "check": "lightning at 0.4 s: 2 white frames then k01_flash ~0.15 s",
+  "pass": true,
+  "detail": "white frames 12,13 mean 1.00,0.92; k01_flash on frames [14, 15, 16, 17, 18] (0.167s, from 0.467s)"
+ },
+ {
+  "check": "cut to k13b exactly on «Faqat",
+  "pass": true,
+  "detail": "word onset 34.180s = frame 1025.40; cut at frame 1025"
+ },
+ {
+  "check": "cut to k15b exactly on «Yo'q.",
+  "pass": true,
+  "detail": "word onset 41.050s = frame 1231.49; cut at frame 1231"
+ },
+ {
+  "check": "voice clearly audible over sfx",
+  "pass": true,
+  "detail": "voice speech RMS is >= 15.8 dB above sfx under every spoken scene; final -15.2 LUFS, true peak -1.5 dBFS"
+ },
+ {
+  "check": "audio/video sync (final audio vs master)",
+  "pass": true,
+  "detail": "offset 0.0 ms"
+ },
+ {
+  "check": "no subtitle outside the frame (safe zone x 120-960, y < 1500)",
+  "pass": true,
+  "detail": "union of subtitle glyph boxes x 146-932, y 1272-1407"
+ },
+ {
+  "check": "scene 16: paper plane appears on jo'nating at the radio antenna",
+  "pass": true,
+  "detail": "word onset frame 1380.60, plane appears frame 1381 at antenna (176,724); changed px before 0.000 / on the word 0.047, yellow-outline px 0.020"
+ },
+ {
+  "check": "scene 23: click exactly on Davomi, 'Davomi bor' visible to the end",
+  "pass": true,
+  "detail": "Davomi onset 62.471s = frame 1874.14; scene 23 + click at frame 1874; last frame text px 0.258, background black"
+ },
+ {
+  "check": "t=1.62s: spoken 'Sardorni' -> scene 1 + subtitle 'Sardorni'",
+  "pass": true,
+  "detail": "expected scene 1; subtitle band diff vs reference 0.0105"
+ },
+ {
+  "check": "t=17.77s: spoken '«Qochdik!»' -> scene 7 + subtitle 'Qochdik!'",
+  "pass": true,
+  "detail": "expected scene 7; subtitle band diff vs reference 0.0067"
+ },
+ {
+  "check": "t=28.70s: spoken 'yigirma' -> scene 11 + subtitle 'yigirma'",
+  "pass": true,
+  "detail": "expected scene 11; subtitle band diff vs reference 0.0081"
+ },
+ {
+  "check": "t=59.46s: spoken 'tirik.' -> scene 21 + subtitle 'tirik'",
+  "pass": true,
+  "detail": "expected scene 21; subtitle band diff vs reference 0.0084"
+ }
+]
