@@ -1,0 +1,63 @@
+# Episode 4 «Teskari dunyo» — scene list (script text is the subtitle source).
+# (id, role, frame_id, text)
+SCENES = [
+    ("1a", "hook", "1a", "Bu qiz taxtaga tegmadi."),
+    ("1b", "hook", "1b", "Taxta o'zi ag'darildi."),
+    ("1c", "hook", "1c", "Nega?"),
+    ("2a", "body", "2a", "Bir soat oldin Yetti umrida"),
+    ("2b", "body", "2b", "birinchi marta vafli yedi."),
+    ("2c", "body", "2c", "Doniyor hayron qoldi:"),
+    ("2d", "body", "2d", "«Uchtasini bir o'zi yedi-ya!»"),
+    ("3a", "body", "3a", "Keyin Yetti devordagi suratni ko'rdi"),
+    ("3b", "body", "3b", "va barmog'ini Sardorga qo'ydi."),
+    ("4", "body", "4", "Mubosher so'radi: «Uni taniysanmi? U qayerda?»"),
+    ("5a", "re_hook", "1b", "Shu yerda hammasi teskari bo'ldi."),
+    ("5b", "body", "5b", "Yetti Sardorning figurasini"),
+    ("5c", "body", "5c", "taxtaning qora tomoniga qo'ydi:"),
+    ("5d", "body", "5d", "«Teskari dunyo.»"),
+    ("6a", "body", "6a", "Doniyor so'radi: «U qayerda o'zi?"),
+    ("6b", "body", "6b", "Xaritada bormi?»"),
+    ("7a", "body", "7a", "Yetti javob bermadi."),
+    ("7b", "body", "7b", "U ratsiyaga tikildi, burnidan qon tomdi."),
+    ("8a", "body", "8a", ""),
+    ("8b", "body", "8b", ""),
+    ("9a", "body", "9a", "Bu Sardorning ovozi edi."),
+    ("9b", "body", "9b", "Onasining allasini xirgoyi qilardi."),
+    ("10", "body", "10", "Mubosher qichqirdi: «Sardor!»"),
+    ("11a", "payoff", "11a", "Sardor tirik."),
+    ("11b", "payoff", "11b", "Faqat bu dunyoda emas."),
+    ("11c", "cta", "11c", "Buni qo'rqinchli narsalarni yoqtiradigan do'stingizga jo'nating."),
+    ("11d", "cta", "11a", "Davomi bor — obuna bo'ling."),
+]
+
+# Frames arrived with Flow names, not scene ids; mapped by content.
+FRAME_FILES = {
+    "1a": "Girl_staring_at_levitating_board_fdc51b63.jpg",
+    "1b": "Game_board_flipping_in_air_03c73317.jpg",
+    "1c": "Girl_in_basement_at_night_33ffe465.jpg",
+    "2a": "Girl_holding_waffle_in_kitchen_c62dbf80.jpg",
+    "2b": "Girl_eating_waffle_in_kitchen_510ab560.jpg",
+    "2c": "Boy_looking_at_empty_plate_14fd9e1d.jpg",
+    "2d": "Boy_pointing_at_girl_c3d9ae94.jpg",
+    "3a": "Girl_studying_photo_in_basement_bb723278.jpg",
+    "3b": "Girl_touching_framed_photo_2d46fc0f.jpg",
+    "4": "Boy_holding_walkie-talkie_in_bas#U2026_c77190f2.jpg",
+    "5b": "Girl_picking_up_wooden_figure_418de3e4.jpg",
+    "5c": "Girl_placing_wooden_figure_2ec4899d.jpg",
+    "5d": "Girl_kneeling_in_basement_room_5f3ea8ed.jpg",
+    "6a": "Boy_scratching_head_at_globe_6c989e5a.jpg",
+    "6b": "Boy_spinning_globe_6253f343.jpg",
+    "7a": "Girl_standing_in_basement_interior_429f283f.jpg",
+    "7b": "Girl_staring_at_walkie_talkie_9bedb541.jpg",
+    "8a": "Three_children_staring_at_walkie#U2026_3eaa6e70.jpg",
+    "8b": "Walkie-talkie_on_table_in_basement_a904b5b9.jpg",
+    "9a": "Boy_crying_in_basement_6459d4d1.jpg",
+    "9b": "Boy_listening_to_walkie-talkie_0d6198c0.jpg",
+    "10": "Boy_holding_walkie-talkie_indoors_484a49b8.jpg",
+    "11a": "Wooden_game_board_in_basement_fb7a94fd.jpg",
+    "11b": "Empty_basement_with_creeping_roots_47cea3bd.jpg",
+    "11c": "Boy_holding_walkie-talkie_95a283d4.jpg",
+}
+
+GAP = 3.6          # sound-only gap for 8a + 8b
+CUT_AFTER = "tomdi"  # narration is cut right after this word

@@ -1,0 +1,63 @@
+{
+ "format": {
+  "pass": true,
+  "info": "h264 1080x1920 yuv420p 30/1 / aac 48000 Hz"
+ },
+ "duration": {
+  "pass": true,
+  "info": "target 58.588 s, video 58.600 s (1758 frames), audio 58.588 s"
+ },
+ "sync_offset": {
+  "pass": true,
+  "info": "scene max 16.7 ms, subtitle max 16.7 ms (1 frame = 33.3 ms)"
+ },
+ "frames_4_timestamps": {
+  "pass": true,
+  "info": [
+   "1a f20 t=0.67s word «taxtaga»",
+   "4 f560 t=18.67s word «taniysanmi?»",
+   "7b f1079 t=35.97s word «burnidan»",
+   "11c f1629 t=54.30s word «yoqtiradigan»"
+  ]
+ },
+ "frame0_hook": {
+  "pass": true,
+  "info": "frame0→1 mean diff 10.35, hook-text cream pixels 19.9% of text box"
+ },
+ "motion_every_scene": {
+  "pass": true,
+  "info": "static scenes: []"
+ },
+ "gap_8a_8b": {
+  "pass": true,
+  "info": "voice -73.9 dBFS, subtitles [], lullaby -32.2 dBFS, energy in 300-3000 Hz 99.9%"
+ },
+ "lullaby_levels": {
+  "pass": true,
+  "info": "9a lullaby vs voice -24.0 dB, after 9b -240.0 dBFS"
+ },
+ "voice_over_sfx": {
+  "pass": true,
+  "info": "worst voice-to-rest margin 8.4 dB at 27.75 s"
+ },
+ "crackle_cut_scene10": {
+  "pass": true,
+  "info": "crackle before -54.0 dBFS, after -240.0 dBFS (cut at 48.055 s)"
+ },
+ "one_click_at_davomi": {
+  "pass": true,
+  "info": "click events 1, click at 56.570 s, «Davomi» onset 56.570 s (energy onset 56.570 s)"
+ },
+ "text_safe_zone": {
+  "pass": true,
+  "info": "99 text items, x 203-874, y 257-1450 (allowed x 60-960, y 220-1540); outside: []"
+ },
+ "cta_icons": {
+  "pass": true,
+  "info": "plane cream pixels at «do'stingizga»/«jo'nating»: [10902, 11739]; «Davomi bor» text coverage ['14.4%', '14.5%']"
+ },
+ "last_frame_board": {
+  "pass": true,
+  "info": "correlation with frame 11a (board area) 0.971"
+ }
+}
