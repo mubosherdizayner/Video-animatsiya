@@ -1,0 +1,56 @@
+{
+ "sfx_trims": {
+  "rumble": {
+   "voiced": true,
+   "speech_band_margin_db": 17.1,
+   "full_band_margin_db": -0.7,
+   "sub_bass_share_under_speech": 0.984,
+   "trim_db": 0.0
+  },
+  "impact": {
+   "voiced": true,
+   "speech_band_margin_db": 17.2,
+   "full_band_margin_db": -1.5,
+   "sub_bass_share_under_speech": 0.986,
+   "trim_db": 0.0
+  },
+  "impact_click": {
+   "voiced": false,
+   "speech_band_margin_db": null,
+   "full_band_margin_db": null,
+   "sub_bass_share_under_speech": null,
+   "trim_db": 0.0
+  },
+  "boom": {
+   "voiced": true,
+   "speech_band_margin_db": 22.2,
+   "full_band_margin_db": -3.9,
+   "sub_bass_share_under_speech": 0.998,
+   "trim_db": 0.0
+  }
+ },
+ "loudnorm_pass1": {
+  "input_i": "-14.39",
+  "input_tp": "-1.58",
+  "input_lra": "4.00",
+  "input_thresh": "-24.83",
+  "output_i": "-14.23",
+  "output_tp": "-2.00",
+  "output_lra": "3.70",
+  "output_thresh": "-24.65",
+  "normalization_type": "dynamic",
+  "target_offset": "0.23"
+ },
+ "loudnorm_pass2": {
+  "input_i": "-14.39",
+  "input_tp": "-1.58",
+  "input_lra": "4.00",
+  "input_thresh": "-24.83",
+  "output_i": "-14.03",
+  "output_tp": "-2.00",
+  "output_lra": "3.50",
+  "output_thresh": "-24.45",
+  "normalization_type": "dynamic",
+  "target_offset": "0.03"
+ }
+}
