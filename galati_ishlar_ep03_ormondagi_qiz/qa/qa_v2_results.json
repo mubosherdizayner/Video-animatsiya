@@ -1,0 +1,82 @@
+[
+ {
+  "check": "1080x1920, 30 fps, h264/yuv420p + aac, duration 64.37 s",
+  "pass": true,
+  "detail": "1080x1920 30/1 1931 frames, container 64.367s"
+ },
+ {
+  "check": "audio unchanged (bit-identical AAC stream vs v1)",
+  "pass": true,
+  "detail": "v1 3b8dbc72996e / v2 3b8dbc72996e"
+ },
+ {
+  "check": "every unchanged shot is unchanged (decoded; differences = encoder noise only)",
+  "pass": true,
+  "detail": "1453 unchanged frames, min PSNR vs v1 44.7 dB, identical frames 1230"
+ },
+ {
+  "check": "fix 1: shot 32.60-34.17 s replaced exactly (frames 978-1024)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 977/978 = 45.0/15.3 dB, 1024/1025 = 15.3/15.0 dB"
+ },
+ {
+  "check": "fix 2: shot 34.17-36.33 s replaced exactly (frames 1025-1089)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 1024/1025 = 15.3/15.0 dB, 1089/1090 = 15.0/inf dB"
+ },
+ {
+  "check": "fix 3: shot 46.80-49.70 s replaced exactly (frames 1404-1490)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 1403/1404 = 46.7/15.9 dB, 1490/1491 = 16.4/inf dB"
+ },
+ {
+  "check": "fix 4: shot 55.07-56.87 s replaced exactly (frames 1652-1705)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 1651/1652 = 47.4/19.4 dB, 1705/1706 = 14.4/13.9 dB"
+ },
+ {
+  "check": "fix 5: shot 56.87-60.17 s replaced exactly (frames 1706-1804)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 1705/1706 = 14.4/13.9 dB, 1804/1805 = 14.2/15.6 dB"
+ },
+ {
+  "check": "fix 6: shot 60.17-62.47 s replaced exactly (frames 1805-1873)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 1804/1805 = 14.2/15.6 dB, 1873/1874 = 15.9/16.7 dB"
+ },
+ {
+  "check": "fix 7: shot 62.47-63.30 s replaced exactly (frames 1874-1898)",
+  "pass": true,
+  "detail": "PSNR vs v1 at frames 1873/1874 = 15.9/16.7 dB, 1898/1899 = 23.5/25.3 dB"
+ },
+ {
+  "check": "unchanged shots render pixel-identical to v1 (raw renderer output)",
+  "pass": true,
+  "detail": "73 sampled frames across all unchanged shots, differing: []"
+ },
+ {
+  "check": "every subtitle word still appears exactly when spoken (Davomi/bor hidden by fix 8)",
+  "pass": true,
+  "detail": "100 words, max offset 0.50 frames, problems []"
+ },
+ {
+  "check": "no subtitle during sound-only scenes",
+  "pass": true,
+  "detail": "[]"
+ },
+ {
+  "check": "fix 8: title 'Davomi bor' kept, word subtitles Davomi/bor hidden, 'obuna boʻling' on the black end card",
+  "pass": true,
+  "detail": "end-card frame 1905: subtitle band max 1.00, background mean 0.000; hidden: Davomi, bor"
+ },
+ {
+  "check": "fix 4: flash at 55.07 s, first sparks on the same frame, aligned with the electric crackle",
+  "pass": true,
+  "detail": "frame 1652 mean 0.94 (flash), frame 1653 @55.10s mean 0.83; orange spark px near phone base 0.011; crackle onset 55.065s vs first spark frame 55.067s"
+ },
+ {
+  "check": "fix 4: existing electric sound used (no new sound added)",
+  "pass": true,
+  "detail": "crackle + receiver thud from the v1 mix, audio stream copied"
+ }
+]

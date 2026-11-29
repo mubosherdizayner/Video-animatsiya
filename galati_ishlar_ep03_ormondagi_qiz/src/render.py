@@ -56,24 +56,94 @@ def src(name):
     return _IMG[name]
 
 class Cam:
-    def __init__(self, z, cx, cy, rot=0.0, dx=0.0, dy=0.0):
+    def __init__(self, z, cx, cy, rot=0.0, dx=0.0, dy=0.0, sw=SRC_W, sh=SRC_H):
+        self.sw, self.sh = sw, sh
         th = math.radians(rot); hwx = (W / 2 * abs(math.cos(th)) + H / 2 * abs(math.sin(th)) + abs(dx)) / W
         hwy = (W / 2 * abs(math.sin(th)) + H / 2 * abs(math.cos(th)) + abs(dy)) / H
         z = max(z, 2 * hwx + 0.002, 2 * hwy + 0.002)
         cx = clamp(cx, hwx / z, 1 - hwx / z); cy = clamp(cy, hwy / z, 1 - hwy / z)
         self.z, self.cx, self.cy = z, cx, cy
-        k = SRC_W / (W * z); c, s = math.cos(th), math.sin(th)
+        k = sw / (W * z); c, s = math.cos(th), math.sin(th)
         a, b, d, e = k * c, -k * s, k * s, k * c
-        cc = cx * SRC_W - (a * W / 2 + b * H / 2) - (a * dx + b * dy)
-        ff = cy * SRC_H - (d * W / 2 + e * H / 2) - (d * dx + e * dy)
+        cc = cx * sw - (a * W / 2 + b * H / 2) - (a * dx + b * dy)
+        ff = cy * sh - (d * W / 2 + e * H / 2) - (d * dx + e * dy)
         self.aff = (a, b, cc, d, e, ff)
         self.inv = np.linalg.inv(np.array([[a, b], [d, e]]))
         self.scale = W * z  # screen px per source-normalized unit
     def fwd(self, u, v):  # source-normalized -> screen px
         a, b, cc, d, e, ff = self.aff
-        p = self.inv @ np.array([u * SRC_W - cc, v * SRC_H - ff]); return float(p[0]), float(p[1])
+        p = self.inv @ np.array([u * self.sw - cc, v * self.sh - ff]); return float(p[0]), float(p[1])
     def render(self, name):
-        return np.asarray(src(name).transform((W, H), Image.Transform.AFFINE, self.aff, resample=Image.Resampling.BICUBIC), dtype=np.float32) / 255.0
+        if self.sw != SRC_W: return self.render_pil(src_hi(name))
+        return self.render_pil(src(name))
+    def render_pil(self, im):
+        return np.asarray(im.transform((W, H), Image.Transform.AFFINE, self.aff, resample=Image.Resampling.BICUBIC), dtype=np.float32) / 255.0
+
+# ---------------------------------------------------------------- v2 continuity fixes
+# Crops were given on the rendered 1080x1920 frame of each source shot; they are mapped to source-normalized
+# coordinates through that shot's camera at its middle frame (src/cropmap.py -> build/fix_crops.json).
+HI_W, HI_H = 2700, 4800           # hi-res upscale for tight crops (single LANCZOS pass from the 756x1344 original)
+FIX_CROP = {1: ("k15a", (0.0361, 0.3261, 0.5580, 0.8479)),   # fix 1: Mubosher + Doniyor
+            2: ("k12", (0.0000, 0.3680, 0.4800, 0.8480)),    # fix 2: Yetti smiling (narrowed from 0.5306 wide: Mubosher's knee starts at x=0.489)
+            3: ("k17g", (0.0435, 0.3067, 0.5897, 0.8529)),   # fix 3: carpet, lamp, ringing phone (graded)
+            4: ("k18", (0.3702, 0.3337, 0.9449, 0.9084)),    # fix 4: hand + handset + cord + phone base
+            5: ("k19", (0.1353, 0.0957, 0.8247, 0.7850)),    # fix 5: mother's face, tighter
+            6: ("k22", (0.1934, 0.1804, 0.6804, 0.6674))}    # fix 6: Yetti's face and shoulders
+PHONE_BASE = (0.775, 0.800)        # k18: top of the black phone base (spark/smoke origin)
+def srgb_to_lab(rgb):
+    c = np.where(rgb <= 0.04045, rgb / 12.92, ((rgb + 0.055) / 1.055) ** 2.4)
+    M = np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]])
+    xyz = c @ M.T / np.array([0.95047, 1.0, 1.08883])
+    f = np.where(xyz > 0.008856, np.cbrt(xyz), 7.787 * xyz + 16 / 116)
+    return np.stack([116 * f[..., 1] - 16, 500 * (f[..., 0] - f[..., 1]), 200 * (f[..., 1] - f[..., 2])], -1)
+def lab_to_srgb(lab):
+    fy = (lab[..., 0] + 16) / 116; fx = fy + lab[..., 1] / 500; fz = fy - lab[..., 2] / 200
+    f = np.stack([fx, fy, fz], -1); xyz = np.where(f ** 3 > 0.008856, f ** 3, (f - 16 / 116) / 7.787) * np.array([0.95047, 1.0, 1.08883])
+    Mi = np.linalg.inv(np.array([[0.4124, 0.3576, 0.1805], [0.2126, 0.7152, 0.0722], [0.0193, 0.1192, 0.9505]]))
+    c = np.clip(xyz @ Mi.T, 0, 1)
+    return np.where(c <= 0.0031308, 12.92 * c, 1.055 * c ** (1 / 2.4) - 0.055)
+def graded_k17():
+    """Fix 3 grade: LAB mean/std transfer from k18 onto k17 (stats of the visible crop), strength 0.7."""
+    a = np.asarray(Image.open(os.path.join(FR, "k17.jpg")).convert("RGB"), np.float64) / 255
+    b = np.asarray(Image.open(os.path.join(FR, "k18.jpg")).convert("RGB"), np.float64) / 255
+    la, lb = srgb_to_lab(a), srgb_to_lab(b)
+    x0, y0, x1, y1 = FIX_CROP[3][1]; hh, ww = la.shape[:2]
+    reg = la[int(y0 * hh):int(y1 * hh), int(x0 * ww):int(x1 * ww)].reshape(-1, 3)
+    ms, ss = reg.mean(0), reg.std(0); mt, st = lb.reshape(-1, 3).mean(0), lb.reshape(-1, 3).std(0)
+    out = lab_to_srgb((la - ms) / ss * st + mt)
+    out = 0.3 * a + 0.7 * out
+    return Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8))
+_HI = {}
+def src_hi(name):
+    if name not in _HI:
+        im = graded_k17() if name == "k17g" else Image.open(os.path.join(FR, name + ".jpg")).convert("RGB")
+        im = im.resize((HI_W, HI_H), Image.Resampling.LANCZOS)
+        _HI[name] = im.filter(ImageFilter.UnsharpMask(radius=2.6, percent=45, threshold=2))
+    return _HI[name]
+def crop_cam(fix, u, push, dx=0.0, dy=0.0):
+    x0, y0, x1, y1 = FIX_CROP[fix][1]
+    return Cam((1 / (x1 - x0)) * (1 + push * ease_io(u)), (x0 + x1) / 2, (y0 + y1) / 2, 0.0, dx, dy, HI_W, HI_H)
+F_ZOOM_END = fr(63.30)            # fix 7: zoom-out 1.06 -> 1.00 ends at 63.30 s
+def fixed_shot(sid, f):
+    """Return (cam, image array) for the v2 fixed shots, or None for unchanged shots."""
+    s = SC[sid]; t = f / FPS
+    def uu(a, b): return (f - a) / max(1, b - 1 - a)
+    if sid == 13 and f < F_13B:                       # fix 1 (32.60-34.17)
+        cam = crop_cam(1, uu(s["f0"], F_13B), 0.04); return cam, cam.render("k15a")
+    if sid == 13:                                     # fix 2 (34.17-36.33)
+        cam = crop_cam(2, uu(F_13B, s["f1"]), 0.04); return cam, cam.render("k12")
+    if sid == 17:                                     # fix 3 (46.80-49.70)
+        cam = crop_cam(3, uu(s["f0"], s["f1"]), 0.03); return cam, cam.render("k17g")
+    if sid == 20:                                     # fix 4 (55.07-56.87): 6 px shake for 8 frames
+        k = f - s["f0"]; dx, dy = (6 * (2 * h01(k, 41) - 1), 6 * (2 * h01(k, 42) - 1)) if k < 8 else (0, 0)
+        cam = crop_cam(4, uu(s["f0"], s["f1"]), 0.02, dx, dy); return cam, cam.render("k18")
+    if sid == 21:                                     # fix 5 (56.87-60.17)
+        cam = crop_cam(5, uu(s["f0"], s["f1"]), 0.05); return cam, cam.render("k19")
+    if sid == 22:                                     # fix 6 (60.17-62.47)
+        cam = crop_cam(6, uu(s["f0"], s["f1"]), 0.03); return cam, cam.render("k22")
+    if sid == 23:                                     # fix 7 (62.47-): k15a full frame, zoom-out 1.06 -> 1.00
+        cam = Cam(lerp(1.06, 1.00, ease_io(uu(s["f0"], F_ZOOM_END + 1))), 0.5, 0.5); return cam, cam.render("k15a")
+    return None
 
 # ---------------------------------------------------------------- camera per scene
 def camera(sid, f):
@@ -278,6 +348,7 @@ for i, w in enumerate(WS):
     on = fr(w["t"]); off = fr(WS[i + 1]["t"]) if i + 1 < len(WS) else NF
     for g0, g1 in tl["gaps"]:
         if w["t"] < g0 < (WS[i + 1]["t"] if i + 1 < len(WS) else 1e9): off = min(off, fr(g0))
+    if w["scene"] == 23 and w["text"] in ("Davomi", "bor"): continue     # fix 8: title 'Davomi bor' replaces them
     SUBS.append((on, off, disp(w["text"]), is_key(w["text"])))
 SUB_Y = 1340; SUB_MAXW = 800
 
@@ -295,11 +366,63 @@ def plane_sprite():
         _PLANE.append(im)
     return _PLANE[0]
 
+# ---------------------------------------------------------------- fix 4: flash, sparks, smoke
+def glow_blob(img, x, y, sig, col, a):       # soft radial glow, kernel extends to 4 sigma (no square edge)
+    r = int(4 * sig); x0, y0 = int(x) - r, int(y) - r; xa, ya, xb, yb = max(0, x0), max(0, y0), min(W, x0 + 2 * r + 1), min(H, y0 + 2 * r + 1)
+    if xa >= xb or ya >= yb: return img
+    yy, xx = np.mgrid[ya:yb, xa:xb]; g = np.exp(-((xx - x) ** 2 + (yy - y) ** 2) / (2 * sig * sig)).astype(np.float32)
+    img[ya:yb, xa:xb] += g[..., None] * a * np.asarray(col, np.float32); return img
+ORANGE = np.array([1.0, 0.58, 0.18], np.float32); HOTW = np.array([1.0, 0.95, 0.82], np.float32)
+def fix4_effects(img, cam, f, tl_):
+    k = f - SC[20]["f0"]; ox, oy = cam.fwd(*PHONE_BASE); zs = cam.z / 1.8
+    if k == 0: img = img * 0.1 + 0.9            # white flash, 2 frames
+    elif k == 1: img = img * 0.3 + 0.7
+    # smoke wisps rising from the phone base once the sparks die down
+    if tl_ > 0.70:
+        bx0, by0, bw, bh = int(ox - 230), int(oy - 760), 460, 820
+        lay = Image.new("L", (bw, bh), 0); d = ImageDraw.Draw(lay)
+        for j in range(70):
+            b = 0.70 + j * 0.022; age = tl_ - b
+            if age <= 0: continue
+            y = oy - by0 - 70 - 300 * age - 80 * age * age
+            x = ox - bx0 + (h01(4, j) - 0.5) * 40 + 45 * math.sin(2.2 * age + j * 0.9) * age
+            r = (7 + 34 * age) * zs; a = int(255 * 0.7 * min(1, age / 0.15) * max(0, 1 - age / 1.6))
+            d.ellipse([x - r, y - r, x + r, y + r], fill=a)
+        L = np.clip(np.asarray(lay.filter(ImageFilter.GaussianBlur(5)), dtype=np.float32) / 255 * 1.5, 0, 0.7)
+        xa, ya, xb, yb = max(0, bx0), max(0, by0), min(W, bx0 + bw), min(H, by0 + bh)
+        if xa < xb and ya < yb:
+            Lc = L[ya - by0:yb - by0, xa - bx0:xb - bx0][..., None]
+            img[ya:yb, xa:xb] = img[ya:yb, xa:xb] * (1 - Lc) + np.array([0.58, 0.58, 0.60], np.float32) * Lc
+    # sparks: 1.2 s from the first frame of the shot (burst, then trailing off), gravity + fade.
+    # Each frame shows the end of its 1/30 s exposure, so the very first frame (55.07 s) already has short streaks.
+    te = tl_ + 1 / FPS
+    if te < 1.2 + 1 / FPS:
+        lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
+        for j in range(380):
+            b = 0.9 * h01(44, j, 1) ** 2.4; age = te - b; life = 0.22 + 0.38 * h01(44, j, 2)
+            if age < 0 or age > life or b + life > 1.2: continue
+            ang = math.radians(-176 + 172 * h01(44, j, 3)); sp = (600 + 1300 * h01(44, j, 4)) * zs
+            vx, vy = sp * math.cos(ang), sp * math.sin(ang)
+            p = lambda a: (ox + vx * a, oy + vy * a + 0.5 * 2000 * zs * a * a)
+            x1, y1 = p(age); x0, y0 = p(max(0.0, age - 0.028))
+            d.line([(x0, y0), (x1, y1)], fill=int(255 * (1 - age / life) ** 0.7), width=4 if j % 3 == 0 else 3)
+        core = np.asarray(lay.filter(ImageFilter.GaussianBlur(1.0)), dtype=np.float32)[..., None] / 255
+        glow = np.asarray(lay.filter(ImageFilter.GaussianBlur(6)), dtype=np.float32)[..., None] / 255
+        a = np.clip(core * 1.6, 0, 1)
+        img = img * (1 - a) + (np.array([1.0, 0.45, 0.05], np.float32) if k < 2 else HOTW) * a   # saturated orange on the flash frames
+        img = img + glow * ORANGE * 2.0
+        burst = math.exp(-tl_ / 0.12) * 0.9 + 0.35 * max(0.0, 1 - tl_ / 1.2)
+        img = glow_blob(img, ox, oy, 40, ORANGE, burst); img = glow_blob(img, ox, oy, 10, HOTW, burst)
+    return img
+
 # ---------------------------------------------------------------- frame
 def render(f):
     t = f / FPS; sid = int(SCENE_OF[f]); s = SC[sid]; tl_ = t - s["start"]; u = tl_ / (s["end"] - s["start"])
-    cam = camera(sid, f); name = frame_name(sid, f)
-    img = cam.render(name)
+    fx = fixed_shot(sid, f)
+    if fx: cam, img = fx; name = None
+    else:
+        cam = camera(sid, f); name = frame_name(sid, f)
+        img = cam.render(name)
     light = None; rain_on = 0.0; beam_cones = []
     # ---- per-scene overlays (pre-rain)
     if sid == 1 and name == "k01":
@@ -376,6 +499,8 @@ def render(f):
                 splat(gl, x, y, 3.2, (1, 1, 1), 0.55 * it * tw); splat(gl, x - 1.5, y - 2, 1.3, (1, 1, 1), 0.9 * it * tw)
                 img += gl
     if sid == 20:
+        img = fix4_effects(img, cam, f, tl_)
+    if False:
         ox, oy = cam.fwd(0.21, 0.665)
         lay = Image.new("L", (W, H), 0); d = ImageDraw.Draw(lay)
         for k in range(150):
@@ -393,7 +518,7 @@ def render(f):
         gl = np.zeros((H, W, 3), np.float32); splat(gl, ox, oy, 26, SPARK, glow); splat(gl, ox, oy, 8, (1, 1, 1), glow)
         img += L1[..., None] * np.array([1, 1, 1], np.float32) * 1.2 + L2[..., None] * SPARK * 1.6 + gl
         if tl_ < 0.14: img += SPARK * 0.55 * (1 - tl_ / 0.14)   # short flash
-    if sid == 21:
+    if False:
         for (ex, ey, seed, sc_) in ((0.765, 0.64, 1, 1.0), (0.80, 0.30, 2, 0.8)):
             sx, sy = cam.fwd(ex, ey)
             bx0, by0 = int(sx - 160), int(sy - 620); bw, bh = 320, 660
@@ -419,6 +544,7 @@ def render(f):
         img[:] = (1.0, 1.0, 1.0) if f == s["f0"] else FLASH_BLUE
     elif sid == 5 and f - s["f0"] < 7:
         img = img + FLASH_BLUE * 0.35 * (1 - (f - s["f0"] - 2) / 5)
+    if sid == 23: img *= 0.85
     if sid == 23 and f >= F_FADE0:
         img *= max(0.0, 1 - (f - F_FADE0 + 1) / (F_FADE1 - F_FADE0))
     img = np.clip(img, 0, 1)
