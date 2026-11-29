@@ -1,0 +1,26 @@
+{
+ "loudnorm_pass1": {
+  "input_i": "-14.42",
+  "input_tp": "-1.58",
+  "input_lra": "3.80",
+  "input_thresh": "-24.85",
+  "output_i": "-14.21",
+  "output_tp": "-2.00",
+  "output_lra": "4.00",
+  "output_thresh": "-24.63",
+  "normalization_type": "dynamic",
+  "target_offset": "0.21"
+ },
+ "loudnorm_pass2": {
+  "input_i": "-14.42",
+  "input_tp": "-1.58",
+  "input_lra": "3.80",
+  "input_thresh": "-24.85",
+  "output_i": "-14.03",
+  "output_tp": "-2.00",
+  "output_lra": "4.00",
+  "output_thresh": "-24.45",
+  "normalization_type": "dynamic",
+  "target_offset": "0.03"
+ }
+}

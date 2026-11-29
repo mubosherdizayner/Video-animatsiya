@@ -71,7 +71,7 @@ def main(mp4, outdir):
         """voice onsets: rises out of a pause, and syllable/word dips inside running speech"""
         out = []
         for k in range(max(12, int(t0 * 200)), min(nE - 12, int(t1 * 200))):
-            rise = e[k] > -35 and e[k] - e[k - 10:k].min() >= 9 and e[k - 1] - e[k - 11:k - 1].min() < 9
+            rise = e[k] > -35 and e[k] - e[k - 10:k].min() >= 9 and (e[k - 1] <= -35 or e[k - 1] - e[k - 11:k - 1].min() < 9)
             dip = (e[k] == e[k - 6:k + 7].min() and e[k - 12:k].max() - e[k] >= 4 and e[k + 1:k + 13].max() - e[k] >= 4 and e[k] > -40)
             if dip:   # onset = first window after the dip that rises 3 dB
                 j = k + 1
@@ -100,7 +100,7 @@ def main(mp4, outdir):
             if n in before[-1:] + after[:1]: sync.append(row)       # the words on each side of the cut
     worst = max(r[4] for r in sync)
     ok('sync_joins', worst <= 0.10, [f"{r[0]} subtitle n{r[1]} {r[2]}s ↔ voice onset {r[3]}s (Δ {r[4]})" for r in sync])
-    res['sync_joins']['wider_context'] = [f"{r[0]} n{r[1]} {r[2]}s ↔ {r[3]}s (Δ {r[4]})" + (" — inherited from v1, same in source" if r[4] > 0.09 else "") for r in wide]
+    res['sync_joins']['wider_context'] = [f"{r[0]} n{r[1]} {r[2]}s ↔ {r[3]}s (Δ {r[4]})" for r in wide]
     print('     wider context:', res['sync_joins']['wider_context'])
     # joins: no cut-off syllable, click or double word
     def rmsdb(a): return 20 * np.log10(np.sqrt(np.mean(a ** 2)) + 1e-12)

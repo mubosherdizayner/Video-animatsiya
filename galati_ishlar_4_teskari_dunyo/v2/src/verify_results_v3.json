@@ -1,0 +1,46 @@
+{
+ "ffprobe": {
+  "pass": true,
+  "info": "1080x1920 30/1 1638 frames, duration 54.600 s (video 54.600, audio 54.600), aac 48000 Hz 2 ch"
+ },
+ "contact_sheets": {
+  "pass": true,
+  "info": "sheet_hook / sheet_join / sheet_teskari / sheet_ending / sheet_subfix written"
+ },
+ "sync_joins": {
+  "pass": true,
+  "info": [
+   "join_1 subtitle n226 7.5333s ↔ voice onset 7.45s (Δ 0.0833)",
+   "join_1 subtitle n250 8.3333s ↔ voice onset 8.35s (Δ 0.0167)",
+   "join_end subtitle n1613 53.7667s ↔ voice onset 53.735s (Δ 0.0317)"
+  ],
+  "wider_context": [
+   "join_1 n213 7.1s ↔ 7.105s (Δ 0.005)",
+   "join_1 n226 7.5333s ↔ 7.45s (Δ 0.0833)",
+   "join_1 n250 8.3333s ↔ 8.35s (Δ 0.0167)",
+   "join_1 n265 8.8333s ↔ 8.755s (Δ 0.0783)",
+   "join_end n1596 53.2s ↔ 53.205s (Δ 0.005)",
+   "join_end n1613 53.7667s ↔ 53.735s (Δ 0.0317)"
+  ]
+ },
+ "joins_clean": {
+  "pass": true,
+  "info": "A tail (after «yedi.») -60.8 dBFS, crossfade -52.1, B head (before «Uchtasini») -48.9, last 0.3 s -46.4; click ratio at joins [np.float64(0.66), np.float64(0.66)]; subtitle before/after join differ 70% (n246 vs n250)"
+ },
+ "loudness": {
+  "pass": true,
+  "info": "I -14.0 LUFS, TP -1.9 dBTP"
+ },
+ "safe_zone": {
+  "pass": true,
+  "info": "zoomed shots: text y 249-1493 (allowed 220-1500); overlays y 305-399; problems []"
+ },
+ "overlay_matches_reference": {
+  "pass": true,
+  "info": "ref frame 1710 box (288, 309, 795, 380) (15696 px) | v2 «Davomi bor» box (288, 309, 795, 379) (15074 px) | «Obuna boʻling» box (229, 306, 849, 399)"
+ },
+ "subtitle_fix": {
+  "pass": true,
+  "info": "«yoqtiradigan» held n1593-1595 (diff vs n1592 [0.0, 0.0, 0.0]), «doʻstingizga» appears n1596 53.200s, voice onset 53.205s (Δ 0.005); mean change above the band n1592→1593 2.09"
+ }
+}
