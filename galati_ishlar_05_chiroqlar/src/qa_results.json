@@ -1,0 +1,72 @@
+[
+ [
+  "frame 34: scene 1, subtitle 'kim'",
+  true,
+  ""
+ ],
+ [
+  "frame 600: scene 12, subtitle 'Ertasi'",
+  true,
+  ""
+ ],
+ [
+  "frame 1106: scene 19, subtitle 'javob'",
+  true,
+  ""
+ ],
+ [
+  "frame 1862: scene 29, subtitle 'obuna'",
+  true,
+  ""
+ ],
+ [
+  "frame 0 shows the hook (unlit room, hook text, first word)",
+  true,
+  "MAE vs frame(0) 1.75"
+ ],
+ [
+  "duration = voice track (audio + inserted silences)",
+  true,
+  "video 62.867s, audio 62.866s, container 62.867s, voice track 62.861s"
+ ],
+ [
+  "voice clearly audible over sfx",
+  true,
+  "voice/sfx during speech 40.0 dB; loudest sfx window -19.0 dB vs loudest voice"
+ ],
+ [
+  "subtitles inside frame / safe zone, none during sound_only",
+  true,
+  "widest word sprite at pop 982px of 1080"
+ ],
+ [
+  "35 Uzbek Cyrillic letters in order",
+  true,
+  "АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЪЬЭЮЯЎҚҒҲ"
+ ],
+ [
+  "bulbs light on cue under the right letter (19, 21)",
+  true,
+  "Ш@f1102(+132) У@f1110(+123) Е@f1119(+133) Р@f1127(+133) Д@f1136(+120) А@f1144(+121) Қ@f1333(+115) О@f1339(+140) Ч@f1345(+120)"
+ ],
+ [
+  "comment bubble shown exactly while cta words are spoken",
+  true,
+  "frames 1704-1828 ('Siz' at 56.770s)"
+ ],
+ [
+  "radio click on 'Davomi', then silence; last frame matches frame 0",
+  true,
+  "click offset 0 ms, sfx after 0, image MAE outside text 1.14"
+ ],
+ [
+  "no jitter in zoom/pan (subpixel affine, smooth keys)",
+  true,
+  "float affine warps; zoom/pan monotonic per key, no steps"
+ ],
+ [
+  "total frames = duration x 30, segments exact at joins",
+  true,
+  "1886 frames, expected 1886"
+ ]
+]
