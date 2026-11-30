@@ -1,0 +1,538 @@
+{
+ "trim": 0.0,
+ "duration": 46.6808125,
+ "words": [
+  {
+   "scene": 1,
+   "text": "Qadimda",
+   "first": true,
+   "start": 0.0,
+   "end": 0.52
+  },
+  {
+   "scene": 1,
+   "text": "erkakni",
+   "first": false,
+   "start": 0.52,
+   "end": 1.06
+  },
+  {
+   "scene": 1,
+   "text": "ayiq",
+   "first": false,
+   "start": 1.06,
+   "end": 1.48
+  },
+  {
+   "scene": 1,
+   "text": "ham",
+   "first": false,
+   "start": 1.48,
+   "end": 1.68
+  },
+  {
+   "scene": 1,
+   "text": "qo'rqitolmasdi.",
+   "first": false,
+   "start": 1.68,
+   "end": 2.62
+  },
+  {
+   "scene": 2,
+   "text": "Hozir-chi?",
+   "first": true,
+   "start": 2.74,
+   "end": 3.64
+  },
+  {
+   "scene": 3,
+   "text": "Xotini",
+   "first": true,
+   "start": 3.855,
+   "end": 4.32
+  },
+  {
+   "scene": 3,
+   "text": "xotirjam",
+   "first": false,
+   "start": 4.32,
+   "end": 4.94
+  },
+  {
+   "scene": 3,
+   "text": "keldi:",
+   "first": false,
+   "start": 4.94,
+   "end": 5.71
+  },
+  {
+   "scene": 4,
+   "text": "Dadasi,",
+   "first": true,
+   "start": 5.71,
+   "end": 6.36
+  },
+  {
+   "scene": 4,
+   "text": "uyga",
+   "first": false,
+   "start": 6.5,
+   "end": 6.84
+  },
+  {
+   "scene": 4,
+   "text": "ayiq",
+   "first": false,
+   "start": 6.84,
+   "end": 7.2
+  },
+  {
+   "scene": 4,
+   "text": "kelyapti.",
+   "first": false,
+   "start": 7.2,
+   "end": 8.04
+  },
+  {
+   "scene": 5,
+   "text": "Erkak",
+   "first": true,
+   "start": 8.285,
+   "end": 8.74
+  },
+  {
+   "scene": 5,
+   "text": "choyni",
+   "first": false,
+   "start": 8.74,
+   "end": 9.12
+  },
+  {
+   "scene": 5,
+   "text": "xotirjam",
+   "first": false,
+   "start": 9.12,
+   "end": 9.78
+  },
+  {
+   "scene": 5,
+   "text": "qo'ydi,",
+   "first": false,
+   "start": 9.78,
+   "end": 10.26
+  },
+  {
+   "scene": 6,
+   "text": "nayzani",
+   "first": true,
+   "start": 10.405,
+   "end": 11.06
+  },
+  {
+   "scene": 6,
+   "text": "oldi",
+   "first": false,
+   "start": 11.06,
+   "end": 11.56
+  },
+  {
+   "scene": 7,
+   "text": "va",
+   "first": true,
+   "start": 11.56,
+   "end": 11.86
+  },
+  {
+   "scene": 7,
+   "text": "ayiqning",
+   "first": false,
+   "start": 11.86,
+   "end": 12.44
+  },
+  {
+   "scene": 7,
+   "text": "kallasini",
+   "first": false,
+   "start": 12.44,
+   "end": 13.1
+  },
+  {
+   "scene": 7,
+   "text": "uzib",
+   "first": false,
+   "start": 13.1,
+   "end": 13.42
+  },
+  {
+   "scene": 7,
+   "text": "tashladi.",
+   "first": false,
+   "start": 13.42,
+   "end": 14.06
+  },
+  {
+   "scene": 8,
+   "text": "Hozir",
+   "first": true,
+   "start": 14.44,
+   "end": 14.98
+  },
+  {
+   "scene": 8,
+   "text": "esa",
+   "first": false,
+   "start": 14.98,
+   "end": 15.26
+  },
+  {
+   "scene": 8,
+   "text": "hammasi",
+   "first": false,
+   "start": 15.52,
+   "end": 16.06
+  },
+  {
+   "scene": 8,
+   "text": "teskari.",
+   "first": false,
+   "start": 16.06,
+   "end": 16.6
+  },
+  {
+   "scene": 9,
+   "text": "Xotini",
+   "first": true,
+   "start": 16.89,
+   "end": 17.38
+  },
+  {
+   "scene": 9,
+   "text": "oqarib,",
+   "first": false,
+   "start": 17.38,
+   "end": 18.06
+  },
+  {
+   "scene": 9,
+   "text": "vahima",
+   "first": false,
+   "start": 18.125,
+   "end": 18.72
+  },
+  {
+   "scene": 9,
+   "text": "bilan",
+   "first": false,
+   "start": 18.72,
+   "end": 19.0
+  },
+  {
+   "scene": 9,
+   "text": "yugurib",
+   "first": false,
+   "start": 19.0,
+   "end": 19.44
+  },
+  {
+   "scene": 9,
+   "text": "keldi:",
+   "first": false,
+   "start": 19.44,
+   "end": 20.06
+  },
+  {
+   "scene": 10,
+   "text": "Dadasi,",
+   "first": true,
+   "start": 20.2,
+   "end": 20.82
+  },
+  {
+   "scene": 10,
+   "text": "turing!",
+   "first": false,
+   "start": 20.95,
+   "end": 21.46
+  },
+  {
+   "scene": 11,
+   "text": "Nima",
+   "first": true,
+   "start": 21.8,
+   "end": 22.12
+  },
+  {
+   "scene": 11,
+   "text": "bo'ldi?!",
+   "first": false,
+   "start": 22.12,
+   "end": 22.72
+  },
+  {
+   "scene": 12,
+   "text": "Burchakni",
+   "first": true,
+   "start": 22.915,
+   "end": 23.56
+  },
+  {
+   "scene": 12,
+   "text": "qarang!",
+   "first": false,
+   "start": 23.56,
+   "end": 23.98
+  },
+  {
+   "scene": 13,
+   "text": "Erkak",
+   "first": true,
+   "start": 24.51,
+   "end": 25.0
+  },
+  {
+   "scene": 13,
+   "text": "borib",
+   "first": false,
+   "start": 25.0,
+   "end": 25.4
+  },
+  {
+   "scene": 13,
+   "text": "gilamning",
+   "first": false,
+   "start": 25.4,
+   "end": 26.0
+  },
+  {
+   "scene": 13,
+   "text": "chetini",
+   "first": false,
+   "start": 26.0,
+   "end": 26.4
+  },
+  {
+   "scene": 13,
+   "text": "ochdi...",
+   "first": false,
+   "start": 26.4,
+   "end": 26.9
+  },
+  {
+   "scene": 14,
+   "text": "Kichkina",
+   "first": true,
+   "start": 27.22,
+   "end": 27.94
+  },
+  {
+   "scene": 14,
+   "text": "o'rgimchak.",
+   "first": false,
+   "start": 27.94,
+   "end": 28.92
+  },
+  {
+   "scene": 15,
+   "text": "Lekin",
+   "first": true,
+   "start": 29.015,
+   "end": 29.56
+  },
+  {
+   "scene": 15,
+   "text": "qanday",
+   "first": false,
+   "start": 29.56,
+   "end": 30.26
+  },
+  {
+   "scene": 15,
+   "text": "qo'rqinchli!",
+   "first": false,
+   "start": 30.26,
+   "end": 31.12
+  },
+  {
+   "scene": 16,
+   "text": "U",
+   "first": true,
+   "start": 31.455,
+   "end": 31.687
+  },
+  {
+   "scene": 16,
+   "text": "sekin",
+   "first": false,
+   "start": 31.687,
+   "end": 32.52
+  },
+  {
+   "scene": 16,
+   "text": "yaqinlasha",
+   "first": false,
+   "start": 32.52,
+   "end": 33.24
+  },
+  {
+   "scene": 16,
+   "text": "boshladi...",
+   "first": false,
+   "start": 33.24,
+   "end": 33.84
+  },
+  {
+   "scene": 17,
+   "text": "Ona!",
+   "first": true,
+   "start": 34.195,
+   "end": 34.94
+  },
+  {
+   "scene": 18,
+   "text": "Nima",
+   "first": true,
+   "start": 35.16,
+   "end": 35.52
+  },
+  {
+   "scene": 18,
+   "text": "bo'ldi,",
+   "first": false,
+   "start": 35.52,
+   "end": 35.84
+  },
+  {
+   "scene": 18,
+   "text": "bolam?!",
+   "first": false,
+   "start": 35.84,
+   "end": 36.16
+  },
+  {
+   "scene": 19,
+   "text": "Gilamni",
+   "first": true,
+   "start": 36.7,
+   "end": 37.26
+  },
+  {
+   "scene": 19,
+   "text": "ochdi.",
+   "first": false,
+   "start": 37.26,
+   "end": 37.7
+  },
+  {
+   "scene": 20,
+   "text": "Tapochkasini",
+   "first": true,
+   "start": 37.895,
+   "end": 38.6
+  },
+  {
+   "scene": 20,
+   "text": "yechdi.",
+   "first": false,
+   "start": 38.6,
+   "end": 39.16
+  },
+  {
+   "scene": 21,
+   "text": "Bir",
+   "first": true,
+   "start": 39.49,
+   "end": 39.74
+  },
+  {
+   "scene": 21,
+   "text": "urdi",
+   "first": false,
+   "start": 39.74,
+   "end": 40.34
+  },
+  {
+   "scene": 21,
+   "text": "tamom.",
+   "first": false,
+   "start": 40.34,
+   "end": 41.08
+  },
+  {
+   "scene": 22,
+   "text": "Tanish",
+   "first": true,
+   "start": 41.47,
+   "end": 41.86
+  },
+  {
+   "scene": 22,
+   "text": "bo'lsa",
+   "first": false,
+   "start": 41.86,
+   "end": 42.3
+  },
+  {
+   "scene": 22,
+   "text": "repost",
+   "first": false,
+   "start": 42.3,
+   "end": 42.84
+  },
+  {
+   "scene": 22,
+   "text": "qiling.",
+   "first": false,
+   "start": 42.84,
+   "end": 43.14
+  },
+  {
+   "scene": 23,
+   "text": "Bu",
+   "first": true,
+   "start": 43.565,
+   "end": 43.72
+  },
+  {
+   "scene": 23,
+   "text": "videoni",
+   "first": false,
+   "start": 43.72,
+   "end": 44.28
+  },
+  {
+   "scene": 23,
+   "text": "esa",
+   "first": false,
+   "start": 44.28,
+   "end": 44.62
+  },
+  {
+   "scene": 23,
+   "text": "hozirgi",
+   "first": false,
+   "start": 44.62,
+   "end": 45.2
+  },
+  {
+   "scene": 23,
+   "text": "bolalarga",
+   "first": false,
+   "start": 45.2,
+   "end": 45.82
+  },
+  {
+   "scene": 23,
+   "text": "jo'natib",
+   "first": false,
+   "start": 45.82,
+   "end": 46.32
+  },
+  {
+   "scene": 23,
+   "text": "qo'ying.",
+   "first": false,
+   "start": 46.32,
+   "end": 46.52
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+{
+  "output": {"resolution": "1080x1920", "fps": 30},
+  "style": {
+    "outline": "#4A3428", "accent": "#F2B33D", "text": "#FFFFFF", "text_outline": "#2B1E16",
+    "tv": "#6FA8DC", "lamp": "#F2C27A", "dust": "#D9B98C", "sun": "#F6C66B"
+  },
+  "highlight_words": ["ayiq", "oʻrgimchak", "ona", "tapochkasini", "repost", "joʻnatib"],
+  "scenes": [
+    { "id": 1, "role": "hook", "text": "Qadimda erkakni ayiq ham qo'rqitolmasdi.", "visual": "old courtyard, day: QAHRAMON sips tea on the so'ri, the bear roars on the hill; code adds soft rising steam from the piyola and a tiny roar tremble on the upper half", "camera": "slow tilt up from QAHRAMON to the bear with a gentle push-in", "on_screen_text": "QADIM vs HOZIR", "sfx": "soft low bear roar" },
+    { "id": 2, "role": "hook", "text": "Hozir-chi?", "visual": "night living room: ERKAK in a tank top on the sofa in TV glow; code draws a big bouncing question mark above his head and a soft flicker of the blue TV light", "camera": "quick push-in", "on_screen_text": "???", "sfx": "soft whoosh" },
+    { "id": 3, "role": "body", "text": "Xotini xotirjam keldi:", "visual": "XOTIN_QADIM walks calmly from the gate holding a clay teapot", "camera": "slow pan right following her" },
+    { "id": 4, "role": "body", "text": "— Dadasi, uyga ayiq kelyapti.", "visual": "XOTIN_QADIM pours tea for QAHRAMON and points back at the gate; the bear walks toward the gate far behind; code adds a shimmer on the tea stream", "camera": "slow push-in", "on_screen_text": "xotirjam ohangda 😌", "sfx": "tea pouring" },
+    { "id": 5, "role": "body", "text": "Erkak choyni xotirjam qo'ydi,", "visual": "medium close-up: QAHRAMON calmly sets his piyola down", "camera": "slow push-in", "sfx": "soft piyola tap" },
+    { "id": 6, "role": "body", "text": "nayzani oldi", "visual": "QAHRAMON stands with the spear; code adds a short glint running along the spear tip", "camera": "low-angle push-in", "sfx": "spear swish" },
+    { "id": 7, "role": "body", "text": "va ayiqning kallasini uzib tashladi.", "visual": "a dust cloud rises behind the gate while XOTIN_QADIM keeps pouring tea; code adds a PUF comic burst and dust puffs at the hit", "camera": "short shake on the hit, then still", "on_screen_text": "BIR ZARB ⚔️", "sfx": "one dull thud" },
+    { "id": 8, "role": "re_hook", "text": "Hozir esa hammasi teskari.", "visual": "time jump: a quick wipe turns the warm day colours into cool TV blue; ERKAK lounges with the remote and a piyola", "camera": "slow push-in", "on_screen_text": "TANISH-A? 😅", "sfx": "time-jump whoosh" },
+    { "id": 9, "role": "body", "text": "Xotini oqarib, vahima bilan yugurib keldi:", "visual": "XOTIN bursts through the door, pale, hands raised; code adds speed lines and sweat drops", "camera": "quick zoom toward the door", "sfx": "hurried footsteps" },
+    { "id": 10, "role": "body", "text": "— Dadasi, turing!", "visual": "XOTIN pulls ERKAK's shoulder", "camera": "small shake" },
+    { "id": 11, "role": "body", "text": "— Nima bo'ldi?!", "visual": "ERKAK jumps up and his piyola tips over; code adds small tea splash drops", "camera": "fast tilt with a slight dutch angle", "sfx": "soft cup clatter" },
+    { "id": 12, "role": "body", "text": "— Burchakni qarang!", "visual": "XOTIN points at the back-right corner, trembling; code adds a fine whole-frame tremble", "camera": "short pan toward the corner" },
+    { "id": 13, "role": "body", "text": "Erkak borib gilamning chetini ochdi...", "visual": "ERKAK lifts the carpet edge with two fingers", "camera": "slow creeping push-in at floor level", "sfx": "carpet rustle with a soft tension drone" },
+    { "id": 14, "role": "payoff", "text": "Kichkina o'rgimchak.", "visual": "wide: a tiny spider at ERKAK's feet; code draws a thin circle around the spider", "camera": "hold with a slight pull-out", "on_screen_text": "👀" },
+    { "id": 15, "role": "body", "text": "Lekin qanday qo'rqinchli!", "visual": "extreme close-up: the spider looks like a monster, its shadow on the wall; code adds a gleam on its eyes", "camera": "fast push-in, then hold", "sfx": "soft horror-movie boom" },
+    { "id": 16, "role": "body", "text": "U sekin yaqinlasha boshladi...", "visual": "the spider steps toward ERKAK, who is pressed to the wall", "camera": "slow push-in", "sfx": "tiny comic tip-tap steps" },
+    { "id": 17, "role": "twist", "text": "— Ona!", "visual": "close-up: ERKAK screams with eyes shut", "camera": "strong shake with a quick zoom", "on_screen_text": "ONA!!!" },
+    { "id": 18, "role": "body", "text": "— Nima bo'ldi, bolam?!", "visual": "ONA rushes in through the door, headscarf fluttering; code adds speed lines", "camera": "quick push toward the door", "sfx": "hurried footsteps" },
+    { "id": 19, "role": "body", "text": "Gilamni ochdi.", "visual": "ONA lifts the carpet and frowns at the spider", "camera": "slow push-in", "sfx": "carpet rustle" },
+    { "id": 20, "role": "body", "text": "Tapochkasini yechdi.", "visual": "ONA calmly lifts her slipper", "camera": "slow push-in on the slipper" },
+    { "id": 21, "role": "body", "text": "Bir urdi — tamom.", "visual": "ONA hits the floor with the slipper; code adds a SHAP! comic burst and motion lines", "camera": "hard short shake on the hit", "on_screen_text": "BIR ZARB 🩴", "sfx": "soft slap" },
+    { "id": 22, "role": "cta", "text": "Tanish bo'lsa — repost qiling.", "visual": "ONA sits on the sofa and points beside her head; code pops in the repost icon at her fingertip exactly when repost is spoken; ERKAK still pressed to the wall behind", "camera": "slow push-in", "on_screen_text": "TANISH BO'LSA ↻", "sfx": "soft pop" },
+    { "id": 23, "role": "cta", "text": "Bu videoni esa hozirgi bolalarga jo'natib qo'ying.", "visual": "ONA calmly sips tea facing the viewer; code draws a paper plane that leaves her hand and flies out of frame exactly when jo'natib is spoken; the round logo appears small in the centre for the last 0.6 s; the calm tea sipping mirrors scene 1 for a seamless loop", "camera": "slow push-in", "on_screen_text": "HOZIRGI BOLALARGA ✈️", "sfx": "paper-plane swish" }
+  ]
+}

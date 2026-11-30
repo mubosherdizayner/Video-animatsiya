@@ -1,0 +1,14 @@
+{
+ "format": true,
+ "frames = duration x 30": true,
+ "duration = audio duration (<1 frame)": true,
+ "4 timestamps: subtitle+scene match spoken word": true,
+ "scene cut + word onset on the spoken frame (<=1 frame)": true,
+ "segment joins match renderer (no dup/missing)": true,
+ "voice clearly above sfx": true,
+ "subtitles inside frame / safe zone": true,
+ "cta icon on screen while cta word is spoken": true,
+ "camera never shows frame edges": true,
+ "slow moves subpixel & smooth (no integer steps)": true,
+ "every scene has its own uploaded frame": false
+}
