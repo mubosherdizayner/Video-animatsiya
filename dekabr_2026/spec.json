@@ -1,0 +1,155 @@
+{
+  "task": "Build a 15-second wordless animated vertical video. There is no voice-over: the whole soundtrack is synthesized in code. Everything needed is in this JSON.",
+  "workflow": [
+    "No audio file is needed: synthesize the soundtrack from sfx and music.",
+    "All timing comes from the frame numbers in this JSON at 30 fps; no transcription.",
+    "Write the code by render.code, then do render.check_first.",
+    "Render the full video once by render, with the on-screen text drawn into the frames; synthesize sfx and music on the same frame grid and mix the audio.",
+    "Run every qa check; if one fails, fix it and re-render only the affected segments.",
+    "Show the final MP4 in the chat as a downloadable video. Keep explanations short."
+  ],
+  "output": {
+    "container": "mp4", "resolution": "1080x1920", "fps": 30,
+    "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac",
+    "duration": "exactly 15.000 s = 450 frames (0-449)"
+  },
+  "render": {
+    "goal": "same final quality, faster: never lower resolution, fps, anti-aliasing or detail of the final video",
+    "code": "one short data-driven script: scenes read from this JSON, one generic scene renderer, shared helpers; no per-scene copy-paste, no dead code, no long comments; fix by editing only the changed lines, never rewrite the whole file",
+    "frame": "frame(t) is a pure function of time; rain, snow and particles use fixed random seeds",
+    "cache": "build once at full size and reuse: sky, far layers, paper grain, vignette, loaded images, hero poses, subtitle word images, fonts",
+    "antialias": "supersample 2x only inside the bounding box of moving shapes, never the whole frame",
+    "effects": "blur and glow made once on the sprite and moved with it; per-frame blur only where the shape changes, only inside its bounding box",
+    "motion": "parallax, zoom and pan with subpixel affine transforms, no integer-pixel jitter, no ffmpeg zoompan; uploaded images are moved, not redrawn",
+    "pixels": "numpy vectorized; no Python per-pixel loops",
+    "segments": "split the timeline at scene boundaries on integer frame indices; render segments in parallel on all CPU cores; pipe raw RGB frames to ffmpeg, no PNG files",
+    "encode": "every segment: libx264 -preset veryfast -crf 18 -pix_fmt yuv420p; join with ffmpeg concat -c copy; mux audio last: -c:v copy -c:a aac -b:a 192k -movflags +faststart",
+    "check_first": "before the full render, render key frames at full 1080x1920 (0.0 s, the middle of every scene, every cta moment), check them and fix every issue in one pass",
+    "preview": "only if motion is in doubt: whole video at 540x960, 15 fps (all sizes relative to W and H); the final render is always 1080x1920, 30 fps",
+    "long_runs": "run the full render in the background with a progress log; keep finished segments, so a timeout resumes instead of restarting",
+    "fixes": "after the full render, re-render only the changed segments, then re-join and re-mux"
+  },
+  "style": {
+    "look": "Minimalist flat style on black: flat shapes, no outlines, soft paper grain over the whole frame at 3% opacity, light vignette. Serious, quiet, thought-provoking. No characters.",
+    "palette": "background #050506 with a very faint centre lift #0C0C0E; unburnt cube: top #3A434B, front #2A3138, right side #1E2429, label #8C9AA3; flame layers from outer to core #7A2414, #C2471F, #E1742F, #F2A55C, #F7D08A; embers #F2A55C; smoke #1A1A1D at 40-60% alpha; fire glow #E1742F; ash: top #1B1D20, front #141517, side #101113, cracks #C2471F fading to #2C2F33, label #2E3236; DEKABR ring and label #F4EDDF; DEKABR from frame 315: top #4A545C, front #3A434B, inner glow #F4EDDF; text #F4EDDF, accent #E1742F; comment pills: #F4EDDF outline and text, when lit filled #F4EDDF with #050506 text",
+    "cubes": "12 flat 3/4-view cubes seen slightly from above (front face 190x170 px, top face 50 px deep, right side 30 px); grid 3 columns x 4 rows, 60 px gaps across, 50 px gaps down, centred at (0.47 W, 0.50 H); reading order left to right, top to bottom: YANVAR, FEVRAL, MART, APREL, MAY, IYUN, IYUL, AVGUST, SENTABR, OKTABR, NOYABR, DEKABR; month name centred on the front face, bold uppercase sans, auto-fit to the face width",
+    "fire": "procedural flat stylized fire, alive in every frame: per burning cube 5 nested flame silhouettes from seeded fBm noise, computed only inside the flame's bounding box; tongues rise from the top face and climb the side edges; flicker 8-12 Hz; flame height 1.2-1.6x the cube height at full blaze, reached 10 frames after ignition; rising ember particles that fade; smoke wisps above the flames, drifting; glow: one cached radial sprite per cube at 35%, its intensity follows the flicker and lights the faces of cubes within 1.2 cube widths; the burning cube's label glows #F2A55C",
+    "ash": "a dying cube's flames shrink into it over 15 frames; its faces turn to the ash colours and its silhouette crumbles slightly (jagged top edge, 6% shrink); cracks keep glowing and fade over the next 30 frames; thin smoke for 45 more frames",
+    "motion": "every scene has movement, no static frames, except the deliberate stillness in scene 3; apply the camera transform to the vector geometry before drawing, so cubes stay sharp at 1.9x"
+  },
+  "fire_timeline": {
+    "ignite_frames": { "YANVAR": -12, "FEVRAL": 24, "MART": 48, "APREL": 71, "MAY": 93, "IYUN": 114, "IYUL": 134, "AVGUST": 153, "SENTABR": 170, "OKTABR": 186, "NOYABR": 201 },
+    "rule": "when cube k+2 ignites, cube k starts dying to ash, so at most 2 cubes burn at once; YANVAR is already at full blaze at frame 0",
+    "row_jumps": "an ember arc flies from the last cube of a row to the first cube of the next row, starting 8 frames before ignition: MART→APREL, IYUN→IYUL, SENTABR→OKTABR",
+    "dekabr_attempt": "frame 216: a flame tongue leaps from NOYABR to DEKABR's left edge and OKTABR starts dying; DEKABR's left face flickers orange until frame 228, then the tongue dies in a small smoke puff; NOYABR starts dying at frame 228; DEKABR never ignites",
+    "counter_frames": "ash count N changes when a cube starts dying: 3 at 108, 4 at 114, 5 at 134, 6 at 153, 7 at 170, 8 at 186, 9 at 201, 10 at 216, 11 at 228"
+  },
+  "sync": {
+    "rule": "every visual event and its sound start on the same frame",
+    "time_to_frame": "frame = round(seconds x 30)",
+    "max_offset_frames": 1
+  },
+  "subtitles": {
+    "mode": "none: no voice; only each scene's on_screen_text and cta text",
+    "look": "#F4EDDF text straight on black, no plate, soft dark shadow; the scene's accent words in #E1742F; new text fades in with a 12 px rise over 6 frames, the previous text fades out over the 6 frames before it; the counter number changes with a 5-frame scale pop 1.15→1.0",
+    "font": "bold sans; must render oʻ gʻ ʼ correctly (e.g. Noto Sans Bold or DejaVu Sans Bold)",
+    "size": "main line about 80 px, small lines about 44 px, high contrast",
+    "position": "main text centred in the top zone (centre at 0.17 H, max width 0.78 W); small lines and the comment bubble where each scene says; everything inside x 0.08-0.86 W, y 0.12-0.80 H"
+  },
+  "sfx": {
+    "source": "synthesize in code with numpy, 48 kHz stereo, no downloads, no voice",
+    "sounds": {
+      "accent": "soft low boom: 45 Hz sine, fast attack, 0.8 s decay",
+      "ignite": "soft whoomp: low-passed noise burst 0.35 s, fast attack",
+      "note": "muted low bell-piano tone, 1.2 s decay; one per ignition, descending D minor YANVAR→NOYABR: A3 G3 F3 E3 D3 C3 Bb2 A2 G2 F2 E2",
+      "crackle": "fire crackle: sparse seeded noise pops low-passed at 7 kHz, density proportional to the number of burning cubes, silent when none burn",
+      "tick": "soft wooden clock tick, short filtered click",
+      "ember_swish": "short airy swish 0.25 s",
+      "puff": "fire-dying hiss: noise with a falling low-pass",
+      "dong": "deep soft bell D2, 2.5 s tail",
+      "heartbeat": "lub: 60 Hz thump; dub: slightly higher and softer",
+      "repost_swish": "soft air swish following the ring's rotation",
+      "wind": "band-passed noise swell, panned left→right with the ash",
+      "bell": "single clear bell D5, 2 s tail",
+      "low_tone": "soft D3 swell, 1 s",
+      "tuk": "soft muted wooden tap",
+      "reverse_whoosh": "reversed noise swell peaking exactly on frame 449"
+    },
+    "schedules": {
+      "ticks": "every 15 frames on 0-107, every 12 on 108-179, every 8 on 180-227; then none until one last tick at 447",
+      "heartbeat": "lub at 246, 276, 306, 336, 366, 396, 426; dub 6 frames after each lub; 4 dB softer from 315"
+    },
+    "level": "sound is the lead: master peak -1 dBFS, about -14 LUFS integrated; low-pass everything at 9 kHz",
+    "forbidden": "harsh, piercing, playful or cartoonish sounds"
+  },
+  "music": {
+    "enabled": true,
+    "drone": "slow synthesized low pad: frames 0-227 D2+A2+F3 with slow filter movement; total silence 228-245; frames 246-314 darker D2+A2; frames 315-437 opens to D2+A2+E3+A3; fades into the reverse whoosh on 438-449",
+    "level": "about 10 dB below the sfx"
+  },
+  "hook": {
+    "rule": "frame 0 already shows the hook visual in motion and the hook text fully visible; no fade-in from black, no logo, no title card",
+    "visual": "YANVAR at full blaze with flames licking toward FEVRAL; the other 11 cubes cold",
+    "on_screen_text": "2026-yilingdan nima qoldi?",
+    "sfx_accent": "accent + note A3 at frame 0"
+  },
+  "scenes": [
+    {
+      "id": 1, "role": "hook", "frames": "0-107",
+      "on_screen_text": "2026-yilingdan nima qoldi?", "accent": "nima qoldi?",
+      "visual": "fire chain YANVAR→MAY by fire_timeline; YANVAR starts dying at 48, FEVRAL at 71, MART at 93; ember arc MART→APREL from 63",
+      "camera": "scale 1.00→1.04 on the grid centre",
+      "sfx": "accent at 0; ignite + note at 0, 24, 48, 71, 93; ember_swish at 63; crackle; ticks"
+    },
+    {
+      "id": 2, "role": "body", "frames": "108-215",
+      "on_screen_text": "N oy kulga aylandi", "accent": "N",
+      "visual": "N by fire_timeline.counter_frames (3 → 9); the chain speeds up IYUN→NOYABR; ember arcs IYUN→IYUL from 126 and SENTABR→OKTABR from 178; the row of ash cubes grows behind the fire, smoke rises",
+      "camera": "scale 1.04→1.08, centre drifts down to between rows 3 and 4",
+      "sfx": "ignite + note at 114, 134, 153, 170, 186, 201; ember_swish at 126, 178; crackle grows; ticks speed up"
+    },
+    {
+      "id": 3, "role": "re_hook", "frames": "216-245",
+      "on_screen_text": "N oy kulga aylandi", "accent": "N",
+      "visual": "N = 10 at 216, 11 at 228; fire_timeline.dekabr_attempt; from 228 nothing moves except NOYABR's flames shrinking into ash and thin smoke",
+      "camera": "holds still",
+      "sfx": "big ignite (the leap) at 216; puff on 220-227; total silence on 228-245: no drone, ticks or crackle"
+    },
+    {
+      "id": 4, "role": "payoff", "frames": "246-314",
+      "on_screen_text": "2027-yilga 1 oy qoldi", "accent": "1 oy",
+      "visual": "a 6 px ring draws itself around DEKABR in 15 frames and DEKABR's label turns cream; ring and cube pulse +4% on every heartbeat lub; at 288 the ring gains two arrowheads (repost icon) and turns one full circle in 24 frames, ease-in-out; the 11 ash cubes darken 20%",
+      "cta": { "type": "repost", "text": "Storyga qo'y — boshqalar ham o'ylasin", "from_frame": 288, "position": "small line under the main text, with a drawn repost icon (two curved arrows in a circle, accent colour) before it" },
+      "camera": "scale 1.08→1.35, centre moves toward DEKABR, ease-in-out",
+      "sfx": "dong + heartbeat from 246; repost_swish at 288; dark drone"
+    },
+    {
+      "id": 5, "role": "payoff", "frames": "315-359",
+      "on_screen_text": "Dekabr hali yonmagan", "accent": "yonmagan",
+      "visual": "a gust from the left: the 11 ash cubes crumble into flat ash flakes that stream right with turbulence and leave the frame by 359; DEKABR stands alone, its faces lighten and a soft inner glow grows; the ring stays",
+      "camera": "scale 1.35→1.8, DEKABR moves to (0.5 W, 0.50 H)",
+      "sfx": "wind on 315-351; bell at 315; heartbeat softer; drone opens"
+    },
+    {
+      "id": 6, "role": "cta", "frames": "360-449",
+      "on_screen_text": "2026-yilda o'ylagan maqsadlaringga yetdingmi?", "accent": "yetdingmi?",
+      "visual": "main text on two lines in the top zone; DEKABR centred, its ring pulsing on heartbeats; 3-4 embers drift slowly upward around it. Loop on 438-449: text and bubble fade out in 6 frames, ash flakes stream back from the right and re-form the 11 cubes in unburnt colours, the ring disappears; frame 449 matches frame 0's grid with YANVAR's top edge starting to glow orange",
+      "cta": { "type": "comment", "text": "HA yoki HALI YO'Q? Kommentda yoz", "from_frame": 376, "position": "under DEKABR (0.64-0.76 H): a speech-bubble outline holding 'HA yoki HALI YO'Q?' with HA and HALI YO'Q drawn as pills, 'Kommentda yoz' under the bubble; HA pill lights at 386, HALI YO'Q pill at 408" },
+      "camera": "scale 1.8→1.9 until 437, then back to frame-0 framing (scale 1.00, grid centre) by 449, ease-in",
+      "sfx": "low_tone at 360; tuk at 376, 386, 408; heartbeat until 426; last tick at 447; reverse_whoosh on 438-449"
+    }
+  ],
+  "qa": [
+    "extract frames 0, 120, 236, 300, 340, 400, 449: text, fire state and camera match this JSON",
+    "frame 0 shows YANVAR at full blaze and the hook text fully visible",
+    "at most 2 cubes burn at once; cube k starts dying exactly when cube k+2 ignites; DEKABR never ignites",
+    "fire is alive in every frame: flicker, rising tongues, embers, smoke; no identical flame shape on consecutive frames",
+    "every sound starts on the frame of its visual event (max 1 frame off); total silence on 228-245; heartbeat lubs match the ring pulses",
+    "video is exactly 450 frames = 15.000 s and the audio has the same duration",
+    "all text and icons inside x 0.08-0.86 W, y 0.12-0.80 H; oʻ gʻ ʼ render correctly",
+    "the repost icon is visible exactly while its line is on screen; the comment pills light at 386 and 408",
+    "no jitter in slow zoom or pan; cube edges sharp at 1.9x zoom; shape edges smooth, not jagged",
+    "frame 449 matches frame 0's composition so the loop is seamless",
+    "no jump, duplicated or missing frame at segment joins"
+  ]
+}
