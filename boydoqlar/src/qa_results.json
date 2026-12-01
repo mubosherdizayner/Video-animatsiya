@@ -1,0 +1,241 @@
+{
+ "format": {
+  "video": [
+   "h264",
+   "1080",
+   "1920",
+   "yuv420p",
+   "30/1",
+   "1386"
+  ],
+  "audio": [
+   "aac",
+   "46.210000"
+  ],
+  "ok": true
+ },
+ "frames": {
+  "total": 1386,
+  "expected": 1386,
+  "ok": true
+ },
+ "duration": {
+  "video": 46.2,
+  "audio": 46.210625,
+  "ok": true
+ },
+ "sync_frames": {
+  "checks": [
+   {
+    "t": 2.19,
+    "scene": 2,
+    "word": "Saqlangan",
+    "psnr": 40.099998474121094
+   },
+   {
+    "t": 16.61,
+    "scene": 7,
+    "word": "aldov",
+    "psnr": 39.099998474121094
+   },
+   {
+    "t": 25.29,
+    "scene": 10,
+    "word": "izohga",
+    "psnr": 40.099998474121094
+   },
+   {
+    "t": 42.18,
+    "scene": 18,
+    "word": "chiqdi,",
+    "psnr": 44.0
+   }
+  ],
+  "ok": true
+ },
+ "scene_starts": {
+  "1": {
+   "first_word": "Bo'ydoqlar,",
+   "t": 0.0,
+   "frame": 0
+  },
+  "2": {
+   "first_word": "Saqlangan",
+   "t": 2.09,
+   "frame": 63
+  },
+  "3": {
+   "first_word": "Ikki",
+   "t": 5.62,
+   "frame": 169
+  },
+  "4": {
+   "first_word": "Keyingisi",
+   "t": 8.27,
+   "frame": 248
+  },
+  "5": {
+   "first_word": "Shu",
+   "t": 10.52,
+   "frame": 316
+  },
+  "6": {
+   "first_word": "\"Men",
+   "t": 13.72,
+   "frame": 412
+  },
+  "7": {
+   "first_word": "Lekin",
+   "t": 15.34,
+   "frame": 460
+  },
+  "8": {
+   "first_word": "Lenta",
+   "t": 17.6,
+   "frame": 528
+  },
+  "9": {
+   "first_word": "Uylanmaganini",
+   "t": 21.09,
+   "frame": 633
+  },
+  "10": {
+   "first_word": "Uylanmagan",
+   "t": 23.87,
+   "frame": 716
+  },
+  "11": {
+   "first_word": "\"uylanmaganman\"",
+   "t": 26.69,
+   "frame": 801
+  },
+  "12": {
+   "first_word": "Qolganlar",
+   "t": 28.22,
+   "frame": 847
+  },
+  "13": {
+   "first_word": "Bo'ydoq",
+   "t": 30.4,
+   "frame": 912
+  },
+  "14": {
+   "first_word": "Erta",
+   "t": 32.34,
+   "frame": 970
+  },
+  "15": {
+   "first_word": "Oila",
+   "t": 34.56,
+   "frame": 1037
+  },
+  "16": {
+   "first_word": "Axir",
+   "t": 36.81,
+   "frame": 1104
+  },
+  "17": {
+   "first_word": "Tirik",
+   "t": 38.43,
+   "frame": 1153
+  },
+  "18": {
+   "first_word": "Bu",
+   "t": 40.16,
+   "frame": 1205
+  }
+ },
+ "hook_frame0": {
+  "gold_text_pixels": 13079,
+  "first_scene_image": "1a",
+  "ok": 1.0
+ },
+ "segment_joins": {
+  "psnr_prev_vs_first": [
+   10.199999809265137,
+   11.800000190734863,
+   12.399999618530273,
+   12.199999809265137,
+   3.299999952316284,
+   6.5,
+   6.800000190734863,
+   8.800000190734863,
+   12.899999618530273,
+   9.199999809265137,
+   14.300000190734863,
+   11.100000381469727,
+   10.600000381469727,
+   12.600000381469727,
+   12.0,
+   10.100000381469727,
+   12.899999618530273
+  ],
+  "ok": 1.0
+ },
+ "voice_vs_sfx": {
+  "voice_rms_db": 64.30000305175781,
+  "sfx_rms_db": 48.900001525878906,
+  "ok": 1.0
+ },
+ "subtitles_in_frame": {
+  "too_wide": [],
+  "y": 0.745,
+  "ok": true
+ },
+ "end_card_safe_zone": {
+  "min_x": 83,
+  "max_x": 997,
+  "min_y": 312,
+  "max_y": 1468,
+  "ok": true
+ },
+ "end_card_timing": {
+  "line1": 42.08,
+  "chiqdi": 42.08,
+  "names": [
+   42.6,
+   42.77,
+   42.94,
+   43.11,
+   43.28
+  ],
+  "rahmat": 42.6,
+  "keyingisida": 43.45,
+  "line3": [
+   42.6,
+   43.45,
+   44.2,
+   44.46,
+   45.14,
+   45.22,
+   45.5
+  ],
+  "shine_from": 45.4,
+  "names_not_spoken": true
+ },
+ "letters": {
+  "sample": [
+   "Boʻydoqlar",
+   "toʻy",
+   "toʻqqizinchi",
+   "oʻninchi",
+   "oʻttiz",
+   "koʻpchilik",
+   "koʻrsatadi",
+   "boʻlsangiz",
+   "koʻrsin",
+   "Boʻydoq",
+   "doʻstingizga",
+   "masʼuliyatini",
+   "koʻp"
+  ],
+  "ascii_apostrophes": [],
+  "ok": true
+ },
+ "cut_1a_1b": {
+  "cut_frame": 39,
+  "tup_at": 1.3,
+  "image_before": "1a",
+  "image_after": "1b"
+ }
+}

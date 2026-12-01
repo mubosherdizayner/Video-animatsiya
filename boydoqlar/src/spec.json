@@ -1,0 +1,128 @@
+{
+  "task": "Build an animated vertical video from the attached voice-over audio, the attached Google Flow frames and the scenes below.",
+  "workflow": [
+    "If the audio file or the frame images are not attached, ask for them and stop.",
+    "Frames come from Google Flow, named by scenes[].image (1a, 1b, 2 … 17); match by file name, else by upload order. Keep every frame exactly as drawn: never redraw, recolour or restyle characters; only move frames and draw the overlays named in scenes. Scale each frame once with Lanczos to cover 1080x1920 at the largest zoom it uses (centre-crop if the ratio differs) and cache it.",
+    "Get word-level timestamps from the audio.",
+    "Write the code by render.code, then do render.check_first.",
+    "Render the full video once by render, with subtitles drawn into the frames; add sound effects and mix the audio.",
+    "Run every qa check; if one fails, fix it and re-render only the affected segments.",
+    "Show the final MP4 in the chat as a downloadable video. Keep explanations short."
+  ],
+  "output": {
+    "container": "mp4", "resolution": "1080x1920", "fps": 30,
+    "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac",
+    "duration": "equal to audio duration"
+  },
+  "render": {
+    "goal": "same final quality, faster: never lower resolution, fps, anti-aliasing or detail of the final video",
+    "code": "one short data-driven script: scenes read from this JSON, one generic scene renderer, shared helpers; no per-scene copy-paste, no dead code, no long comments; fix by editing only the changed lines, never rewrite the whole file",
+    "frame": "frame(t) is a pure function of time; rain, snow and particles use fixed random seeds",
+    "cache": "build once at full size and reuse: sky, far layers, paper grain, vignette, loaded images, hero poses, subtitle word images, fonts",
+    "antialias": "supersample 2x only inside the bounding box of moving shapes, never the whole frame",
+    "effects": "blur and glow made once on the sprite and moved with it; per-frame blur only where the shape changes, only inside its bounding box",
+    "motion": "parallax, zoom and pan with subpixel affine transforms, no integer-pixel jitter, no ffmpeg zoompan; uploaded images are moved, not redrawn",
+    "pixels": "numpy vectorized; no Python per-pixel loops",
+    "segments": "split the timeline at scene boundaries on integer frame indices; render segments in parallel on all CPU cores; pipe raw RGB frames to ffmpeg, no PNG files",
+    "encode": "every segment: libx264 -preset veryfast -crf 18 -pix_fmt yuv420p; join with ffmpeg concat -c copy; mux audio last: -c:v copy -c:a aac -b:a 192k -movflags +faststart",
+    "check_first": "before the full render, render key frames at full 1080x1920 (0.0 s, the middle of every scene, every cta moment), check them and fix every issue in one pass",
+    "preview": "only if motion is in doubt: whole video at 540x960, 15 fps (all sizes relative to W and H); the final render is always 1080x1920, 30 fps",
+    "long_runs": "run the full render in the background with a progress log; keep finished segments, so a timeout resumes instead of restarting",
+    "fixes": "after the full render, re-render only the changed segments, then re-join and re-mux"
+  },
+  "style": {
+    "look": "2D flat chibi cartoon. Every character and setting comes from the Flow frames; code only moves frames and draws overlays (phone captions, icons, glows, particles, end card) in the same flat style: flat fills, soft rounded shapes, smooth edges.",
+    "palette": "night bedroom (scenes 1-5, 7): deep blue #1B2340-#2B3A63, phone glow #CFE3FF; daydream street (scene 6): warm daylight with a soft warm vignette; black space (scenes 8-17): #000000, warm spotlight #FFD58A, phone glow #CFE3FF, toy-house glow #F0A54A; accent for icons and key subtitle words: gold #F2B84B",
+    "character": "MUBOSHER: chibi Uzbek young man exactly as in the frames: fair skin with a warm yellowish tone, green chapan with gold trim (the most saturated colour in every frame), red sash, black Chust doppi with white pattern. Never redraw or recolour any character in code.",
+    "reference": "The Flow frames are the reference; scenes[].image names the frame file(s) of each scene.",
+    "icons": "emoji in on_screen_text are drawn as flat vector icons in code (gold #F2B84B), never from an emoji font",
+    "motion": "every scene has movement, no static frames"
+  },
+  "timing": {
+    "method": "faster-whisper word_timestamps",
+    "language": "uz",
+    "subtitle_text_source": "script text in scenes, never the transcript",
+    "fallback": "if the model cannot load: split sentences by pauses detected from audio energy, then spread words by character count"
+  },
+  "sync": {
+    "scene_change": "at the first spoken word of each scene's text",
+    "subtitle": "each word appears exactly when spoken",
+    "max_offset_frames": 1
+  },
+  "subtitles": {
+    "mode": "one word at a time",
+    "look": "single word centred horizontally, bold rounded sans, white #FFFFFF with a 6 px outline #141A2E and a soft drop shadow, 3-frame pop 92%->100%; words aldov, uylanmaganman, mas'uliyatini, yetim in gold #F2B84B",
+    "display_letters": "show o' g' O' G' as oʻ gʻ Oʻ Gʻ (U+02BB) and other apostrophes as ʼ (U+02BC)",
+    "font": "must render oʻ gʻ ʼ correctly",
+    "size": "large, high contrast",
+    "position": "inside platform safe zone, above bottom UI; in scenes 2 and 4 keep clear of the phone screen",
+    "off": "during scene 18, where the end-card text replaces subtitles"
+  },
+  "sfx": {
+    "source": "synthesize in code, no downloads",
+    "use": "only key actions listed in scenes",
+    "level": "well below voice (e.g. -18 dB), ducked under speech",
+    "forbidden": "harsh, piercing or annoying sounds"
+  },
+  "music": { "enabled": false, "level": "below sfx" },
+  "hook": {
+    "rule": "frame 0 already shows the hook visual in motion and the hook text; no fade-in from black, no logo, no title card",
+    "audio_start": "if the voice-over starts with more than 0.3 s of silence, trim it before getting timestamps",
+    "visual": "image 1a moving from frame 0: slow push-in, phone glow flickering warm/cool on MUBOSHER's shocked face, then the phone falls on his face (cut to 1b)",
+    "on_screen_text": "2009-yilliklar uylandi. Siz-chi?",
+    "sfx_accent": "one soft accent at 0.0 s"
+  },
+  "scenes": [
+    { "id": 1, "role": "hook", "image": ["1a", "1b"], "text": "Bo'ydoqlar, shu yerdamisiz?", "visual": "1a: MUBOSHER on his back under the ko'rpa holding the phone above his face, frozen in shock; draw a flickering warm/cool phone glow on his face. At 55% of the scene 1a slides down 3% of H in 4 frames, hard cut to 1b (phone fallen on his face) with a 3-frame squash bump. Hook text in the upper third from frame 0 to the end of the scene.", "camera": "top-down close-up, slow push-in 100%->106%", "on_screen_text": "2009-yilliklar uylandi. Siz-chi?", "sfx": "faint festive horn melody from the phone; soft 'tup' at the cut" },
+    { "id": 2, "role": "hook", "image": ["2"], "text": "Saqlangan videoni ochmoqchi edingiz — lentaga to'y chiqdi.", "visual": "phone in MUBOSHER's hand showing the KUYOV-KELIN wedding picture; at scene start a light band sweeps up the screen area (feed jumped past the saved videos), then the caption pops in at the bottom of the screen area", "camera": "close-up, slow push-in to the screen", "on_screen_text": "2009 💍", "sfx": "soft swipe" },
+    { "id": 3, "role": "body", "image": ["3"], "text": "Ikki ming to'qqizinchi yilliklar uylanyapti.", "visual": "MUBOSHER sitting up, phone close to his face, eyes wide; phone glow flickers on his face", "camera": "medium close-up, push-in toward his eyes", "sfx": "low soft 'dum' on 'uylanyapti'" },
+    { "id": 4, "role": "body", "image": ["4"], "text": "Keyingisi — o'ninchi yilliklar.", "visual": "swipe-up transition in 6 frames (image 3 slides up, image 4 slides in): MUBOSHER holds the phone toward the camera, the 2010 couple on the screen, doppi tilted over his ear; caption pops in at the bottom of the screen area", "camera": "medium shot, small bump on 'o'ninchi'", "on_screen_text": "2010 💍", "sfx": "swipe + short soft 'ding'" },
+    { "id": 5, "role": "body", "image": ["5"], "text": "Shu o'ttiz soniyada ko'pchilik tushkunlikka tushadi:", "visual": "MUBOSHER hidden under the ko'rpa, only the top of his doppi visible, small grey rain cloud above; falling raindrop particles from the cloud, the cloud bobs gently", "camera": "medium-wide, slow push-in", "sfx": "soft raindrops" },
+    { "id": 6, "role": "body", "image": ["6"], "text": "\"Men orqada qoldim.\"", "visual": "daydream, daytime street: MUBOSHER alone at the roadside, decorated wedding car with KUYOV and KELIN driving past; enter with a 4-frame soft white dissolve; dust particles drift over MUBOSHER; soft warm vignette", "camera": "wide, slow pan in the car's direction", "sfx": "soft car horn 'bip-bip', wind" },
+    { "id": 7, "role": "re_hook", "image": ["7"], "text": "Lekin bu yerda bitta aldov bor.", "visual": "MUBOSHER's head out of the ko'rpa, looking into the camera, index finger raised; on the first word freeze 6 frames with a 2-frame shake, then a small grey 'puf' particle burst where the rain cloud was", "camera": "medium close-up, snap zoom 100%->108% on 'aldov'", "sfx": "soft 'tsk' on the freeze, 'puf'" },
+    { "id": 8, "role": "payoff", "image": ["8"], "text": "Lenta ota-onasi uylantirgan bir-ikkitasini ko'rsatadi.", "visual": "black space, one spotlight on KUYOV and KELIN, OTA and ONA behind them; the spotlight switches on at scene start (black to full light in 3 frames)", "camera": "medium-wide, slow push-in", "sfx": "soft spotlight 'klik'" },
+    { "id": 9, "role": "payoff", "image": ["9"], "text": "Uylanmaganini esa hech kim post qilmaydi.", "visual": "rows of young men with glowing phones, MUBOSHER in the front row, tiny lit couple far away; phone glows twinkle softly", "camera": "pull-back reveal: start at 180% zoom centred on MUBOSHER, ease out to 100%", "sfx": "soft 'vush'" },
+    { "id": 10, "role": "cta", "image": ["10"], "text": "Uylanmagan bo'lsangiz, izohga yilingizni yozib,", "visual": "MUBOSHER typing, looking up and pointing above his head; on 'izohga' a comment-bubble icon (rounded speech bubble, cream #FFF6E0 fill, gold #F2B84B outline) pops in where he points, with the on-screen text inside and three typing dots", "camera": "medium close-up, gentle push-in", "on_screen_text": "Yilingiz — uylanmaganman", "sfx": "soft keyboard clicks" },
+    { "id": 11, "role": "cta", "image": ["11"], "text": "\"uylanmaganman\" deng.", "visual": "MUBOSHER pointing up, rows of young men behind him; small glowing speech bubbles (no text, cream with gold outline) rise from each phone like lanterns, staggered on each word", "camera": "medium-wide, slow tilt up", "sfx": "soft 'pop' per bubble" },
+    { "id": 12, "role": "cta", "image": ["12"], "text": "Qolganlar haqiqatni ko'rsin.", "visual": "rows from behind, empty black above; the bubbles multiply and drift up until the black space looks like a starry sky", "camera": "wide, slow tilt up", "sfx": "faint soft chime" },
+    { "id": 13, "role": "cta", "image": ["13"], "text": "Bo'ydoq do'stingizga ham yuboring.", "visual": "MUBOSHER in a throwing pose toward DOST, who raises his hands; from the first word a flat gold #F2B84B paper-plane icon flies from MUBOSHER's hand along a small arc with a faint trail and lands in DOST's hands on 'yuboring'", "camera": "medium, slight pan following the plane", "sfx": "soft 'vush'" },
+    { "id": 14, "role": "payoff", "image": ["14"], "text": "Erta yoki kech muhim emas.", "visual": "warm spotlight, MUBOSHER laying the hourglass on its side; a few drawn sand grains slide and stop on 'muhim emas'", "camera": "medium, slow push-in", "sfx": "light sand trickle that stops" },
+    { "id": 15, "role": "payoff", "image": ["15"], "text": "Oila mas'uliyatini bilib uylaning.", "visual": "MUBOSHER holding the small glowing toy house in both palms; its amber openings pulse gently", "camera": "medium close-up, slow push-in", "sfx": "warm low tone" },
+    { "id": 16, "role": "payoff", "image": ["16"], "text": "Axir ajrimlar ko'p.", "visual": "his hands holding the toy house split in two halves; on 'ajrimlar' a 6-frame shake and a bright amber crack flash, then the glow flickers", "camera": "close-up, micro push-in", "sfx": "light 'chirs' crack" },
+    { "id": 17, "role": "payoff", "image": ["17"], "text": "Tirik yetim bolalar ham.", "visual": "two large house halves left and right, BOLA alone between them hugging his knees, MUBOSHER at the right edge holding his phone face-down; on the last word the phone pulses once with the same cool glow as scene 1 (loop to the start)", "camera": "wide, very slow push-in toward BOLA", "sfx": "soft phone buzz on the last word, then near silence" },
+    { "id": 18, "role": "end_card", "image": [], "text": "Bu qism besh kishining donati bilan chiqdi, rahmat! Keyingisida sizning ismingiz ham bo'lishi mumkin.", "visual": "see end_card", "camera": "static background, text animation only" }
+  ],
+  "end_card": {
+    "scene_id": 18,
+    "duration": "the spoken end-card line, about 4-5 s",
+    "names": ["lochin..w1", "bositgo.1", "diyorbek_____11111139", "nozima_of10", "davron___0101_3"],
+    "names_rule": "variable, replaced every episode; shown exactly as written (dots, underscores, digits); never spoken",
+    "number_rule": "the number in line 1 equals the number of names",
+    "background": "the last frame of scene 17, Gaussian blur of about 2% of W, darkened to about 45% brightness; built once and cached",
+    "lines": [
+      { "id": 1, "text": "Bu qism 5 kishining donati bilan chiqdi", "appear": "exactly at the start of the spoken word 'chiqdi'", "position": "upper third" },
+      { "id": 2, "text": "names", "appear": "one by one, evenly spaced from the start of the spoken 'rahmat' to the start of 'Keyingisida', each with a spark burst", "position": "centre, one name per line" },
+      { "id": 3, "text": "Rahmat! Keyingisida sizning ismingiz ham bo'lishi mumkin", "appear": "word by word, each word exactly when spoken ('Rahmat!' with the spoken 'rahmat')", "position": "lower third, above the bottom UI, wrapped to 2 lines" }
+    ],
+    "text_style": "metallic gold vertical gradient #8A6A1F -> #F7E7A1 -> #C9A227, light emboss (1-2 px highlight up-left, #5C4614 shadow down-right), bold font with U+02BB and U+02BC; oʻ gʻ shown with U+02BB",
+    "appear_animation": "each element fades in and rises 3% of H in 6 frames",
+    "fit": "all text inside the safe zone with side margins of at least 7% of W; if the names do not fit, shrink their font step by step until all fit; lines 1 and 3 shrink the same way if needed",
+    "sparks": "warm gold #F2B84B, amber #E8913A and a few soft white sparks matching the warm glow of scene 17; fixed random seed; 20-30 sparks per name, fading out in 0.6 s",
+    "shine": "in the last 0.8 s a soft diagonal gold light band sweeps across all text from upper-left to lower-right, clipped to the letters",
+    "sfx": "a soft sparkle on each name and a gentle 'shiing' with the shine, well below the voice"
+  },
+  "qa": [
+    "extract frames at 4 timestamps; subtitle and scene must match the spoken word",
+    "the frame at 0.0 s already shows the hook visual and the hook text",
+    "video duration equals audio duration",
+    "voice is clearly audible over sfx and music",
+    "no subtitle goes outside the frame",
+    "every cta scene shows its icon and the hero's gesture exactly while the cta words are spoken",
+    "no jitter in slow parallax, zoom or pan; shape edges are smooth, not jagged",
+    "total frames = duration x 30; no jump, duplicated or missing frame at segment joins",
+    "scene 1 cuts from 1a to 1b with the 'tup' sound",
+    "end card: line 1 appears on 'chiqdi', names appear one by one during 'rahmat' with sparks, line 3 words appear exactly when spoken, no name is spoken, the shine runs in the last 0.8 s",
+    "all end-card text and names fit inside the safe zone; oʻ gʻ ʼ render correctly in subtitles, captions and the end card",
+    "no character is redrawn or recoloured; frames are only moved and overlaid"
+  ]
+}

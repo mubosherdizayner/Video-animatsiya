@@ -1,0 +1,618 @@
+[
+{
+"scene": 1,
+"text": "Bo'ydoqlar,",
+"k": 0,
+"start": 0.0,
+"end": 0.52
+},
+{
+"scene": 1,
+"text": "shu",
+"k": 1,
+"start": 0.9,
+"end": 0.98
+},
+{
+"scene": 1,
+"text": "yerdamisiz?",
+"k": 2,
+"start": 0.98,
+"end": 1.52
+},
+{
+"scene": 2,
+"text": "Saqlangan",
+"k": 0,
+"start": 2.09,
+"end": 2.38
+},
+{
+"scene": 2,
+"text": "videoni",
+"k": 1,
+"start": 2.38,
+"end": 2.92
+},
+{
+"scene": 2,
+"text": "ochmoqchi",
+"k": 2,
+"start": 2.92,
+"end": 3.34
+},
+{
+"scene": 2,
+"text": "edingiz",
+"k": 3,
+"start": 3.34,
+"end": 3.76
+},
+{
+"scene": 2,
+"text": "lentaga",
+"k": 4,
+"start": 3.76,
+"end": 4.54
+},
+{
+"scene": 2,
+"text": "to'y",
+"k": 5,
+"start": 4.76,
+"end": 4.92
+},
+{
+"scene": 2,
+"text": "chiqdi.",
+"k": 6,
+"start": 4.92,
+"end": 5.16
+},
+{
+"scene": 3,
+"text": "Ikki",
+"k": 0,
+"start": 5.62,
+"end": 5.86
+},
+{
+"scene": 3,
+"text": "ming",
+"k": 1,
+"start": 5.9,
+"end": 6.04
+},
+{
+"scene": 3,
+"text": "to'qqizinchi",
+"k": 2,
+"start": 6.19,
+"end": 6.64
+},
+{
+"scene": 3,
+"text": "yilliklar",
+"k": 3,
+"start": 6.64,
+"end": 7.12
+},
+{
+"scene": 3,
+"text": "uylanyapti.",
+"k": 4,
+"start": 7.12,
+"end": 7.76
+},
+{
+"scene": 4,
+"text": "Keyingisi",
+"k": 0,
+"start": 8.27,
+"end": 8.56
+},
+{
+"scene": 4,
+"text": "o'ninchi",
+"k": 1,
+"start": 9.11,
+"end": 9.42
+},
+{
+"scene": 4,
+"text": "yilliklar.",
+"k": 2,
+"start": 9.42,
+"end": 9.9
+},
+{
+"scene": 5,
+"text": "Shu",
+"k": 0,
+"start": 10.52,
+"end": 10.64
+},
+{
+"scene": 5,
+"text": "o'ttiz",
+"k": 1,
+"start": 10.64,
+"end": 11.0
+},
+{
+"scene": 5,
+"text": "soniyada",
+"k": 2,
+"start": 11.0,
+"end": 11.58
+},
+{
+"scene": 5,
+"text": "ko'pchilik",
+"k": 3,
+"start": 11.58,
+"end": 12.2
+},
+{
+"scene": 5,
+"text": "tushkunlikka",
+"k": 4,
+"start": 12.38,
+"end": 12.86
+},
+{
+"scene": 5,
+"text": "tushadi:",
+"k": 5,
+"start": 12.99,
+"end": 13.16
+},
+{
+"scene": 6,
+"text": "\"Men",
+"k": 0,
+"start": 13.72,
+"end": 13.8
+},
+{
+"scene": 6,
+"text": "orqada",
+"k": 1,
+"start": 13.8,
+"end": 14.22
+},
+{
+"scene": 6,
+"text": "qoldim.\"",
+"k": 2,
+"start": 14.22,
+"end": 14.74
+},
+{
+"scene": 7,
+"text": "Lekin",
+"k": 0,
+"start": 15.34,
+"end": 15.58
+},
+{
+"scene": 7,
+"text": "bu",
+"k": 1,
+"start": 15.58,
+"end": 15.72
+},
+{
+"scene": 7,
+"text": "yerda",
+"k": 2,
+"start": 15.72,
+"end": 16.0
+},
+{
+"scene": 7,
+"text": "bitta",
+"k": 3,
+"start": 16.0,
+"end": 16.36
+},
+{
+"scene": 7,
+"text": "aldov",
+"k": 4,
+"start": 16.51,
+"end": 16.86
+},
+{
+"scene": 7,
+"text": "bor.",
+"k": 5,
+"start": 16.86,
+"end": 17.06
+},
+{
+"scene": 8,
+"text": "Lenta",
+"k": 0,
+"start": 17.6,
+"end": 17.88
+},
+{
+"scene": 8,
+"text": "ota-onasi",
+"k": 1,
+"start": 18.21,
+"end": 18.64
+},
+{
+"scene": 8,
+"text": "uylantirgan",
+"k": 2,
+"start": 18.64,
+"end": 19.24
+},
+{
+"scene": 8,
+"text": "bir-ikkitasini",
+"k": 3,
+"start": 19.24,
+"end": 20.02
+},
+{
+"scene": 8,
+"text": "ko'rsatadi.",
+"k": 4,
+"start": 20.18,
+"end": 20.58
+},
+{
+"scene": 9,
+"text": "Uylanmaganini",
+"k": 0,
+"start": 21.09,
+"end": 21.74
+},
+{
+"scene": 9,
+"text": "esa",
+"k": 1,
+"start": 21.8,
+"end": 21.94
+},
+{
+"scene": 9,
+"text": "hech",
+"k": 2,
+"start": 22.29,
+"end": 22.445
+},
+{
+"scene": 9,
+"text": "kim",
+"k": 3,
+"start": 22.57,
+"end": 22.62
+},
+{
+"scene": 9,
+"text": "post",
+"k": 4,
+"start": 22.78,
+"end": 22.84
+},
+{
+"scene": 9,
+"text": "qilmaydi.",
+"k": 5,
+"start": 23.0,
+"end": 23.34
+},
+{
+"scene": 10,
+"text": "Uylanmagan",
+"k": 0,
+"start": 23.87,
+"end": 24.32
+},
+{
+"scene": 10,
+"text": "bo'lsangiz,",
+"k": 1,
+"start": 24.32,
+"end": 25.02
+},
+{
+"scene": 10,
+"text": "izohga",
+"k": 2,
+"start": 25.19,
+"end": 25.46
+},
+{
+"scene": 10,
+"text": "yilingizni",
+"k": 3,
+"start": 25.46,
+"end": 26.06
+},
+{
+"scene": 10,
+"text": "yozib,",
+"k": 4,
+"start": 26.06,
+"end": 26.4
+},
+{
+"scene": 11,
+"text": "\"uylanmaganman\"",
+"k": 0,
+"start": 26.69,
+"end": 27.2
+},
+{
+"scene": 11,
+"text": "deng.",
+"k": 1,
+"start": 27.2,
+"end": 27.68
+},
+{
+"scene": 12,
+"text": "Qolganlar",
+"k": 0,
+"start": 28.22,
+"end": 28.76
+},
+{
+"scene": 12,
+"text": "haqiqatni",
+"k": 1,
+"start": 29.02,
+"end": 29.5
+},
+{
+"scene": 12,
+"text": "ko'rsin.",
+"k": 2,
+"start": 29.62,
+"end": 29.88
+},
+{
+"scene": 13,
+"text": "Bo'ydoq",
+"k": 0,
+"start": 30.4,
+"end": 30.76
+},
+{
+"scene": 13,
+"text": "do'stingizga",
+"k": 1,
+"start": 30.76,
+"end": 31.32
+},
+{
+"scene": 13,
+"text": "ham",
+"k": 2,
+"start": 31.32,
+"end": 31.56
+},
+{
+"scene": 13,
+"text": "yuboring.",
+"k": 3,
+"start": 31.56,
+"end": 31.88
+},
+{
+"scene": 14,
+"text": "Erta",
+"k": 0,
+"start": 32.34,
+"end": 32.54
+},
+{
+"scene": 14,
+"text": "yoki",
+"k": 1,
+"start": 32.72,
+"end": 33.06
+},
+{
+"scene": 14,
+"text": "kech",
+"k": 2,
+"start": 33.25,
+"end": 33.46
+},
+{
+"scene": 14,
+"text": "muhim",
+"k": 3,
+"start": 33.46,
+"end": 33.74
+},
+{
+"scene": 14,
+"text": "emas.",
+"k": 4,
+"start": 33.74,
+"end": 34.12
+},
+{
+"scene": 15,
+"text": "Oila",
+"k": 0,
+"start": 34.56,
+"end": 34.82
+},
+{
+"scene": 15,
+"text": "mas'uliyatini",
+"k": 1,
+"start": 34.82,
+"end": 35.46
+},
+{
+"scene": 15,
+"text": "bilib",
+"k": 2,
+"start": 35.46,
+"end": 35.92
+},
+{
+"scene": 15,
+"text": "uylaning.",
+"k": 3,
+"start": 36.02,
+"end": 36.34
+},
+{
+"scene": 16,
+"text": "Axir",
+"k": 0,
+"start": 36.81,
+"end": 37.04
+},
+{
+"scene": 16,
+"text": "ajrimlar",
+"k": 1,
+"start": 37.14,
+"end": 37.52
+},
+{
+"scene": 16,
+"text": "ko'p.",
+"k": 2,
+"start": 37.73,
+"end": 37.78
+},
+{
+"scene": 17,
+"text": "Tirik",
+"k": 0,
+"start": 38.43,
+"end": 38.68
+},
+{
+"scene": 17,
+"text": "yetim",
+"k": 1,
+"start": 38.89,
+"end": 38.96
+},
+{
+"scene": 17,
+"text": "bolalar",
+"k": 2,
+"start": 38.96,
+"end": 39.28
+},
+{
+"scene": 17,
+"text": "ham.",
+"k": 3,
+"start": 39.28,
+"end": 39.62
+},
+{
+"scene": 18,
+"text": "Bu",
+"k": 0,
+"start": 40.16,
+"end": 40.22
+},
+{
+"scene": 18,
+"text": "qism",
+"k": 1,
+"start": 40.22,
+"end": 40.64
+},
+{
+"scene": 18,
+"text": "besh",
+"k": 2,
+"start": 40.64,
+"end": 40.8
+},
+{
+"scene": 18,
+"text": "kishining",
+"k": 3,
+"start": 40.8,
+"end": 41.24
+},
+{
+"scene": 18,
+"text": "donati",
+"k": 4,
+"start": 41.24,
+"end": 41.66
+},
+{
+"scene": 18,
+"text": "bilan",
+"k": 5,
+"start": 41.75,
+"end": 41.96
+},
+{
+"scene": 18,
+"text": "chiqdi,",
+"k": 6,
+"start": 42.08,
+"end": 42.26
+},
+{
+"scene": 18,
+"text": "rahmat!",
+"k": 7,
+"start": 42.6,
+"end": 42.94
+},
+{
+"scene": 18,
+"text": "Keyingisida",
+"k": 8,
+"start": 43.45,
+"end": 43.92
+},
+{
+"scene": 18,
+"text": "sizning",
+"k": 9,
+"start": 44.2,
+"end": 44.46
+},
+{
+"scene": 18,
+"text": "ismingiz",
+"k": 10,
+"start": 44.46,
+"end": 45.04
+},
+{
+"scene": 18,
+"text": "ham",
+"k": 11,
+"start": 45.14,
+"end": 45.22
+},
+{
+"scene": 18,
+"text": "bo'lishi",
+"k": 12,
+"start": 45.22,
+"end": 45.5
+},
+{
+"scene": 18,
+"text": "mumkin.",
+"k": 13,
+"start": 45.5,
+"end": 45.86
+}
+]
