@@ -38,15 +38,17 @@ ROT0, ROTN, DARK = rx(r'at (\d+) the ring', V4), rx(r'circle in (\d+) frames', V
 SHR = rx(r'(\d+)% shrink', SP['style']['ash']) / 100
 SIL0, SIL1 = num(rx(r'total silence on (\d+-\d+)', SCN[3]['sfx'], str))
 SIL1 += 1
+FZ = SP['dekabr_freeze']; FZ0, FZN = FZ['from_frame'], FZ['grow_frames']
 
 def hx(h): return np.array([int(h[i:i + 2], 16) for i in (1, 3, 5)]) / 255.0
 P = {k: hx(v) for k, v in dict(
     bg='#050506', lift='#0C0C0E', top='#3A434B', front='#2A3138', side='#1E2429', label='#8C9AA3', ember='#F2A55C',
     smoke='#1A1A1D', glow='#E1742F', atop='#1B1D20', afront='#141517', aside='#101113', crack='#C2471F',
-    crack2='#2C2F33', alabel='#2E3236', cream='#F4EDDF', dtop='#4A545C', dfront='#3A434B', dside='#2A3138',
+    crack2='#2C2F33', alabel='#2E3236', cream='#F4EDDF',
     accent='#E1742F', ink='#050506').items()}
 FLAME = [hx(c) for c in ('#7A2414', '#C2471F', '#E1742F', '#F2A55C', '#F7D08A')]
 TH = (0.05, 0.22, 0.4, 0.58, 0.76)
+IP = {k: hx(v) for k, v in FZ['palette'].items()}
 
 # ---------- helpers ----------
 def cl(x, a=0.0, b=1.0): return min(max(x, a), b)
@@ -230,6 +232,7 @@ def radial(n, rgb, prof):
     return to_surf(np.broadcast_to(rgb, (n, n, 3)), prof(r))
 GLOW = radial(512, P['glow'], lambda r: np.exp(-4 * r * r) * (1 - r) ** .5)
 BLOB = radial(128, P['smoke'], lambda r: (1 - r * r) ** 2)
+STEAM = radial(128, IP['steam'], lambda r: (1 - r * r) ** 2)
 def build_bg():
     y, x = np.mgrid[0:H, 0:W] + .5; r = np.hypot((x - W / 2) / (W / 2), (y - H / 2) / (H / 2))
     bg = to_surf(mix(P['bg'], P['lift'], np.exp(-1.6 * r * r)[..., None]), np.ones((H, W)))
@@ -403,14 +406,15 @@ for k in range(11):
             cr.append((f, np.array(u), np.array(v)))
     CRK.append(cr)
 
-def cube_label(ctx, k, d, rgb, glow=0.0, a=1.0):
+def cube_label(ctx, k, d, rgb, glow=0.0, a=1.0, edge=0.0):
     sz = min(34, .76 * FW / ext(MONTHS[k], 1)[4]) * (1 - SHR * d); e = ext(MONTHS[k], sz)
     ctx.save(); font(ctx, sz); ctx.move_to(95 - e[0] - e[2] / 2, 170 - 85 * (1 - SHR * d) - e[1] - e[3] / 2); ctx.text_path(MONTHS[k])
+    if edge > 0: ctx.set_line_width(5); ctx.set_source_rgba(.11, .17, .21, .55 * edge * a); ctx.stroke_preserve()
     if glow > 0:
         for lw, ga in ((8, .14), (4, .25)): ctx.set_line_width(lw); ctx.set_source_rgba(*P['ember'], ga * glow * a); ctx.stroke_preserve()
     ctx.set_source_rgba(*rgb, a); ctx.fill(); ctx.restore()
 
-def draw_cube(ctx, k, t, d, cols, lab, glow=0.0, pulse=1.0, a=1.0):
+def draw_cube(ctx, k, t, d, cols, lab, glow=0.0, pulse=1.0, a=1.0, deco=None, edge=0.0):
     ctx.save()
     if pulse != 1: ctx.translate(*CEN[k]); ctx.scale(pulse, pulse); ctx.translate(-CEN[k][0], -CEN[k][1])
     ctx.translate(*ORG[k]); sil, fr, top, side = solid(d, k)
@@ -423,7 +427,8 @@ def draw_cube(ctx, k, t, d, cols, lab, glow=0.0, pulse=1.0, a=1.0):
                 if ca <= 0: continue
                 ctx.move_to(*pts[0]); [ctx.line_to(*p) for p in pts[1:]]
                 ctx.set_line_width(lw); ctx.set_source_rgba(*c, ca * a); ctx.stroke()
-    cube_label(ctx, k, d, lab, glow, a)
+    if deco: deco(ctx)
+    cube_label(ctx, k, d, lab, glow, a, edge)
     ctx.restore()
     return fr, top
 
@@ -432,6 +437,42 @@ ASH = [P['atop'], P['afront'], P['aside']]
 def ash_cols(k, t):
     ch = max(.22 * _grow(k, t), ashd(k, t)); dk = 1 - DARK * ss(ramp(t, S4, S4 + 15)) * ashd(k, t)
     return [mix(u, a, ch) * dk for u, a in zip(UNB, ASH)], dk
+
+def frost_geo():
+    r = np.random.default_rng(1212); segs = []
+    def grow(x, y, ang, ln, depth):
+        for _ in range(int(ln / 9)):
+            nx, ny = x + 9 * math.cos(ang), y + 9 * math.sin(ang)
+            if not (2 <= nx <= 188 and 6 <= ny <= 168): return
+            segs.append((x, y, nx, ny))
+            if depth < 2 and r.random() < .35: grow(nx, ny, ang + r.choice([-1, 1]) * 1.05, ln * .45, depth + 1)
+            x, y, ang = nx, ny, ang + r.normal(0, .18)
+    for y0 in np.linspace(20, 160, 7) + r.normal(0, 6, 7): grow(2, y0, r.normal(0, .35), r.uniform(90, 170), 0)
+    for _ in range(3): grow(r.uniform(10, 60), 168, -r.uniform(.6, 1.2), r.uniform(60, 120), 1)
+    xs = np.linspace(-3, 193, 14); ys = 3 + 7 * r.random(14)
+    cap = [(-3, 0)] + list(zip(xs, ys)) + [(223, -48), (28, -53)]
+    ic = [(x, 3 + 7 * np.interp(x, xs, ys / 7 - 3 / 7) + 3, r.uniform(10, 30), r.uniform(7, 10)) for x in np.sort(r.uniform(12, 182, 7))]
+    segs = np.array(segs); mx, my = (segs[:, 0] + segs[:, 2]) / 2, (segs[:, 1] + segs[:, 3]) / 2
+    return segs[~((mx > 20) & (mx < 170) & (my > 56) & (my < 114))], cap, ic
+FROST = frost_geo()
+
+def frost(ctx, p, a):
+    if a <= 0: return
+    sx = -10 + 260 * p; segs, cap, ic = FROST
+    g = cairo.LinearGradient(0, 0, 190, 0); g.add_color_stop_rgba(0, *IP['frost'], .2 * a); g.add_color_stop_rgba(1, *IP['frost'], .05 * a)
+    ctx.save(); ctx.rectangle(-30, -80, 290, 280); ctx.clip()
+    if p < 1: ctx.push_group()
+    ctx.rectangle(0, 0, 190, 170); ctx.set_source(g); ctx.fill()
+    ctx.set_line_width(1.5); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*IP['frost'], .65 * a)
+    for x0, y0, x1, y1 in segs[(segs[:, 0] + segs[:, 2]) / 2 < sx]: ctx.move_to(x0, y0); ctx.line_to(x1, y1)
+    ctx.stroke(); poly(ctx, cap, IP['snow'], a)
+    if p < 1:
+        m = cairo.LinearGradient(sx - 45, 0, sx, 0); m.add_color_stop_rgba(0, 0, 0, 0, 1); m.add_color_stop_rgba(1, 0, 0, 0, 0)
+        ctx.pop_group_to_source(); ctx.mask(m)
+    ctx.restore()
+    for x, yb, L, w in ic:
+        gr = cl((sx - x) / 40)
+        if gr > 0: poly(ctx, [(x - w / 2, yb), (x + w / 2, yb), (x + .1 * w, yb + L * gr)], IP['icicle'], .95 * a)
 
 def draw_cubes(ctx, t, s):
     loop = t >= LOOP; T, Fc, cen, rel, prm, K_, tb = FLK[0 if loop else 1]
@@ -455,14 +496,15 @@ def draw_cubes(ctx, t, s):
             rl = S5 + 15 * (c0[:, 0] - GL) / (3 * BW + 2 * GX) + 3 * r.random(n); ta = np.maximum(t - rl + 1, 0)
             for (x, y), q, rr in zip(c0 + np.stack([3 * ta + 2.2 * ta ** 2, -1.5 * ta + 14 * np.sin(.3 * ta + 6 * r.random(n))], 1), ta, 1.2 + 2 * r.random(n)):
                 if q > 0: ctx.arc(x, y, rr, 0, 2 * math.pi); ctx.set_source_rgba(*P['crack2'], .9); ctx.fill()
-    light = ss(ramp(t, S5, S5 + 30)) * (1 - ss(ramp(t, LOOP, NF - 1)))
-    lab = mix(P['label'], P['cream'], ss(ramp(t, S4, S4 + RING_IN)) * (1 - ss(ramp(t, LOOP, NF - 1))))
+    thaw = 1 - ss(ramp(t, LOOP, NF - 1)); frz = ss(ramp(t, FZ0 - 1, FZ0 + FZN - 1)) * thaw; light = ss(ramp(t, S5, S5 + 30)) * thaw
+    lab = mix(mix(P['label'], IP['label'], frz), P['cream'], ss(ramp(t, S4, S4 + RING_IN)) * thaw)
     pul = 1 + PULSE * beat(t)
-    fr, top = draw_cube(ctx, DK, t, 0, [mix(u, P[k], light) for u, k in zip(UNB, ('dtop', 'dfront', 'dside'))], lab, pulse=pul)
+    fr, top = draw_cube(ctx, DK, t, 0, [mix(mix(u, IP[k], frz), IP['light_' + k], light) for u, k in zip(UNB, ('top', 'front', 'side'))], lab, pulse=pul,
+                        deco=lambda c: frost(c, ss(ramp(t, FZ0 - 1, FZ0 + FZN - 1)), frz), edge=frz)
     ig = ss(ramp(t, S5, SCN[5]['b'])) * (1 - ss(ramp(t, LOOP, LOOP + 8)))
     ctx.save(); ctx.translate(*CEN[DK]); ctx.scale(pul, pul); ctx.translate(-CEN[DK][0], -CEN[DK][1]); ctx.translate(*ORG[DK])
     if ig > 0:
-        g = cairo.RadialGradient(100, 70, 0, 100, 70, 170); g.add_color_stop_rgba(0, *P['cream'], .4 * ig); g.add_color_stop_rgba(1, *P['cream'], 0)
+        g = cairo.RadialGradient(95, 45, 0, 95, 45, 170); g.add_color_stop_rgba(0, *IP['inner_glow'], .3 * ig); g.add_color_stop_rgba(1, *IP['inner_glow'], 0)
         for pp in solid(0, DK)[1:]: ctx.move_to(*pp[0]); [ctx.line_to(*p) for p in pp[1:]]; ctx.close_path()
         ctx.set_source(g); ctx.fill()
     fl = (1 - ramp(t, ATT0 + 3, ATT1)) * (ATT0 <= t < ATT1) * (.65 + .35 * flick(3, t))
@@ -507,7 +549,7 @@ def draw_fire(ctx, t, cm):
         for i in range(9):
             q = t - (ATT0 + 4) - 2 * r[i, 0]
             if 0 <= q < 35 + 15 * r[i, 1]:
-                blob(ctx, BLOB, TB[0] - 8 + 20 * r[i, 2] + .3 * q, TB[1] - 10 + 50 * r[i, 3] - (.6 + .5 * r[i, 4]) * q, 8 + .7 * q, .55 * math.sin(math.pi * q / (35 + 15 * r[i, 1])))
+                blob(ctx, STEAM, TB[0] - 8 + 20 * r[i, 2] + .3 * q, TB[1] - 10 + 50 * r[i, 3] - (.6 + .5 * r[i, 4]) * q, 8 + .7 * q, .3 * math.sin(math.pi * q / (35 + 15 * r[i, 1])))
     for k in act:
         F_, wb_ = flame_field(k, t); flame_patch(ctx, F_, wb_, cm)
     if life > 0: flame_patch(ctx, F, wb, cm)
@@ -543,10 +585,13 @@ def draw_drift(ctx, t):
     for j in range(4):
         per = 64 + 9 * j; q = (t - S6 + 17 * j) % per; c = int((t - S6 + 17 * j) // per)
         r = np.random.default_rng(1000 + 10 * j + c).random(4); th = math.pi * (.15 + .7 * r[0]) + math.pi * (j % 2)
-        x = CEN[DK][0] + (185 + 45 * r[1]) * math.cos(th) + 6 * math.sin(.1 * q); y = CEN[DK][1] + 150 * math.sin(th) + 40 - .55 * q
-        al = vis * math.sin(math.pi * q / per) ** 1.5
-        ctx.arc(x, y, 7, 0, 2 * math.pi); ctx.set_source_rgba(*P['ember'], .2 * al); ctx.fill()
-        ctx.arc(x, y, 2.8, 0, 2 * math.pi); ctx.set_source_rgba(*P['ember'], .95 * al); ctx.fill()
+        x = CEN[DK][0] + (185 + 45 * r[1]) * math.cos(th) + 10 * math.sin(.07 * q + 6 * r[2]); y = CEN[DK][1] + 150 * math.sin(th) - 60 + .7 * q
+        al = vis * math.sin(math.pi * q / per) ** 1.5; rot = .02 * q + 6 * r[3]; sz = 8 + 4 * r[2]
+        ctx.set_line_width(1.6); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_source_rgba(*IP['snowflake'], .9 * al)
+        for i in range(3):
+            c, s_ = math.cos(rot + i * math.pi / 3) * sz, math.sin(rot + i * math.pi / 3) * sz
+            ctx.move_to(x - c, y - s_); ctx.line_to(x + c, y + s_)
+        ctx.stroke()
 
 SURF = None
 def frame(t):
@@ -612,6 +657,13 @@ def snd(name, dur=None, big=False, f=None, seed=0):
     if name == 'low_tone':
         t = tt(1.0); f0 = nfreq('D3'); x = np.sin(2 * np.pi * f0 * t) + .25 * np.sin(4 * np.pi * f0 * t) + .1 * np.sin(6 * np.pi * f0 * t)
         return norm(x * np.clip(t / .35, 0, 1) ** 2 * (1 - np.clip((t - .45) / .55, 0, 1)) ** 2)
+    if name == 'freeze':
+        t = tt(dur); r = np.random.default_rng(seed); x = np.zeros(len(t))
+        for c in np.sort(r.uniform(0, 1, 18) ** .7 * dur):
+            i = int(c * SR); L = min(len(t) - i, 900); tl = np.arange(L) / SR
+            x[i:i + L] += r.uniform(.2, 1) * np.sin(2 * np.pi * r.uniform(2200, 5200) * tl) * ev(tl, .0003, r.uniform(.003, .009))
+        sh = sum(np.sin(2 * np.pi * nfreq(n) * t * (1 + dt)) for n in ('D6', 'A6') for dt in (0, .004)) * .08 * (t / dur) ** 2
+        return norm(filt(x + sh, 'low', 6000))
     if name == 'tuk':
         t = tt(.15); x = np.sin(2 * np.pi * 520 * t) * ev(t, .0008, .03) + .4 * np.sin(2 * np.pi * 1150 * t) * ev(t, .0005, .012)
         return norm(filt(x + .25 * filt(noise(len(t), seed), 'low', 2500) * ev(t, .0005, .004), 'low', 3000))
@@ -662,7 +714,7 @@ def audio(path):
         i = int(round(f * SPF)); x = np.atleast_2d(x); x = x if x.shape[0] == 2 else np.stack([x[0] * math.sqrt(1 - pan), x[0] * math.sqrt(1 + pan)])
         m = min(x.shape[1], n - i)
         if m > 0: buf[:, i:i + m] += g * x[:, :m]
-    G_ = dict(accent=.9, ignite=.55, note=.42, tick=.16, ember_swish=.22, puff=.3, dong=.75, lub=.8, dub=.8, repost_swish=.32, wind=.45, bell=.32, low_tone=.5, tuk=.35, reverse_whoosh=.5)
+    G_ = dict(accent=.9, ignite=.55, note=.42, tick=.16, ember_swish=.22, puff=.3, dong=.75, lub=.8, dub=.8, repost_swish=.32, wind=.45, bell=.32, low_tone=.5, tuk=.35, reverse_whoosh=.5, freeze=.22)
     for i, (nm, a, b, flag) in enumerate(cues()):
         if nm == 'note':
             k = IG.index(a) if a in IG else 0; add(S, snd(nm, f=b, seed=i), a, scr_pan(k, a), G_[nm])
@@ -751,7 +803,7 @@ def qa(outdir):
     ok('flame shape changes every frame (0-227)', min(diffs) > 0, f'min changed area {min(diffs):.3f}')
     cs = cues(); at = lambda n: sorted(c[1] for c in cs if c[0] == n)
     ev = dict(ignite=sorted(IG[1:] + [0, ATT0]), note=sorted(IG[1:] + [0]), ember_swish=[a for _, _, a in ARCS], dong=[S4], repost_swish=[ROT0],
-              wind=[S5], bell=[S5], low_tone=[S6], tuk=[CM['a'], *CM['lit']], reverse_whoosh=[LOOP], lub=LUBS, accent=[0])
+              wind=[S5], bell=[S5], low_tone=[S6], tuk=[CM['a'], *CM['lit']], reverse_whoosh=[LOOP], lub=LUBS, accent=[0], freeze=[FZ0])
     bad = {n: (at(n), v) for n, v in ev.items() if at(n) != v}
     ok('every sound starts on its visual event frame', not bad, str(bad) if bad else f'{len(cs)} cues checked')
     ok('ring pulse peaks on every lub', all(beat(L) == 1 and beat(L - 1) < 1 for L in LUBS))

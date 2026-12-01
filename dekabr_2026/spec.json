@@ -31,7 +31,7 @@
   },
   "style": {
     "look": "Minimalist flat style on black: flat shapes, no outlines, soft paper grain over the whole frame at 3% opacity, light vignette. Serious, quiet, thought-provoking. No characters.",
-    "palette": "background #050506 with a very faint centre lift #0C0C0E; unburnt cube: top #3A434B, front #2A3138, right side #1E2429, label #8C9AA3; flame layers from outer to core #7A2414, #C2471F, #E1742F, #F2A55C, #F7D08A; embers #F2A55C; smoke #1A1A1D at 40-60% alpha; fire glow #E1742F; ash: top #1B1D20, front #141517, side #101113, cracks #C2471F fading to #2C2F33, label #2E3236; DEKABR ring and label #F4EDDF; DEKABR from frame 315: top #4A545C, front #3A434B, inner glow #F4EDDF; text #F4EDDF, accent #E1742F; comment pills: #F4EDDF outline and text, when lit filled #F4EDDF with #050506 text",
+    "palette": "background #050506 with a very faint centre lift #0C0C0E; unburnt cube: top #3A434B, front #2A3138, right side #1E2429, label #8C9AA3; flame layers from outer to core #7A2414, #C2471F, #E1742F, #F2A55C, #F7D08A; embers #F2A55C; smoke #1A1A1D at 40-60% alpha; fire glow #E1742F; ash: top #1B1D20, front #141517, side #101113, cracks #C2471F fading to #2C2F33, label #2E3236; DEKABR ring and label #F4EDDF; DEKABR frozen from frame 220 and lighter ice from frame 315: see dekabr_freeze; text #F4EDDF, accent #E1742F; comment pills: #F4EDDF outline and text, when lit filled #F4EDDF with #050506 text",
     "cubes": "12 flat 3/4-view cubes seen slightly from above (front face 190x170 px, top face 50 px deep, right side 30 px); grid 3 columns x 4 rows, 60 px gaps across, 50 px gaps down, centred at (0.47 W, 0.50 H); reading order left to right, top to bottom: YANVAR, FEVRAL, MART, APREL, MAY, IYUN, IYUL, AVGUST, SENTABR, OKTABR, NOYABR, DEKABR; month name centred on the front face, bold uppercase sans, auto-fit to the face width",
     "fire": "procedural flat stylized fire, alive in every frame: per burning cube 5 nested flame silhouettes from seeded fBm noise, computed only inside the flame's bounding box; tongues rise from the top face and climb the side edges; flicker 8-12 Hz; flame height 1.2-1.6x the cube height at full blaze, reached 10 frames after ignition; rising ember particles that fade; smoke wisps above the flames, drifting; glow: one cached radial sprite per cube at 35%, its intensity follows the flicker and lights the faces of cubes within 1.2 cube widths; the burning cube's label glows #F2A55C",
     "ash": "a dying cube's flames shrink into it over 15 frames; its faces turn to the ash colours and its silhouette crumbles slightly (jagged top edge, 6% shrink); cracks keep glowing and fade over the next 30 frames; thin smoke for 45 more frames",
@@ -41,8 +41,15 @@
     "ignite_frames": { "YANVAR": -12, "FEVRAL": 24, "MART": 48, "APREL": 71, "MAY": 93, "IYUN": 114, "IYUL": 134, "AVGUST": 153, "SENTABR": 170, "OKTABR": 186, "NOYABR": 201 },
     "rule": "when cube k+2 ignites, cube k starts dying to ash, so at most 2 cubes burn at once; YANVAR is already at full blaze at frame 0",
     "row_jumps": "an ember arc flies from the last cube of a row to the first cube of the next row, starting 8 frames before ignition: MART→APREL, IYUN→IYUL, SENTABR→OKTABR",
-    "dekabr_attempt": "frame 216: a flame tongue leaps from NOYABR to DEKABR's left edge and OKTABR starts dying; DEKABR's left face flickers orange until frame 228, then the tongue dies in a small smoke puff; NOYABR starts dying at frame 228; DEKABR never ignites",
+    "dekabr_attempt": "frame 216: a flame tongue leaps from NOYABR to DEKABR's left edge and OKTABR starts dying; DEKABR's left face flickers orange until frame 228 while, from frame 220, the touch flash-freezes DEKABR (dekabr_freeze) and the tongue dies in a small steam puff; NOYABR starts dying at frame 228; DEKABR never ignites",
     "counter_frames": "ash count N changes when a cube starts dying: 3 at 108, 4 at 114, 5 at 134, 6 at 153, 7 at 170, 8 at 186, 9 at 201, 10 at 216, 11 at 228"
+  },
+  "dekabr_freeze": {
+    "idea": "December is winter: the fire cannot take it, it freezes",
+    "from_frame": 220, "grow_frames": 8,
+    "look": "frost crystals grow across DEKABR's faces from its left edge, a snow cap settles on the top face, short icicles hang from the front face's upper edge, the faces turn icy blue; once frozen it stays still through the silence",
+    "palette": { "top": "#7F9DAE", "front": "#5E7D8F", "side": "#476373", "label": "#DCEBF2", "frost": "#DCEBF2", "snow": "#E8F1F5", "icicle": "#BFD9E6", "light_top": "#9DBACA", "light_front": "#6E8FA3", "light_side": "#52738A", "steam": "#DCEBF2", "inner_glow": "#EAF4F8", "snowflake": "#EAF4F8" },
+    "thaw": "on 438-449 the ice melts back to the unburnt colours so frame 449 matches frame 0"
   },
   "sync": {
     "rule": "every visual event and its sound start on the same frame",
@@ -73,7 +80,8 @@
       "bell": "single clear bell D5, 2 s tail",
       "low_tone": "soft D3 swell, 1 s",
       "tuk": "soft muted wooden tap",
-      "reverse_whoosh": "reversed noise swell peaking exactly on frame 449"
+      "reverse_whoosh": "reversed noise swell peaking exactly on frame 449",
+      "freeze": "ice forming: sparse soft crystalline crackle with a faint high shimmer, never piercing"
     },
     "schedules": {
       "ticks": "every 15 frames on 0-107, every 12 on 108-179, every 8 on 180-227; then none until one last tick at 447",
@@ -111,9 +119,9 @@
     {
       "id": 3, "role": "re_hook", "frames": "216-245",
       "on_screen_text": "N oy kulga aylandi", "accent": "N",
-      "visual": "N = 10 at 216, 11 at 228; fire_timeline.dekabr_attempt; from 228 nothing moves except NOYABR's flames shrinking into ash and thin smoke",
+      "visual": "N = 10 at 216, 11 at 228; fire_timeline.dekabr_attempt; DEKABR freezes on 220-227 (dekabr_freeze); from 228 nothing moves except NOYABR's flames shrinking into ash and thin smoke",
       "camera": "holds still",
-      "sfx": "big ignite (the leap) at 216; puff on 220-227; total silence on 228-245: no drone, ticks or crackle"
+      "sfx": "big ignite (the leap) at 216; puff on 220-227; freeze on 220-227; total silence on 228-245: no drone, ticks or crackle"
     },
     {
       "id": 4, "role": "payoff", "frames": "246-314",
@@ -126,14 +134,14 @@
     {
       "id": 5, "role": "payoff", "frames": "315-359",
       "on_screen_text": "Dekabr hali yonmagan", "accent": "yonmagan",
-      "visual": "a gust from the left: the 11 ash cubes crumble into flat ash flakes that stream right with turbulence and leave the frame by 359; DEKABR stands alone, its faces lighten and a soft inner glow grows; the ring stays",
+      "visual": "a gust from the left: the 11 ash cubes crumble into flat ash flakes that stream right with turbulence and leave the frame by 359; DEKABR stands alone, frozen: its ice lightens and a soft icy inner glow grows; the ring stays",
       "camera": "scale 1.35→1.8, DEKABR moves to (0.5 W, 0.50 H)",
       "sfx": "wind on 315-351; bell at 315; heartbeat softer; drone opens"
     },
     {
       "id": 6, "role": "cta", "frames": "360-449",
       "on_screen_text": "2026-yilda o'ylagan maqsadlaringga yetdingmi?", "accent": "yetdingmi?",
-      "visual": "main text on two lines in the top zone; DEKABR centred, its ring pulsing on heartbeats; 3-4 embers drift slowly upward around it. Loop on 438-449: text and bubble fade out in 6 frames, ash flakes stream back from the right and re-form the 11 cubes in unburnt colours, the ring disappears; frame 449 matches frame 0's grid with YANVAR's top edge starting to glow orange",
+      "visual": "main text on two lines in the top zone; DEKABR centred, its ring pulsing on heartbeats; 3-4 snowflakes drift slowly down around it. Loop on 438-449: text and bubble fade out in 6 frames, ash flakes stream back from the right and re-form the 11 cubes in unburnt colours, the ring disappears and DEKABR's ice melts back to unburnt colours; frame 449 matches frame 0's grid with YANVAR's top edge starting to glow orange",
       "cta": { "type": "comment", "text": "HA yoki HALI YO'Q? Kommentda yoz", "from_frame": 376, "position": "under DEKABR (0.64-0.76 H): a speech-bubble outline holding 'HA yoki HALI YO'Q?' with HA and HALI YO'Q drawn as pills, 'Kommentda yoz' under the bubble; HA pill lights at 386, HALI YO'Q pill at 408" },
       "camera": "scale 1.8→1.9 until 437, then back to frame-0 framing (scale 1.00, grid centre) by 449, ease-in",
       "sfx": "low_tone at 360; tuk at 376, 386, 408; heartbeat until 426; last tick at 447; reverse_whoosh on 438-449"
