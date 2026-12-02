@@ -1,0 +1,1183 @@
+{
+ "duration": 60.0,
+ "frames": 1800,
+ "gaps": [
+  24.275,
+  41.185
+ ],
+ "whisper": [
+  {
+   "w": "Bu",
+   "s": 0.0,
+   "e": 0.14
+  },
+  {
+   "w": "tamchidan",
+   "s": 0.14,
+   "e": 0.6
+  },
+  {
+   "w": "keyin,",
+   "s": 0.6,
+   "e": 1.16
+  },
+  {
+   "w": "ferozani",
+   "s": 1.18,
+   "e": 1.82
+  },
+  {
+   "w": "hechkim",
+   "s": 1.82,
+   "e": 2.3
+  },
+  {
+   "w": "kormadi.",
+   "s": 2.3,
+   "e": 2.74
+  },
+  {
+   "w": "Ushe",
+   "s": 3.3799999999999972,
+   "e": 3.74
+  },
+  {
+   "w": "kecha,",
+   "s": 3.74,
+   "e": 4.02
+  },
+  {
+   "w": "Mubosher",
+   "s": 4.1,
+   "e": 4.66
+  },
+  {
+   "w": "opasi,",
+   "s": 4.66,
+   "e": 5.02
+  },
+  {
+   "w": "Nilufarni",
+   "s": 5.2,
+   "e": 5.86
+  },
+  {
+   "w": "derezadan",
+   "s": 5.86,
+   "e": 6.32
+  },
+  {
+   "w": "yashirinche",
+   "s": 6.32,
+   "e": 7.02
+  },
+  {
+   "w": "chqip",
+   "s": 7.02,
+   "e": 7.3
+  },
+  {
+   "w": "ketkanini",
+   "s": 7.3,
+   "e": 7.72
+  },
+  {
+   "w": "kordi.",
+   "s": 7.72,
+   "e": 8.18
+  },
+  {
+   "w": "U",
+   "s": 8.26,
+   "e": 8.68
+  },
+  {
+   "w": "indamadi.",
+   "s": 8.68,
+   "e": 9.34
+  },
+  {
+   "w": "Unin",
+   "s": 9.54,
+   "e": 10.12
+  },
+  {
+   "w": "xamsira",
+   "s": 10.12,
+   "e": 10.58
+  },
+  {
+   "w": "baridi.",
+   "s": 10.58,
+   "e": 10.98
+  },
+  {
+   "w": "Nilufar,",
+   "s": 11.44,
+   "e": 12.16
+  },
+  {
+   "w": "Sherzodnin",
+   "s": 12.2,
+   "e": 12.86
+  },
+  {
+   "w": "ziyofatige",
+   "s": 12.86,
+   "e": 13.48
+  },
+  {
+   "w": "ketiyatkanidi.",
+   "s": 13.48,
+   "e": 14.18
+  },
+  {
+   "w": "Duganasa,",
+   "s": 14.62,
+   "e": 15.34
+  },
+  {
+   "w": "feroza",
+   "s": 15.42,
+   "e": 15.88
+  },
+  {
+   "w": "ister",
+   "s": 15.88,
+   "e": 16.24
+  },
+  {
+   "w": "-istamaz",
+   "s": 16.24,
+   "e": 16.7
+  },
+  {
+   "w": "ergeshti.",
+   "s": 16.7,
+   "e": 17.4
+  },
+  {
+   "w": "Feroza,",
+   "s": 17.58,
+   "e": 18.3
+  },
+  {
+   "w": "dedi,",
+   "s": 18.36,
+   "e": 18.74
+  },
+  {
+   "w": "Nilu,",
+   "s": 18.9,
+   "e": 19.56
+  },
+  {
+   "w": "ketaylik,",
+   "s": 19.56,
+   "e": 20.1
+  },
+  {
+   "w": "buyur",
+   "s": 20.26,
+   "e": 20.58
+  },
+  {
+   "w": "bizni",
+   "s": 20.58,
+   "e": 20.84
+  },
+  {
+   "w": "keymaz.",
+   "s": 20.84,
+   "e": 21.16
+  },
+  {
+   "w": "Nilufar,",
+   "s": 21.52,
+   "e": 22.24
+  },
+  {
+   "w": "kluk",
+   "s": 22.24,
+   "e": 22.6
+  },
+  {
+   "w": "koya",
+   "s": 22.6,
+   "e": 22.84
+  },
+  {
+   "w": "qaldi.",
+   "s": 22.84,
+   "e": 23.18
+  },
+  {
+   "w": "Nilufar,",
+   "s": 26.24,
+   "e": 26.96
+  },
+  {
+   "w": "Sherzod",
+   "s": 27.0,
+   "e": 27.56
+  },
+  {
+   "w": "bilan",
+   "s": 27.56,
+   "e": 27.76
+  },
+  {
+   "w": "uyge",
+   "s": 27.76,
+   "e": 28.0
+  },
+  {
+   "w": "kirip",
+   "s": 28.0,
+   "e": 28.32
+  },
+  {
+   "w": "getdi.",
+   "s": 28.32,
+   "e": 28.66
+  },
+  {
+   "w": "Feroza,",
+   "s": 28.66,
+   "e": 29.5
+  },
+  {
+   "w": "kesilgan",
+   "s": 29.6,
+   "e": 30.18
+  },
+  {
+   "w": "barmağini",
+   "s": 30.18,
+   "e": 30.78
+  },
+  {
+   "w": "ushlep,",
+   "s": 30.78,
+   "e": 31.26
+  },
+  {
+   "w": "hovuz",
+   "s": 31.28,
+   "e": 31.88
+  },
+  {
+   "w": "boyida",
+   "s": 31.88,
+   "e": 32.22
+  },
+  {
+   "w": "yalgiz",
+   "s": 32.22,
+   "e": 32.68
+  },
+  {
+   "w": "qaldi.",
+   "s": 32.68,
+   "e": 33.12
+  },
+  {
+   "w": "Lekin,",
+   "s": 33.620000000000005,
+   "e": 34.06
+  },
+  {
+   "w": "u",
+   "s": 34.06,
+   "e": 34.22
+  },
+  {
+   "w": "yalgiz",
+   "s": 34.22,
+   "e": 35.1
+  },
+  {
+   "w": "yemasti.",
+   "s": 35.1,
+   "e": 35.46
+  },
+  {
+   "w": "Butalar",
+   "s": 36.84,
+   "e": 37.72
+  },
+  {
+   "w": "arasida,",
+   "s": 37.72,
+   "e": 38.24
+  },
+  {
+   "w": "Sardorning",
+   "s": 38.36,
+   "e": 39.12
+  },
+  {
+   "w": "akasi",
+   "s": 39.12,
+   "e": 39.48
+  },
+  {
+   "w": "Rustam",
+   "s": 39.48,
+   "e": 39.96
+  },
+  {
+   "w": "suratgi",
+   "s": 39.96,
+   "e": 40.48
+  },
+  {
+   "w": "alardi.",
+   "s": 40.48,
+   "e": 40.74
+  },
+  {
+   "w": "Bir",
+   "s": 43.68,
+   "e": 44.56
+  },
+  {
+   "w": "saniyadan",
+   "s": 44.56,
+   "e": 45.0
+  },
+  {
+   "w": "keyin,",
+   "s": 45.0,
+   "e": 45.46
+  },
+  {
+   "w": "hovuz",
+   "s": 45.48,
+   "e": 46.1
+  },
+  {
+   "w": "boyi",
+   "s": 46.1,
+   "e": 46.48
+  },
+  {
+   "w": "bosh",
+   "s": 46.48,
+   "e": 46.72
+  },
+  {
+   "w": "yedi.",
+   "s": 46.72,
+   "e": 46.96
+  },
+  {
+   "w": "Fakat,",
+   "s": 47.08,
+   "e": 47.88
+  },
+  {
+   "w": "kozoynak",
+   "s": 47.94,
+   "e": 48.58
+  },
+  {
+   "w": "qaldi.",
+   "s": 48.58,
+   "e": 49.04
+  },
+  {
+   "w": "Ertas",
+   "s": 49.88,
+   "e": 50.32
+  },
+  {
+   "w": "kuni,",
+   "s": 50.32,
+   "e": 50.64
+  },
+  {
+   "w": "Rustam",
+   "s": 50.68,
+   "e": 51.2
+  },
+  {
+   "w": "suratni",
+   "s": 51.2,
+   "e": 51.66
+  },
+  {
+   "w": "chqardi.",
+   "s": 51.66,
+   "e": 52.02
+  },
+  {
+   "w": "Ferozanin",
+   "s": 52.28,
+   "e": 53.16
+  },
+  {
+   "w": "artida,",
+   "s": 53.16,
+   "e": 53.54
+  },
+  {
+   "w": "Dev",
+   "s": 53.68,
+   "e": 54.06
+  },
+  {
+   "w": "turardi.",
+   "s": 54.06,
+   "e": 54.48
+  },
+  {
+   "w": "Ziyofatki",
+   "s": 54.98,
+   "e": 55.86
+  },
+  {
+   "w": "sudraydigan,",
+   "s": 55.86,
+   "e": 56.42
+  },
+  {
+   "w": "duganangizgi",
+   "s": 56.5,
+   "e": 57.12
+  },
+  {
+   "w": "yubarin.",
+   "s": 57.12,
+   "e": 57.46
+  },
+  {
+   "w": "Davamib.",
+   "s": 57.66,
+   "e": 58.54
+  },
+  {
+   "w": "Nilufar,",
+   "s": 58.66,
+   "e": 58.78
+  },
+  {
+   "w": "abuna",
+   "s": 58.84,
+   "e": 59.38
+  },
+  {
+   "w": "boling.",
+   "s": 59.38,
+   "e": 59.76
+  }
+ ],
+ "words": [
+  {
+   "scene": 1,
+   "raw": "Bu",
+   "first": true,
+   "s": 0.11,
+   "e": 0.19
+  },
+  {
+   "scene": 1,
+   "raw": "tomchidan",
+   "first": false,
+   "s": 0.3,
+   "e": 0.6
+  },
+  {
+   "scene": 1,
+   "raw": "keyin",
+   "first": false,
+   "s": 0.62,
+   "e": 1.16
+  },
+  {
+   "scene": 1,
+   "raw": "Feruzani",
+   "first": false,
+   "s": 1.18,
+   "e": 1.82
+  },
+  {
+   "scene": 1,
+   "raw": "hech",
+   "first": false,
+   "s": 1.82,
+   "e": 2.094
+  },
+  {
+   "scene": 1,
+   "raw": "kim",
+   "first": false,
+   "s": 2.15,
+   "e": 2.29
+  },
+  {
+   "scene": 1,
+   "raw": "ko'rmadi.",
+   "first": false,
+   "s": 2.29,
+   "e": 2.74
+  },
+  {
+   "scene": 2,
+   "raw": "O'sha",
+   "first": true,
+   "s": 3.55,
+   "e": 3.74
+  },
+  {
+   "scene": 2,
+   "raw": "kecha",
+   "first": false,
+   "s": 3.82,
+   "e": 4.02
+  },
+  {
+   "scene": 2,
+   "raw": "Mubosher",
+   "first": false,
+   "s": 4.1,
+   "e": 4.66
+  },
+  {
+   "scene": 3,
+   "raw": "opasi",
+   "first": true,
+   "s": 4.67,
+   "e": 5.02
+  },
+  {
+   "scene": 3,
+   "raw": "Nilufarning",
+   "first": false,
+   "s": 5.2,
+   "e": 5.8
+  },
+  {
+   "scene": 3,
+   "raw": "derazadan",
+   "first": false,
+   "s": 5.8,
+   "e": 6.32
+  },
+  {
+   "scene": 3,
+   "raw": "yashirincha",
+   "first": false,
+   "s": 6.35,
+   "e": 7.0
+  },
+  {
+   "scene": 3,
+   "raw": "chiqib",
+   "first": false,
+   "s": 7.0,
+   "e": 7.3
+  },
+  {
+   "scene": 3,
+   "raw": "ketganini",
+   "first": false,
+   "s": 7.36,
+   "e": 7.72
+  },
+  {
+   "scene": 3,
+   "raw": "ko'rdi.",
+   "first": false,
+   "s": 7.88,
+   "e": 8.18
+  },
+  {
+   "scene": 4,
+   "raw": "U",
+   "first": true,
+   "s": 8.68,
+   "e": 8.76
+  },
+  {
+   "scene": 4,
+   "raw": "indamadi:",
+   "first": false,
+   "s": 8.89,
+   "e": 9.34
+  },
+  {
+   "scene": 5,
+   "raw": "uning",
+   "first": true,
+   "s": 9.95,
+   "e": 10.12
+  },
+  {
+   "scene": 5,
+   "raw": "ham",
+   "first": false,
+   "s": 10.21,
+   "e": 10.317
+  },
+  {
+   "scene": 5,
+   "raw": "siri",
+   "first": false,
+   "s": 10.43,
+   "e": 10.58
+  },
+  {
+   "scene": 5,
+   "raw": "bor",
+   "first": false,
+   "s": 10.72,
+   "e": 10.8
+  },
+  {
+   "scene": 5,
+   "raw": "edi.",
+   "first": false,
+   "s": 10.805,
+   "e": 10.98
+  },
+  {
+   "scene": 6,
+   "raw": "Nilufar",
+   "first": true,
+   "s": 11.65,
+   "e": 12.16
+  },
+  {
+   "scene": 6,
+   "raw": "Sherzodning",
+   "first": false,
+   "s": 12.32,
+   "e": 12.81
+  },
+  {
+   "scene": 6,
+   "raw": "ziyofatiga",
+   "first": false,
+   "s": 12.81,
+   "e": 13.41
+  },
+  {
+   "scene": 6,
+   "raw": "ketayotgan",
+   "first": false,
+   "s": 13.41,
+   "e": 13.98
+  },
+  {
+   "scene": 6,
+   "raw": "edi.",
+   "first": false,
+   "s": 13.98,
+   "e": 14.18
+  },
+  {
+   "scene": 7,
+   "raw": "Dugonasi",
+   "first": true,
+   "s": 14.94,
+   "e": 15.34
+  },
+  {
+   "scene": 7,
+   "raw": "Feruza",
+   "first": false,
+   "s": 15.57,
+   "e": 15.88
+  },
+  {
+   "scene": 7,
+   "raw": "istar-istamas",
+   "first": false,
+   "s": 16.08,
+   "e": 16.58
+  },
+  {
+   "scene": 7,
+   "raw": "ergashdi.",
+   "first": false,
+   "s": 16.58,
+   "e": 17.4
+  },
+  {
+   "scene": 8,
+   "raw": "Feruza",
+   "first": true,
+   "s": 17.94,
+   "e": 18.3
+  },
+  {
+   "scene": 8,
+   "raw": "dedi:",
+   "first": false,
+   "s": 18.63,
+   "e": 18.74
+  },
+  {
+   "scene": 8,
+   "raw": "«Nilu,",
+   "first": false,
+   "s": 19.28,
+   "e": 19.56
+  },
+  {
+   "scene": 8,
+   "raw": "ketaylik.",
+   "first": false,
+   "s": 19.73,
+   "e": 20.1
+  },
+  {
+   "scene": 9,
+   "raw": "Bu",
+   "first": true,
+   "s": 20.38,
+   "e": 20.46
+  },
+  {
+   "scene": 9,
+   "raw": "yer",
+   "first": false,
+   "s": 20.465,
+   "e": 20.58
+  },
+  {
+   "scene": 9,
+   "raw": "bizniki",
+   "first": false,
+   "s": 20.58,
+   "e": 20.84
+  },
+  {
+   "scene": 9,
+   "raw": "emas.»",
+   "first": false,
+   "s": 20.93,
+   "e": 21.16
+  },
+  {
+   "scene": 10,
+   "raw": "Nilufar",
+   "first": true,
+   "s": 21.76,
+   "e": 22.24
+  },
+  {
+   "scene": 10,
+   "raw": "kulib",
+   "first": false,
+   "s": 22.42,
+   "e": 22.6
+  },
+  {
+   "scene": 10,
+   "raw": "qo'ya",
+   "first": false,
+   "s": 22.69,
+   "e": 22.84
+  },
+  {
+   "scene": 10,
+   "raw": "qoldi.",
+   "first": false,
+   "s": 22.93,
+   "e": 23.18
+  },
+  {
+   "scene": 12,
+   "raw": "Nilufar",
+   "first": true,
+   "s": 26.5,
+   "e": 26.96
+  },
+  {
+   "scene": 12,
+   "raw": "Sherzod",
+   "first": false,
+   "s": 27.11,
+   "e": 27.56
+  },
+  {
+   "scene": 12,
+   "raw": "bilan",
+   "first": false,
+   "s": 27.59,
+   "e": 27.76
+  },
+  {
+   "scene": 12,
+   "raw": "uyga",
+   "first": false,
+   "s": 27.87,
+   "e": 28.0
+  },
+  {
+   "scene": 12,
+   "raw": "kirib",
+   "first": false,
+   "s": 28.16,
+   "e": 28.32
+  },
+  {
+   "scene": 12,
+   "raw": "ketdi.",
+   "first": false,
+   "s": 28.4,
+   "e": 28.65
+  },
+  {
+   "scene": 13,
+   "raw": "Feruza",
+   "first": true,
+   "s": 28.65,
+   "e": 29.5
+  },
+  {
+   "scene": 13,
+   "raw": "kesilgan",
+   "first": false,
+   "s": 29.6,
+   "e": 30.18
+  },
+  {
+   "scene": 13,
+   "raw": "barmog'ini",
+   "first": false,
+   "s": 30.2,
+   "e": 30.78
+  },
+  {
+   "scene": 13,
+   "raw": "ushlab,",
+   "first": false,
+   "s": 30.78,
+   "e": 31.26
+  },
+  {
+   "scene": 14,
+   "raw": "hovuz",
+   "first": true,
+   "s": 31.27,
+   "e": 31.71
+  },
+  {
+   "scene": 14,
+   "raw": "bo'yida",
+   "first": false,
+   "s": 31.71,
+   "e": 32.22
+  },
+  {
+   "scene": 14,
+   "raw": "yolg'iz",
+   "first": false,
+   "s": 32.23,
+   "e": 32.68
+  },
+  {
+   "scene": 14,
+   "raw": "qoldi.",
+   "first": false,
+   "s": 32.8,
+   "e": 33.12
+  },
+  {
+   "scene": 15,
+   "raw": "Lekin",
+   "first": true,
+   "s": 33.7,
+   "e": 34.06
+  },
+  {
+   "scene": 15,
+   "raw": "u",
+   "first": false,
+   "s": 34.22,
+   "e": 34.3
+  },
+  {
+   "scene": 15,
+   "raw": "yolg'iz",
+   "first": false,
+   "s": 34.305,
+   "e": 35.06
+  },
+  {
+   "scene": 15,
+   "raw": "emasdi.",
+   "first": false,
+   "s": 35.06,
+   "e": 35.46
+  },
+  {
+   "scene": 16,
+   "raw": "Butalar",
+   "first": true,
+   "s": 37.39,
+   "e": 37.72
+  },
+  {
+   "scene": 16,
+   "raw": "orasida",
+   "first": false,
+   "s": 37.72,
+   "e": 38.24
+  },
+  {
+   "scene": 16,
+   "raw": "Sardorning",
+   "first": false,
+   "s": 38.55,
+   "e": 39.12
+  },
+  {
+   "scene": 16,
+   "raw": "akasi",
+   "first": false,
+   "s": 39.12,
+   "e": 39.48
+  },
+  {
+   "scene": 16,
+   "raw": "Rustam",
+   "first": false,
+   "s": 39.48,
+   "e": 39.9
+  },
+  {
+   "scene": 17,
+   "raw": "suratga",
+   "first": true,
+   "s": 39.9,
+   "e": 40.45
+  },
+  {
+   "scene": 17,
+   "raw": "olardi.",
+   "first": false,
+   "s": 40.45,
+   "e": 40.74
+  },
+  {
+   "scene": 20,
+   "raw": "Bir",
+   "first": true,
+   "s": 44.49,
+   "e": 44.57
+  },
+  {
+   "scene": 20,
+   "raw": "soniyadan",
+   "first": false,
+   "s": 44.575,
+   "e": 45.0
+  },
+  {
+   "scene": 20,
+   "raw": "keyin",
+   "first": false,
+   "s": 45.19,
+   "e": 45.46
+  },
+  {
+   "scene": 20,
+   "raw": "hovuz",
+   "first": false,
+   "s": 45.54,
+   "e": 45.91
+  },
+  {
+   "scene": 20,
+   "raw": "bo'yi",
+   "first": false,
+   "s": 45.91,
+   "e": 46.48
+  },
+  {
+   "scene": 20,
+   "raw": "bo'sh",
+   "first": false,
+   "s": 46.48,
+   "e": 46.72
+  },
+  {
+   "scene": 20,
+   "raw": "edi.",
+   "first": false,
+   "s": 46.87,
+   "e": 46.96
+  },
+  {
+   "scene": 21,
+   "raw": "Faqat",
+   "first": true,
+   "s": 47.55,
+   "e": 47.88
+  },
+  {
+   "scene": 21,
+   "raw": "ko'zoynak",
+   "first": false,
+   "s": 48.18,
+   "e": 48.58
+  },
+  {
+   "scene": 21,
+   "raw": "qoldi.",
+   "first": false,
+   "s": 48.77,
+   "e": 49.04
+  },
+  {
+   "scene": 22,
+   "raw": "Ertasi",
+   "first": true,
+   "s": 50.08,
+   "e": 50.32
+  },
+  {
+   "scene": 22,
+   "raw": "kuni",
+   "first": false,
+   "s": 50.49,
+   "e": 50.64
+  },
+  {
+   "scene": 22,
+   "raw": "Rustam",
+   "first": false,
+   "s": 50.84,
+   "e": 51.13
+  },
+  {
+   "scene": 22,
+   "raw": "suratni",
+   "first": false,
+   "s": 51.13,
+   "e": 51.63
+  },
+  {
+   "scene": 22,
+   "raw": "chiqardi.",
+   "first": false,
+   "s": 51.63,
+   "e": 52.02
+  },
+  {
+   "scene": 23,
+   "raw": "Feruzaning",
+   "first": true,
+   "s": 52.64,
+   "e": 53.16
+  },
+  {
+   "scene": 23,
+   "raw": "ortida",
+   "first": false,
+   "s": 53.16,
+   "e": 53.54
+  },
+  {
+   "scene": 23,
+   "raw": "Dev",
+   "first": false,
+   "s": 53.84,
+   "e": 54.06
+  },
+  {
+   "scene": 23,
+   "raw": "turardi.",
+   "first": false,
+   "s": 54.28,
+   "e": 54.48
+  },
+  {
+   "scene": 24,
+   "raw": "Ziyofatga",
+   "first": true,
+   "s": 55.35,
+   "e": 55.86
+  },
+  {
+   "scene": 24,
+   "raw": "sudraydigan",
+   "first": false,
+   "s": 55.86,
+   "e": 56.42
+  },
+  {
+   "scene": 24,
+   "raw": "dugonangizga",
+   "first": false,
+   "s": 56.5,
+   "e": 57.12
+  },
+  {
+   "scene": 24,
+   "raw": "yuboring.",
+   "first": false,
+   "s": 57.15,
+   "e": 57.46
+  },
+  {
+   "scene": 25,
+   "raw": "Davomi",
+   "first": true,
+   "s": 58.03,
+   "e": 58.54
+  },
+  {
+   "scene": 25,
+   "raw": "bor",
+   "first": false,
+   "s": 58.61,
+   "e": 58.78
+  },
+  {
+   "scene": 25,
+   "raw": "obuna",
+   "first": false,
+   "s": 59.06,
+   "e": 59.38
+  },
+  {
+   "scene": 25,
+   "raw": "bo'ling.",
+   "first": false,
+   "s": 59.38,
+   "e": 59.76
+  }
+ ],
+ "scene_start": {
+  "1": 0.0,
+  "2": 3.55,
+  "3": 4.67,
+  "4": 8.68,
+  "5": 9.95,
+  "6": 11.65,
+  "7": 14.94,
+  "8": 17.94,
+  "9": 20.38,
+  "10": 21.76,
+  "11": 24.275,
+  "12": 26.5,
+  "13": 28.65,
+  "14": 31.27,
+  "15": 33.7,
+  "16": 37.39,
+  "17": 39.9,
+  "18": 41.185,
+  "19": 42.385000000000005,
+  "20": 44.49,
+  "21": 47.55,
+  "22": 50.08,
+  "23": 52.64,
+  "24": 55.35,
+  "25": 58.03
+ }
+}

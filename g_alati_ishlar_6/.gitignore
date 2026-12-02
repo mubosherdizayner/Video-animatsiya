@@ -1,0 +1,5 @@
+build/*
+!build/timing.json
+!build/qa.json
+!build/audio_cues.json
+src/__pycache__/

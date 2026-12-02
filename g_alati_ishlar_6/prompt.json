@@ -1,0 +1,39 @@
+{
+  "task": "Build an animated vertical video from the attached voice-over audio, the attached frame images and the scenes below.",
+  "output": {"container": "mp4", "resolution": "1080x1920", "fps": 30, "video_codec": "h264", "pix_fmt": "yuv420p", "audio_codec": "aac", "duration": "equal to audio duration after the gaps are inserted"},
+  "style": {
+    "look": "2D kino-flat episode of the series 'G'alati ishlar', 1980s Uzbek town at night; images fill 1080x1920 (scale to cover, centre crop); code effects are flat shapes with soft edges in the same style",
+    "palette": "night yard: navy #1B2433, blue shadow #2C3A52, bulbs #F2B84B #E3683A #5FA36B #4A7FD1; red only for blood, Dev's eyes and the darkroom: #D8342A, #8E1B14, safelight #B0231B",
+    "on_screen_text": "top safe zone, cream #F4EDDF bold, thin dark outline #10141C, fades in 0.15 s and out at scene end; at 0.0 s already fully visible"
+  },
+  "timing": {"gaps": "insert 2.0 s of silence after 'qo'ya qoldi.' (scene 11) and 3.0 s after 'suratga olardi.' (scene 18 = first 1.2 s, scene 19 = the rest); scenes 11, 18, 19 have no words"},
+  "subtitles": {"mode": "one word at a time", "look": "white #FFFFFF bold, thin dark outline #10141C and soft shadow; the words 'Feruzani', 'Dev' and 'yuboring' in red #D8342A"},
+  "sfx": {"tape_music": "diegetic 1980s disco loop from the tape recorder (synth bass, soft four-on-the-floor kick, offbeat hi-hat), about -26 dB, ducked under speech; starts in scene 6, low-passed and quieter from scene 12, cut at the start of scene 18"},
+  "scenes": [
+    {"id": 1, "role": "hook", "text": "Bu tomchidan keyin Feruzani hech kim ko'rmadi.", "visual": "image 01: calm pool water with Feruza's reflection. Code: a red blood drop falls from the top centre from 0.0 s and hits the water at 0.9 s; ripple rings spread and bend the reflection and the bulb reflections, fading out by the scene end", "camera": "slow push-in 100%→108%", "on_screen_text": "U bu ziyofatga bormoqchi emasdi", "sfx": "walkie-talkie static 0.0–0.6 s; soft drop plink at impact"},
+    {"id": 2, "role": "body", "text": "O'sha kecha Mubosher", "visual": "image 02: Mubosher at his window, curtain edge in hand", "camera": "slow pan toward the window"},
+    {"id": 3, "role": "body", "text": "opasi Nilufarning derazadan yashirincha chiqib ketganini ko'rdi.", "visual": "image 03: Nilufar climbing out of the window onto the lane", "camera": "slight downward drift following her", "sfx": "soft window creak at scene start"},
+    {"id": 4, "role": "body", "text": "U indamadi:", "visual": "image 04: Mubosher pulling the curtain shut", "camera": "slow push-in on his face"},
+    {"id": 5, "role": "body", "text": "uning ham siri bor edi.", "visual": "image 05: his hand pressing the walkie-talkie to his chest. Code: its small red light pulses softly", "camera": "slow push-in"},
+    {"id": 6, "role": "body", "text": "Nilufar Sherzodning ziyofatiga ketayotgan edi.", "visual": "image 06: party in Sherzod's courtyard. Code: coloured bulbs twinkle gently", "camera": "slow pan left to right", "sfx": "tape music starts on 'ziyofatiga' (see sfx.tape_music)"},
+    {"id": 7, "role": "body", "text": "Dugonasi Feruza istar-istamas ergashdi.", "visual": "image 07: Nilufar enters the gate, Feruza follows hesitantly", "camera": "slow push-in toward Feruza", "sfx": "tape music"},
+    {"id": 8, "role": "body", "text": "Feruza dedi: «Nilu, ketaylik.", "visual": "image 08: Feruza tugs Nilufar's sleeve", "camera": "slight push-in", "sfx": "tape music"},
+    {"id": 9, "role": "body", "text": "Bu yer bizniki emas.»", "visual": "image 09: Feruza close-up, anxious. Code: bulb bokeh drifts", "camera": "slow push-in", "sfx": "tape music"},
+    {"id": 10, "role": "body", "text": "Nilufar kulib qo'ya qoldi.", "visual": "image 10: Nilufar close-up, laughing", "camera": "slight tilt up", "sfx": "tape music"},
+    {"id": 11, "role": "body", "visual": "sound only. image 11: Feruza's hands opening a lemonade bottle; code: the cap flicks off with a small motion, a thin red line appears on the fingertip", "camera": "quick push-in", "sfx": "bottle cap pop exactly on the cap motion, then a short sharp inhale; tape music continues"},
+    {"id": 12, "role": "body", "text": "Nilufar Sherzod bilan uyga kirib ketdi.", "visual": "image 12: Nilufar and Sherzod enter the house. Code: the warm door-light wedge narrows to nothing by scene end", "camera": "slow push-in to the door", "sfx": "tape music turns low-passed and quieter from this scene's first word, as behind a closed door"},
+    {"id": 13, "role": "body", "text": "Feruza kesilgan barmog'ini ushlab,", "visual": "image 13: Feruza alone on the pool rim, wide", "camera": "slow pull-back", "sfx": "muffled tape music"},
+    {"id": 14, "role": "body", "text": "hovuz bo'yida yolg'iz qoldi.", "visual": "image 14: Feruza squeezing her bleeding fingertip", "camera": "slow push-in on the fingertip", "sfx": "muffled tape music"},
+    {"id": 15, "role": "re_hook", "text": "Lekin u yolg'iz emasdi.", "visual": "image 15: point of view through bush leaves toward distant Feruza. Code: foreground leaves part slightly with parallax", "camera": "slow subpixel sway", "on_screen_text": "Kim kuzatyapti?", "sfx": "muffled tape music"},
+    {"id": 16, "role": "re_hook", "text": "Butalar orasida Sardorning akasi Rustam", "visual": "image 16: Rustam in the bushes raising his camera", "camera": "slow push-in", "sfx": "muffled tape music"},
+    {"id": 17, "role": "re_hook", "text": "suratga olardi.", "visual": "image 17: camera lens between leaves", "camera": "quick push-in to the lens", "sfx": "camera shutter click on 'olardi'; muffled tape music"},
+    {"id": 18, "role": "twist", "visual": "sound only. image 01 again: the coloured bulb reflections flicker on and off irregularly; a new drop falls and hits the water at 0.6 s, ripples bend the reflection", "camera": "static, slight push-in", "sfx": "tape music cuts at scene start; electric hum and bulb buzz on each flicker; drop plink at impact"},
+    {"id": 19, "role": "twist", "visual": "sound only. image 19: Feruza looks up; Dev stands under the mulberry tree. Code: Dev's eyes glow and pulse; bulbs flicker", "camera": "slow push-in toward Dev", "sfx": "low soft growl from 0.4 s, never harsh"},
+    {"id": 20, "role": "twist", "text": "Bir soniyadan keyin hovuz bo'yi bo'sh edi.", "visual": "image 20: empty pool rim. Code: bulbs steady, gentle water ripples", "camera": "slow pull-back", "sfx": "silence except a soft water slosh"},
+    {"id": 21, "role": "twist", "text": "Faqat ko'zoynak qoldi.", "visual": "image 21: Feruza's glasses on the rim", "camera": "slow push-in"},
+    {"id": 22, "role": "payoff", "text": "Ertasi kuni Rustam suratni chiqardi.", "visual": "image 22: Rustam lifts the photo in the red darkroom. Code: liquid drips from the photo", "camera": "slow push-in", "sfx": "liquid slosh in the tray at scene start"},
+    {"id": 23, "role": "payoff", "text": "Feruzaning ortida Dev turardi.", "visual": "image 23: photo in the developing tray. Code: the photo develops: it starts washed out, Feruza appears first, Dev's shape last, fully visible on 'Dev'", "camera": "slow push-in on Dev"},
+    {"id": 24, "role": "cta", "text": "Ziyofatga sudraydigan dugonangizga yuboring.", "visual": "image 24: Rustam frozen, holding the photo up. Code: on 'yuboring' a flat paper-plane icon (#F4EDDF, edge #D8342A) leaves the photo's edge and flies out of frame top right", "camera": "slow push-in"},
+    {"id": 25, "role": "ending", "text": "Davomi bor — obuna bo'ling.", "visual": "image 23 again: a drop falls into the tray and ripples bend the photo so Dev wobbles; the last frame's ripple matches the ripple in scene 1 so the loop joins", "camera": "slow push-in", "on_screen_text": "Davomi bor", "sfx": "drop plink; walkie-talkie click cut-off exactly at the end of 'bor', then silence under 'obuna bo'ling'"}
+  ]
+}
