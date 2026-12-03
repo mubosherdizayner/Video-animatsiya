@@ -89,7 +89,7 @@ def vignette():
 @lru_cache(None)
 def grain():
     rng = np.random.default_rng(11)
-    return [ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 0.7)[..., None] * 9.0 for _ in range(6)]
+    return [ndimage.gaussian_filter(rng.standard_normal((H, W)).astype(np.float32), 1.2)[..., None] * 6.0 for _ in range(6)]
 
 
 @lru_cache(None)
@@ -224,29 +224,26 @@ def blend(out, spr, x0, y0, alpha=1.0):
     o += s[..., :3] * alpha
 
 
-def blob(out, x, y, sig, color, a):
+def gauss(out, x, y, sig, a):
     r = int(3 * sig) + 1
-    xi, yi = int(x), int(y)
-    x0, x1, y0, y1 = max(xi - r, 0), min(xi + r + 1, W), max(yi - r, 0), min(yi + r + 1, H)
+    x0, x1, y0, y1 = max(int(x) - r, 0), min(int(x) + r + 1, W), max(int(y) - r, 0), min(int(y) + r + 1, H)
     if x1 <= x0 or y1 <= y0 or a <= 0:
-        return
+        return None, None
     gx = np.exp(-((np.arange(x0, x1) + 0.5 - x) ** 2) / (2 * sig * sig))
     gy = np.exp(-((np.arange(y0, y1) + 0.5 - y) ** 2) / (2 * sig * sig))
-    g = (a * gy[:, None] * gx[None, :])[..., None]
-    o = out[y0:y1, x0:x1]
-    o += (color - o) * g
+    return out[y0:y1, x0:x1], np.minimum(a * gy[:, None] * gx[None, :], 1)[..., None]
+
+
+def blob(out, x, y, sig, color, a):
+    o, g = gauss(out, x, y, sig, a)
+    if o is not None:
+        o += ((o.mean(-1, keepdims=True) * 0.7 if color is None else color) - o) * g
 
 
 def screen_glow(out, x, y, sig, color, a):
-    r = int(3 * sig) + 1
-    x0, x1, y0, y1 = max(int(x) - r, 0), min(int(x) + r + 1, W), max(int(y) - r, 0), min(int(y) + r + 1, H)
-    if x1 <= x0 or y1 <= y0:
-        return
-    gx = np.exp(-((np.arange(x0, x1) + 0.5 - x) ** 2) / (2 * sig * sig))
-    gy = np.exp(-((np.arange(y0, y1) + 0.5 - y) ** 2) / (2 * sig * sig))
-    g = (a * gy[:, None] * gx[None, :])[..., None] * (color / 255)
-    o = out[y0:y1, x0:x1]
-    o[:] = 255 - (255 - o) * (1 - g)
+    o, g = gauss(out, x, y, sig, a)
+    if o is not None:
+        o[:] = 255 - (255 - o) * (1 - g * (color / 255))
 
 
 # ---------- camera ----------
@@ -329,7 +326,7 @@ def led(out, cam, s, tau, t):
     x, y = to_screen(cam, L["at"])
     r = L["r"] * cam[3] / cam[0]
     if "off" in L and t >= word_t(s["id"], L["off"]):
-        blob(out, x, y, r * 0.55, np.float32([52, 50, 52]), 0.9)
+        blob(out, x, y, r * 1.1, None, 1.6)
         return
     p = 0.55 + 0.45 * math.sin(math.pi * tau / L["pulse"]) ** 2
     screen_glow(out, x, y, r * 0.7, PAL["led"], 0.85 * p)
@@ -506,14 +503,14 @@ def frame(f):
         burst(out, cam, s, tau)
     if "breath" in s:
         breath(out, cam, s, tau)
-    if s["id"] in EP["snow"]:
-        snow(out, t)
     out *= vignette()
-    out += grain()[f % 6] * np.clip(out.mean(-1, keepdims=True) / 70, 0.12, 1)
+    out += grain()[f // 2 % 6] * np.clip(out.mean(-1, keepdims=True) / 70, 0.12, 1)
     if "black_tail" in s and tau >= dur - s["black_tail"] - 1e-6:
         out[:] = 0
     if "fade_out" in s:
         out *= 1 - glide((t - word_t(s["id"], s["fade_out"])) / 1.1)
+    if s["id"] in EP["snow"]:
+        snow(out, t)
     overlays(out, s, f, tau, cam)
     return np.clip(out + 0.5, 0, 255).astype(np.uint8)
 
@@ -567,7 +564,7 @@ def sfx_event(kind, dur, rng):
         x = fade(bp(noise, 900, 4500) * am(70, 0.85) * np.clip(t / dur * 1.6, 0.2, 1), 0.02, 0.08)
     elif kind == "hit":
         f = 42 + 80 * np.exp(-t / 0.09)
-        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.35) + 0.35 * lp(noise, 2500) * np.exp(-t / 0.012)
+        x = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t / 0.22) + 0.35 * lp(noise, 2500) * np.exp(-t / 0.012)
     elif kind == "wire":
         x = sum(a * np.sin(2 * np.pi * fr * t) for fr, a in ((2150, 1), (3420, 0.6), (5230, 0.3))) * np.exp(-t / 0.1) + 0.1 * bp(noise, 3000, 7000) * np.exp(-t / 0.02)
     elif kind == "breath":
@@ -579,7 +576,7 @@ def sfx_event(kind, dur, rng):
     return x / (np.abs(x).max() + 1e-9)
 
 
-SFX_DB = {"static": -20, "wind": -24, "splash": -17, "paper": -19, "creak": -20, "steps": -18, "tear": -18, "hit": -13,
+SFX_DB = {"static": -20, "wind": -24, "splash": -17, "paper": -19, "creak": -23, "steps": -21, "tear": -18, "hit": -19,
           "wire": -22, "breath": -21, "click": -14}
 SFX_LEN = {"static": 1.9, "splash": 0.9, "paper": 0.8, "creak": 1.1, "steps": 1.5, "tear": 1.2, "hit": 1.3, "wire": 0.45, "click": 0.25}
 
@@ -612,7 +609,7 @@ def build_audio():
         fx[a:a + len(x)] += x
     env = ndimage.maximum_filter1d(np.abs(v), int(0.03 * SR))
     env = ndimage.uniform_filter1d(env, int(0.12 * SR)) / (peak + 1e-9)
-    fx *= 1 - 0.55 * np.clip(env * 2.5, 0, 1)
+    fx *= 1 - 0.65 * np.clip(env * 2.5, 0, 1)
     mix = v + fx
     mix *= min(1.0, 0.97 / np.abs(mix).max())
     for name, x in (("voice", v), ("sfx", fx), ("mix", mix)):

@@ -1,0 +1,219 @@
+{
+ "sync_4_timestamps": {
+  "ok": true,
+  "info": [
+   {
+    "t": 11.87,
+    "scene": "3b",
+    "subtitle": "tirik!",
+    "psnr_vs_render[-2,0,+2]": {
+     "-2": 27.9,
+     "0": 39.6,
+     "2": 24.8
+    }
+   },
+   {
+    "t": 37.33,
+    "scene": "8a",
+    "subtitle": "paxta",
+    "psnr_vs_render[-2,0,+2]": {
+     "-2": 18.7,
+     "0": 39.7,
+     "2": 21.9
+    }
+   },
+   {
+    "t": 42.37,
+    "scene": "9a",
+    "subtitle": "bazaga",
+    "psnr_vs_render[-2,0,+2]": {
+     "-2": 21.5,
+     "0": 40.1,
+     "2": 21.6
+    }
+   },
+   {
+    "t": 51.07,
+    "scene": "11c",
+    "subtitle": "Izohda",
+    "psnr_vs_render[-2,0,+2]": {
+     "-2": 14.6,
+     "0": 43.0,
+     "2": 18.1
+    }
+   }
+  ]
+ },
+ "hook_frame0": {
+  "ok": true,
+  "info": {
+   "scene": "1a",
+   "text": "Tobutda kim yotibdi?",
+   "psnr": 40.5
+  }
+ },
+ "duration": {
+  "ok": true,
+  "info": {
+   "expected": 53.756,
+   "video": 53.766667,
+   "audio": 53.766,
+   "inserted_gaps": [
+    1.5,
+    1.5
+   ]
+  }
+ },
+ "voice_over_sfx": {
+  "ok": true,
+  "info": {
+   "speech_vs_sfx_db": 32.1,
+   "worst_100ms_window_db": 11.8
+  }
+ },
+ "subtitles_in_frame": {
+  "ok": true,
+  "info": {
+   "min_x": 195,
+   "max_x": 885,
+   "max_bottom": 1429
+  }
+ },
+ "cta_icons_and_gesture": {
+  "ok": true,
+  "info": [
+   {
+    "scene": "11b",
+    "word": "tirikmi?",
+    "icon": "led",
+    "gesture_image": "11b",
+    "value": 175.0,
+    "ok": true
+   },
+   {
+    "scene": "11c",
+    "word": "Izohda",
+    "icon": "bubble",
+    "gesture_image": "11c",
+    "value": 0.49,
+    "ok": true
+   },
+   {
+    "scene": "11c",
+    "word": "yozing.",
+    "icon": "bubble",
+    "gesture_image": "11c",
+    "value": 0.46,
+    "ok": true
+   },
+   {
+    "scene": "11d",
+    "word": "Davomi",
+    "icon": "led",
+    "gesture_image": "11b",
+    "value": 178.5,
+    "ok": true
+   },
+   {
+    "scene": "11d",
+    "word": "bor",
+    "icon": "led_off",
+    "gesture_image": "11b",
+    "value": 3.0,
+    "ok": true
+   },
+   {
+    "scene": "11d",
+    "word": "obuna",
+    "icon": "bell",
+    "gesture_image": "11b",
+    "value": 0.15,
+    "ok": true
+   }
+  ]
+ },
+ "no_jitter": {
+  "ok": true,
+  "info": {
+   "1b": {
+    "mean_px_per_frame": [
+     1.468,
+     0.003
+    ],
+    "max_deviation_from_smooth_px": 0.153
+   },
+   "2a": {
+    "mean_px_per_frame": [
+     0.015,
+     3.493
+    ],
+    "max_deviation_from_smooth_px": 0.136
+   },
+   "3c": {
+    "mean_px_per_frame": [
+     1.081,
+     0.002
+    ],
+    "max_deviation_from_smooth_px": 0.072
+   },
+   "9a": {
+    "mean_px_per_frame": [
+     0.005,
+     1.966
+    ],
+    "max_deviation_from_smooth_px": 0.154
+   }
+  }
+ },
+ "frames_and_joins": {
+  "ok": true,
+  "info": {
+   "expected": 1613,
+   "decoded": 1613,
+   "duplicates": [],
+   "segments_ok": true,
+   "min_join_psnr": 38.2
+  }
+ },
+ "static_and_click": {
+  "ok": true,
+  "info": {
+   "static_peak_first_30ms": 0.0686,
+   "bor_word": 52.349,
+   "click_onset": 52.35
+  }
+ },
+ "snow_scenes": {
+  "ok": true,
+  "info": {
+   "with_snow": [
+    "1a",
+    "1b",
+    "2a",
+    "2b",
+    "3a",
+    "3b",
+    "3c",
+    "4a",
+    "4b",
+    "4c",
+    "9a",
+    "11a",
+    "11b",
+    "11c",
+    "11d"
+   ]
+  }
+ },
+ "format": {
+  "ok": true,
+  "info": {
+   "codec_name": "h264",
+   "pix_fmt": "yuv420p",
+   "width": 1080,
+   "height": 1920,
+   "r_frame_rate": "30/1",
+   "audio": "aac"
+  }
+ }
+}

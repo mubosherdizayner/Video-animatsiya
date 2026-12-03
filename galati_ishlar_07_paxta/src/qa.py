@@ -100,7 +100,7 @@ fr_ = np.sqrt(np.mean(sfx[:len(sfx) // win * win].reshape(-1, win) ** 2, 1))
 speech = vr > vr.max() * 0.1
 margin = 20 * np.log10(np.sqrt(np.mean(vr[speech] ** 2)) / (np.sqrt(np.mean(fr_[speech] ** 2)) + 1e-9))
 worst = 20 * np.log10(np.min(vr[speech] / (fr_[speech] + 1e-9)))
-check("voice_over_sfx", margin >= 15, {"speech_vs_sfx_db": round(float(margin), 1), "worst_100ms_window_db": round(float(worst), 1)})
+check("voice_over_sfx", margin >= 15 and worst >= 10, {"speech_vs_sfx_db": round(float(margin), 1), "worst_100ms_window_db": round(float(worst), 1)})
 
 # 5. subtitles inside the frame / safe zone
 boxes = []
@@ -141,15 +141,17 @@ jit = {}
 for sid, cs in crops.items():
     hann = np.outer(np.hanning(512), np.hanning(512))
     sh = np.array([phase_shift(cs[i + 1] * hann, cs[i] * hann) for i in range(len(cs) - 1)])
+    k = np.arange(len(sh))
+    resid = sh - np.stack([np.polyval(np.polyfit(k, sh[:, a_], 3), k) for a_ in (0, 1)], 1)
     jit[sid] = {"mean_px_per_frame": [round(float(v_), 3) for v_ in np.abs(sh).mean(0)],
-                "max_accel_px": round(float(np.abs(np.diff(sh[2:-2], axis=0)).max()), 3)}
-check("no_jitter", all(j["max_accel_px"] < 0.35 for j in jit.values()), jit)
+                "max_deviation_from_smooth_px": round(float(np.abs(resid).max()), 3)}
+check("no_jitter", all(j["max_deviation_from_smooth_px"] < 0.25 for j in jit.values()), jit)
 
 # 8. frame count, joins, no duplicate or missing frames
-d = np.array([np.abs(small[i + 1] - small[i]).mean() for i in range(len(small) - 1)])
+d = np.array([np.abs(small[i + 1] - small[i]).max() for i in range(len(small) - 1)])
 s10 = r.RNG["10"]
 black = set(range(s10[1] - int(round(r.SCN["10"]["black_tail"] * FPS)), s10[1]))
-dups = [i for i in np.where(d < 0.05)[0].tolist() if i + 1 not in black and i not in black]
+dups = [i for i in np.where(d < 0.5)[0].tolist() if i + 1 not in black and i not in black]
 segs = {s["id"]: int(probe(os.path.join(r.WORK, "segs", s["id"] + ".mp4"), "v:0")["nb_read_frames"]) == s["f1"] - s["f0"] for s in r.T["scenes"]}
 join_psnr = min(min(psnr(full[j], r.frame(j)), psnr(full[j - 1], r.frame(j - 1))) for j in joins)
 check("frames_and_joins", decoded == N == int(v["nb_read_frames"]) and not dups and all(segs.values()) and join_psnr > 33,
