@@ -1,0 +1,98 @@
+{
+ "series": "G'alati ishlar",
+ "episode": 7,
+ "title": "Paxta",
+ "audio": "../voice.mp3",
+ "frames_dir": "../frames",
+ "out": "../galati_ishlar_07_paxta.mp4",
+ "output": {
+  "W": 1080,
+  "H": 1920,
+  "fps": 30,
+  "crf": 18
+ },
+ "palette": {
+  "cream": "#EDE7DA",
+  "plate": "#0B0F14",
+  "key": "#F2C46B",
+  "flash": "#F2C46B",
+  "led": "#FF3B2F",
+  "glow": "#C9CDD2"
+ },
+ "subtitles": {
+  "key_words": [
+   "paxta",
+   "qo'g'irchoq",
+   "tirik"
+  ],
+  "y": 0.705,
+  "size": 0.084,
+  "plate_alpha": 0.6
+ },
+ "on_screen": {
+  "y": 0.215,
+  "size": 0.068
+ },
+ "timing": {
+  "model": "large-v3",
+  "language": "uz",
+  "sound_only_gaps": [
+   {
+    "scene": "7",
+    "after": "choyshabni sekin ochdi.",
+    "seconds": 1.5
+   },
+   {
+    "scene": "10",
+    "after": "ulkan yoriqni ko'rdi.",
+    "seconds": 1.5
+   }
+  ],
+  "gap_min_existing": 1.2,
+  "trim_silence_over": 0.3
+ },
+ "snow": [
+  "1a",
+  "1b",
+  "2a",
+  "2b",
+  "3a",
+  "3b",
+  "3c",
+  "4a",
+  "4b",
+  "4c",
+  "9a",
+  "11a",
+  "11b",
+  "11c",
+  "11d"
+ ],
+ "scenes": [
+  {"id": "1a", "image": "1a", "text": "Butun mahalla Sardorni dafn qildi.", "on_screen_text": "Tobutda kim yotibdi?", "cam": {"z": [1.0, 1.06], "f": [0.49, 0.6]}, "sfx": [["static", 0], ["wind", 0]]},
+  {"id": "1b", "image": "1b", "text": "Faqat uch kishi ishonmadi.", "on_screen_text": "Tobutda kim yotibdi?", "cam": {"z": [1.08, 1.09], "f": [0.5, 0.5], "pan": [[-0.03, 0], [0.03, 0]]}, "warp": [{"kind": "shake_head", "c": [0.33, 0.43], "r": [0.11, 0.08], "amp": 0.012, "hz": 1.1, "from": 0.15}], "sfx": [["wind", 0]]},
+  {"id": "2a", "image": "PLATE_L2", "text": "Ikki kun oldin", "on_screen_text": "Ikki kun oldin", "cam": {"z": [1.1, 1.12], "f": [0.5, 0.5], "pan": [[0, -0.04], [0, 0.04]]}},
+  {"id": "2b", "image": "2b", "text": "karyer suvidan bola jasadini olib chiqishgan edi.", "cam": {"z": [1.0, 1.08], "f": [0.5, 0.55]}, "sfx": [["splash", 0.25]]},
+  {"id": "3a", "image": "3a", "text": "Birinchisi Zulfiya opa edi.", "cam": {"z": [1.0, 1.06], "f": [0.62, 0.52]}},
+  {"id": "3b", "image": "3b", "text": "U qichqirdi: «U tirik! Kecha men bilan gaplashdi!»", "cam": {"z": [1.0, 1.08], "f": [0.53, 0.47], "ease": "punch", "dur": 0.35}, "shake": {"at": "U tirik!", "amp": 0.006, "dur": 0.5}, "breath": [{"at": [0.545, 0.475], "dir": [1, -0.25], "period": 1.6, "scale": 1.0}]},
+  {"id": "3c", "image": "3c", "text": "Odamlar unga achinib qarab qo'yishdi.", "cam": {"z": [1.08, 1.08], "f": [0.5, 0.5], "pan": [[0.035, 0], [-0.035, 0]]}},
+  {"id": "4a", "image": "4a", "text": "Ikkinchisi Mubosher.", "cam": {"z": [1.0, 1.14], "f": [0.667, 0.52]}, "breath": [{"at": [0.47, 0.455], "dir": [-0.3, -1], "period": 2.2, "scale": 0.45}, {"at": [0.667, 0.445], "dir": [0.2, -1], "period": 2.0, "scale": 0.45}, {"at": [0.855, 0.445], "dir": [0.3, -1], "period": 2.4, "scale": 0.45}]},
+  {"id": "4b", "image": "4b", "text": "U tobutga qarab turdi:", "cam": {"z": [1.02, 1.09], "f": [0.36, 0.36]}, "breath": [{"at": [0.38, 0.43], "dir": [0.6, -0.5], "period": 1.9, "scale": 0.8}]},
+  {"id": "4c", "image": "4c", "text": "Yetti unga Sardor tirik degan edi.", "cam": {"z": [1.0, 1.07], "f": [0.75, 0.5]}, "led": {"at": [0.756, 0.448], "r": 0.012, "pulse": 1.4}, "warp": [{"kind": "squeeze", "c": [0.78, 0.56], "r": [0.16, 0.14], "amp": 0.025, "hz": 0.7, "from": 0.3}]},
+  {"id": "5a", "image": "5a", "text": "Uchinchisi — militsiya boshlig'i Baxtiyor aka.", "cam": {"z": [1.0, 1.07], "f": [0.55, 0.45]}, "sfx": [["paper", 0.3]]},
+  {"id": "5b", "image": "5b", "text": "U bir narsani payqadi:", "cam": {"z": [1.04, 1.14], "f": [0.53, 0.33]}},
+  {"id": "5c", "image": "5c", "text": "jasadni bazaning odamlari topgan edi.", "on_screen_text": "Nega baza?", "cam": {"z": [1.0, 1.12], "f": [0.49, 0.52], "ease": "punch", "dur": 0.45}},
+  {"id": "6a", "image": "6a", "text": "Dafndan oldingi kecha u yashirincha morgga kirdi", "on_screen_text": "Dafndan bir kecha oldin", "cam": {"z": [1.0, 1.06], "f": [0.35, 0.45]}, "light": {"flicker": 0.22}, "sfx": [["creak", 0.0], ["steps", 0.9]]},
+  {"id": "6b", "image": "6b", "text": "va choyshabni sekin ochdi.", "cam": {"z": [1.0, 1.08], "f": [0.5, 0.3]}, "light": {"flicker": 0.14}},
+  {"id": "7", "image": "7", "sound_only": true, "cam": {"z": [1.14, 1.16], "f": [0.5, 0.5], "pan": [[-0.035, -0.04], [0.035, 0.04]]}, "light": {"flicker": 0.1}, "sfx": [["tear", 0.15]]},
+  {"id": "8a", "image": "8a", "text": "Jasaddan paxta chiqdi —", "on_screen_text": {"text": "Paxta?!", "at": "paxta", "big": 1.45}, "cam": {"z": [1.0, 1.1], "f": [0.58, 0.5], "ease": "punch", "dur": 0.3, "at": "paxta"}, "warp": [{"kind": "pop", "c": [0.6, 0.5], "r": [0.2, 0.13], "amp": 0.12, "at": "paxta"}], "burst": {"at": "paxta", "c": [0.6, 0.5], "n": 26}, "light": {"flicker": 0.08}, "sfx": [["hit", "paxta"]]},
+  {"id": "8b", "image": "8b", "text": "bu qo'g'irchoq edi.", "cam": {"z": [1.1, 1.0], "f": [0.4, 0.45]}, "light": {"flicker": 0.08}},
+  {"id": "9a", "image": "9a", "text": "Shu kecha Baxtiyor aka bazaga oshib tushdi", "cam": {"z": [1.1, 1.1], "f": [0.5, 0.5], "pan": [[0, 0.04], [0, -0.04]]}, "lamp": {"at": [0.84, 0.18], "r": 0.12}, "sfx": [["wire", 0.4], ["wire", 1.5]]},
+  {"id": "9b", "image": "9b", "text": "va ulkan yoriqni ko'rdi.", "cam": {"z": [1.0, 1.07], "f": [0.6, 0.45]}, "warp": [{"kind": "breathe", "c": [0.54, 0.43], "r": [0.12, 0.22], "amp": 0.03, "period": 2.0}], "particles": {"from": [0.54, 0.43], "to": [0.82, 0.5], "n": 40}, "sfx": [["breath", 0.0]], "light": {"mask": "cool", "amp": 0.12, "period": 2.0}},
+  {"id": "10", "image": "10", "sound_only": true, "cam": {"z": [1.0, 1.1], "f": [0.3, 0.4], "ease": "punch", "dur": 0.5}, "warp": [{"kind": "grip", "c": [0.12, 0.465], "r": [0.14, 0.07], "amp": 0.014, "from": 0.0, "dur": 0.35}], "black_tail": 0.3, "sfx": [["hit", 0.0]]},
+  {"id": "11a", "image": "11a", "text": "Butun mahalla qo'g'irchoqni dafn qildi.", "cam": {"z": [1.12, 1.0], "f": [0.5, 0.48]}},
+  {"id": "11b", "image": "11b", "text": "Sardor tirikmi?", "cam": {"z": [1.0, 1.05], "f": [0.47, 0.36]}, "led": {"at": [0.469, 0.38], "r": 0.012, "pulse": 1.2}},
+  {"id": "11c", "image": "11c", "text": "Izohda yozing.", "on_screen_text": "Ha / Yo'q", "cam": {"z": [1.03, 1.03], "f": [0.5, 0.5], "pan": [[-0.01, 0], [0.01, 0]]}, "led": {"at": [0.469, 0.436], "r": 0.01, "pulse": 1.2}, "bubble": {"tip": [0.9, 0.425]}},
+  {"id": "11d", "image": "11b", "text": "Davomi bor — obuna bo'ling.", "on_screen_text": {"text": "Davomi bor", "y": 0.135}, "cam": {"z": [1.05, 1.1], "f": [0.47, 0.38]}, "led": {"at": [0.469, 0.38], "r": 0.012, "pulse": 1.2, "off": "bor"}, "fade_out": "bor", "bell": "obuna", "sfx": [["click", "bor"]]}
+ ]
+}
