@@ -1,0 +1,17 @@
+{
+ "F01": {"grade": "golden", "focus": [420, 880], "glow": [[344, 850, 55]], "motes": 14},
+ "F02": {"grade": "golden", "focus": [408, 760], "glow": [[408, 760, 70]], "motes": 10},
+ "F03": {"grade": "sepia", "focus": [384, 760]},
+ "F04": {"grade": "sepia", "focus": [360, 760], "burst": [330, 1175]},
+ "F05": {"grade": "sepia", "focus": [330, 760]},
+ "F06": {"grade": "sepia", "focus": [384, 900]},
+ "F07": {"grade": "sepia", "focus": [384, 688]},
+ "F08": {"grade": "cold", "focus": [560, 640], "glow": [[652, 585, 80], [560, 1040, 110]], "crop_x": 500},
+ "F09": {"grade": "cold", "focus": [440, 560], "glow": [[238, 610, 85]], "crop_x": 392},
+ "F10": {"grade": "cold", "focus": [430, 920], "glow": [[550, 1040, 120]]},
+ "F11": {"grade": "golden", "focus": [480, 800], "motes": 12},
+ "F12": {"grade": "golden", "focus": [384, 670], "screen": [[305, 521], [463, 521], [463, 818], [305, 818]], "insert": {"image": "F08", "box": [262, 360, 578, 950]}, "motes": 8},
+ "F13": {"grade": "golden", "focus": [440, 640], "motes": 8},
+ "F14": {"grade": "golden", "focus": [560, 800], "finger": [522, 820], "motes": 10},
+ "F15": {"grade": "golden", "focus": [384, 688], "motes": 14}
+}

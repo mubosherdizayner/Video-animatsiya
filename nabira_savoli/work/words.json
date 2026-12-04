@@ -1,0 +1,681 @@
+{
+ "how": "whisper",
+ "audio_dur": 32.026125,
+ "transcript": [
+  {
+   "w": "Saksonga",
+   "s": 0.0,
+   "e": 0.66
+  },
+  {
+   "w": "kirganingizda",
+   "s": 0.66,
+   "e": 1.48
+  },
+  {
+   "w": "nabirangiz",
+   "s": 1.48,
+   "e": 2.34
+  },
+  {
+   "w": "bitta",
+   "s": 2.34,
+   "e": 2.68
+  },
+  {
+   "w": "savol",
+   "s": 2.68,
+   "e": 3.06
+  },
+  {
+   "w": "beradi.",
+   "s": 3.06,
+   "e": 3.44
+  },
+  {
+   "w": "Qanaqa",
+   "s": 3.8,
+   "e": 4.38
+  },
+  {
+   "w": "savol,",
+   "s": 4.38,
+   "e": 4.64
+  },
+  {
+   "w": "ahirida.",
+   "s": 4.84,
+   "e": 5.52
+  },
+  {
+   "w": "Oldin",
+   "s": 6.9,
+   "e": 7.38
+  },
+  {
+   "w": "janjal",
+   "s": 7.38,
+   "e": 7.78
+  },
+  {
+   "w": "çıksa,",
+   "s": 7.78,
+   "e": 8.22
+  },
+  {
+   "w": "yigitlar",
+   "s": 8.48,
+   "e": 8.86
+  },
+  {
+   "w": "kurash",
+   "s": 8.86,
+   "e": 9.22
+  },
+  {
+   "w": "tushgan.",
+   "s": 9.22,
+   "e": 9.6
+  },
+  {
+   "w": "Keyin",
+   "s": 9.98,
+   "e": 10.42
+  },
+  {
+   "w": "bir",
+   "s": 10.42,
+   "e": 10.56
+  },
+  {
+   "w": "joyga",
+   "s": 10.56,
+   "e": 10.82
+  },
+  {
+   "w": "otirib,",
+   "s": 10.82,
+   "e": 11.24
+  },
+  {
+   "w": "kelishib",
+   "s": 11.38,
+   "e": 11.78
+  },
+  {
+   "w": "olgan.",
+   "s": 11.78,
+   "e": 12.0
+  },
+  {
+   "w": "Bekorga",
+   "s": 12.54,
+   "e": 13.02
+  },
+  {
+   "w": "yetmish,",
+   "s": 13.02,
+   "e": 13.6
+  },
+  {
+   "w": "vay,",
+   "s": 13.76,
+   "e": 13.94
+  },
+  {
+   "w": "sakson",
+   "s": 14.04,
+   "e": 14.4
+  },
+  {
+   "w": "vay",
+   "s": 14.4,
+   "e": 14.58
+  },
+  {
+   "w": "yigitlari",
+   "s": 14.58,
+   "e": 15.06
+  },
+  {
+   "w": "deyilmagan.",
+   "s": 15.06,
+   "e": 15.54
+  },
+  {
+   "w": "Hozir",
+   "s": 15.96,
+   "e": 16.42
+  },
+  {
+   "w": "-chi?",
+   "s": 16.42,
+   "e": 16.58
+  },
+  {
+   "w": "Bir",
+   "s": 17.0,
+   "e": 17.26
+  },
+  {
+   "w": "-birge",
+   "s": 17.26,
+   "e": 17.5
+  },
+  {
+   "w": "telefon",
+   "s": 17.5,
+   "e": 17.76
+  },
+  {
+   "w": "qaratib,",
+   "s": 17.76,
+   "e": 18.28
+  },
+  {
+   "w": "internetde",
+   "s": 18.48,
+   "e": 18.88
+  },
+  {
+   "w": "urishyapti.",
+   "s": 18.88,
+   "e": 19.4
+  },
+  {
+   "w": "Nə",
+   "s": 19.68,
+   "e": 19.9
+  },
+  {
+   "w": "kurash",
+   "s": 19.9,
+   "e": 20.26
+  },
+  {
+   "w": "tushadi,",
+   "s": 20.26,
+   "e": 20.58
+  },
+  {
+   "w": "nə",
+   "s": 20.78,
+   "e": 20.94
+  },
+  {
+   "w": "otirib",
+   "s": 20.94,
+   "e": 21.32
+  },
+  {
+   "w": "kelishedi.",
+   "s": 21.32,
+   "e": 21.78
+  },
+  {
+   "w": "Ellik",
+   "s": 23.2,
+   "e": 23.54
+  },
+  {
+   "w": "yildan",
+   "s": 23.54,
+   "e": 23.9
+  },
+  {
+   "w": "keyin",
+   "s": 23.9,
+   "e": 24.22
+  },
+  {
+   "w": "nabirangiz",
+   "s": 24.22,
+   "e": 24.82
+  },
+  {
+   "w": "so",
+   "s": 24.82,
+   "e": 25.04
+  },
+  {
+   "w": "'raydi.",
+   "s": 25.04,
+   "e": 25.24
+  },
+  {
+   "w": "Baba,",
+   "s": 25.56,
+   "e": 26.06
+  },
+  {
+   "w": "telefondagi",
+   "s": 26.5,
+   "e": 27.14
+  },
+  {
+   "w": "sizmisiz?",
+   "s": 27.14,
+   "e": 27.74
+  },
+  {
+   "w": "Shunday",
+   "s": 28.02,
+   "e": 28.56
+  },
+  {
+   "w": "dost",
+   "s": 28.56,
+   "e": 28.74
+  },
+  {
+   "w": "ingizgi",
+   "s": 28.74,
+   "e": 29.16
+  },
+  {
+   "w": "yubaring.",
+   "s": 29.16,
+   "e": 29.52
+  },
+  {
+   "w": "Saksonda",
+   "s": 30.0,
+   "e": 30.46
+  },
+  {
+   "w": "xijolat",
+   "s": 30.46,
+   "e": 30.94
+  },
+  {
+   "w": "boruk",
+   "s": 30.94,
+   "e": 31.2
+  },
+  {
+   "w": "qolmasin.",
+   "s": 31.2,
+   "e": 31.7
+  }
+ ],
+ "words": [
+  {
+   "scene": 1,
+   "raw": "Saksonga",
+   "first": true,
+   "start": 0.0,
+   "end": 0.66
+  },
+  {
+   "scene": 1,
+   "raw": "kirganingizda",
+   "first": false,
+   "start": 0.66,
+   "end": 1.48
+  },
+  {
+   "scene": 1,
+   "raw": "nabirangiz",
+   "first": false,
+   "start": 1.48,
+   "end": 2.34
+  },
+  {
+   "scene": 1,
+   "raw": "bitta",
+   "first": false,
+   "start": 2.34,
+   "end": 2.645
+  },
+  {
+   "scene": 1,
+   "raw": "savol",
+   "first": false,
+   "start": 2.645,
+   "end": 3.06
+  },
+  {
+   "scene": 1,
+   "raw": "beradi.",
+   "first": false,
+   "start": 3.06,
+   "end": 3.44
+  },
+  {
+   "scene": 2,
+   "raw": "Qanaqa",
+   "first": true,
+   "start": 3.965,
+   "end": 4.38
+  },
+  {
+   "scene": 2,
+   "raw": "savol",
+   "first": false,
+   "start": 4.38,
+   "end": 4.64
+  },
+  {
+   "scene": 2,
+   "raw": "oxirida.",
+   "first": false,
+   "start": 5.085,
+   "end": 5.52
+  },
+  {
+   "scene": 3,
+   "raw": "Oldin",
+   "first": true,
+   "start": 7.005,
+   "end": 7.38
+  },
+  {
+   "scene": 3,
+   "raw": "janjal",
+   "first": false,
+   "start": 7.38,
+   "end": 7.78
+  },
+  {
+   "scene": 3,
+   "raw": "chiqsa,",
+   "first": false,
+   "start": 7.78,
+   "end": 8.22
+  },
+  {
+   "scene": 3,
+   "raw": "yigitlar",
+   "first": false,
+   "start": 8.48,
+   "end": 8.86
+  },
+  {
+   "scene": 3,
+   "raw": "kurash",
+   "first": false,
+   "start": 8.86,
+   "end": 9.22
+  },
+  {
+   "scene": 3,
+   "raw": "tushgan.",
+   "first": false,
+   "start": 9.22,
+   "end": 9.6
+  },
+  {
+   "scene": 4,
+   "raw": "Keyin",
+   "first": true,
+   "start": 9.93,
+   "end": 10.42
+  },
+  {
+   "scene": 4,
+   "raw": "bir",
+   "first": false,
+   "start": 10.42,
+   "end": 10.56
+  },
+  {
+   "scene": 4,
+   "raw": "joyga",
+   "first": false,
+   "start": 10.56,
+   "end": 10.82
+  },
+  {
+   "scene": 4,
+   "raw": "o'tirib,",
+   "first": false,
+   "start": 10.82,
+   "end": 11.24
+  },
+  {
+   "scene": 4,
+   "raw": "kelishib",
+   "first": false,
+   "start": 11.32,
+   "end": 11.78
+  },
+  {
+   "scene": 4,
+   "raw": "olgan.",
+   "first": false,
+   "start": 11.78,
+   "end": 12.0
+  },
+  {
+   "scene": 5,
+   "raw": "Bekorga",
+   "first": true,
+   "start": 12.61,
+   "end": 13.02
+  },
+  {
+   "scene": 5,
+   "raw": "yetmishinchi-",
+   "first": false,
+   "start": 13.02,
+   "end": 13.94
+  },
+  {
+   "scene": 5,
+   "raw": "saksoninchi",
+   "first": false,
+   "start": 14.04,
+   "end": 14.4
+  },
+  {
+   "scene": 5,
+   "raw": "yillar",
+   "first": false,
+   "start": 14.4,
+   "end": 14.58
+  },
+  {
+   "scene": 5,
+   "raw": "yigitlari",
+   "first": false,
+   "start": 14.58,
+   "end": 15.06
+  },
+  {
+   "scene": 5,
+   "raw": "deyilmagan.",
+   "first": false,
+   "start": 15.06,
+   "end": 15.54
+  },
+  {
+   "scene": 6,
+   "raw": "Hozir-chi?",
+   "first": true,
+   "start": 16.015,
+   "end": 16.58
+  },
+  {
+   "scene": 7,
+   "raw": "Bir-biriga",
+   "first": true,
+   "start": 17.04,
+   "end": 17.5
+  },
+  {
+   "scene": 7,
+   "raw": "telefon",
+   "first": false,
+   "start": 17.5,
+   "end": 17.76
+  },
+  {
+   "scene": 7,
+   "raw": "qaratib,",
+   "first": false,
+   "start": 17.76,
+   "end": 18.28
+  },
+  {
+   "scene": 7,
+   "raw": "internetda",
+   "first": false,
+   "start": 18.48,
+   "end": 18.88
+  },
+  {
+   "scene": 7,
+   "raw": "urishyapti.",
+   "first": false,
+   "start": 18.88,
+   "end": 19.4
+  },
+  {
+   "scene": 8,
+   "raw": "Na",
+   "first": true,
+   "start": 19.625,
+   "end": 19.9
+  },
+  {
+   "scene": 8,
+   "raw": "kurash",
+   "first": false,
+   "start": 19.9,
+   "end": 20.26
+  },
+  {
+   "scene": 8,
+   "raw": "tushadi,",
+   "first": false,
+   "start": 20.26,
+   "end": 20.58
+  },
+  {
+   "scene": 8,
+   "raw": "na",
+   "first": false,
+   "start": 20.78,
+   "end": 20.94
+  },
+  {
+   "scene": 8,
+   "raw": "o'tirib",
+   "first": false,
+   "start": 20.94,
+   "end": 21.32
+  },
+  {
+   "scene": 8,
+   "raw": "kelishadi.",
+   "first": false,
+   "start": 21.32,
+   "end": 21.78
+  },
+  {
+   "scene": 9,
+   "raw": "Ellik",
+   "first": true,
+   "start": 23.24,
+   "end": 23.54
+  },
+  {
+   "scene": 9,
+   "raw": "yildan",
+   "first": false,
+   "start": 23.54,
+   "end": 23.9
+  },
+  {
+   "scene": 9,
+   "raw": "keyin",
+   "first": false,
+   "start": 23.9,
+   "end": 24.22
+  },
+  {
+   "scene": 9,
+   "raw": "nabirangiz",
+   "first": false,
+   "start": 24.22,
+   "end": 24.82
+  },
+  {
+   "scene": 9,
+   "raw": "so'raydi:",
+   "first": false,
+   "start": 24.82,
+   "end": 25.24
+  },
+  {
+   "scene": 10,
+   "raw": "Bobo,",
+   "first": true,
+   "start": 25.81,
+   "end": 26.06
+  },
+  {
+   "scene": 10,
+   "raw": "telefondagi",
+   "first": false,
+   "start": 26.62,
+   "end": 27.14
+  },
+  {
+   "scene": 10,
+   "raw": "sizmisiz?",
+   "first": false,
+   "start": 27.14,
+   "end": 27.74
+  },
+  {
+   "scene": 11,
+   "raw": "Shunday",
+   "first": true,
+   "start": 28.135,
+   "end": 28.56
+  },
+  {
+   "scene": 11,
+   "raw": "do'stingizga",
+   "first": false,
+   "start": 28.56,
+   "end": 29.16
+  },
+  {
+   "scene": 11,
+   "raw": "yuboring.",
+   "first": false,
+   "start": 29.16,
+   "end": 29.52
+  },
+  {
+   "scene": 12,
+   "raw": "Saksonda",
+   "first": true,
+   "start": 29.895,
+   "end": 30.46
+  },
+  {
+   "scene": 12,
+   "raw": "xijolat",
+   "first": false,
+   "start": 30.46,
+   "end": 30.94
+  },
+  {
+   "scene": 12,
+   "raw": "bo'lib",
+   "first": false,
+   "start": 30.94,
+   "end": 31.2
+  },
+  {
+   "scene": 12,
+   "raw": "qolmasin.",
+   "first": false,
+   "start": 31.21,
+   "end": 31.7
+  }
+ ]
+}
