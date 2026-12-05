@@ -1,0 +1,126 @@
+{
+ "format": "1080x1920 30/1 yuv420p h264 + aac",
+ "frames": {
+  "video": 1678,
+  "expected": 1678,
+  "ok": true
+ },
+ "duration": {
+  "video": 55.933333,
+  "audio": 55.933,
+  "voice_with_gaps": 55.93333333333333,
+  "ok": true
+ },
+ "sync_words": [
+  {
+   "word": "Bir",
+   "t": 3.04,
+   "frame": 91,
+   "scene": 3,
+   "expected_scene": 3,
+   "psnr_vs_render": 40.5,
+   "psnr_vs_prev": 12.4
+  },
+  {
+   "word": "Yetti",
+   "t": 20.995,
+   "frame": 630,
+   "scene": 13,
+   "expected_scene": 13,
+   "psnr_vs_render": 40.2,
+   "psnr_vs_prev": 12.5
+  },
+  {
+   "word": "Yangi",
+   "t": 41.335,
+   "frame": 1240,
+   "scene": 23,
+   "expected_scene": 23,
+   "psnr_vs_render": 38.6,
+   "psnr_vs_prev": 11.6
+  },
+  {
+   "word": "Davomi",
+   "t": 54.01,
+   "frame": 1620,
+   "scene": 31,
+   "expected_scene": 31,
+   "psnr_vs_render": 40.7,
+   "psnr_vs_prev": 13.6
+  }
+ ],
+ "hook_frame0": {
+  "psnr_vs_render": 40.4
+ },
+ "joins": {
+  "min_psnr": 37.8,
+  "checked": 60
+ },
+ "silent_scenes": {
+  "5": {
+   "seconds": 1.4,
+   "expected": 1.4,
+   "voice_peak": 0.008372130803763866
+  },
+  "6": {
+   "seconds": 1.6,
+   "expected": 1.6,
+   "voice_peak": 0.01326980534940958
+  },
+  "15": {
+   "seconds": 1.4,
+   "expected": 1.4,
+   "voice_peak": 0.006611748598515987
+  },
+  "16": {
+   "seconds": 2.0,
+   "expected": 2.0,
+   "voice_peak": 0.00259329448454082
+  }
+ },
+ "levels_db": {
+  "voice_rms_in_speech": -20.9,
+  "sfx_rms_in_speech": -39.9,
+  "margin": 19.0,
+  "roar_peak_silent": -8.5
+ },
+ "subtitle_max_width_px": {
+  "max": 946,
+  "frame": 1080,
+  "ok": true
+ },
+ "click_on_davomi": {
+  "click_t": 54.0,
+  "word_t": 54.01,
+  "offset_frames": -0.3
+ },
+ "drift_scene13_dx_halfres": [
+  -1.66,
+  -1.6,
+  -1.44,
+  -1.68,
+  -1.44,
+  -1.47,
+  -1.72,
+  -1.32,
+  -1.63,
+  -1.6,
+  -1.3,
+  -1.72,
+  -1.44,
+  -1.61,
+  -1.73,
+  -1.46,
+  -1.67,
+  -1.55,
+  -1.35,
+  -1.7,
+  -1.51,
+  -1.41,
+  -1.63,
+  -1.42,
+  -1.66,
+  -1.4,
+  -1.49
+ ]
+}
