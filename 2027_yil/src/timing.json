@@ -1,0 +1,617 @@
+{
+ "fps": 30,
+ "duration": 29.466125,
+ "frames": 884,
+ "scene_start": {
+  "1": 0,
+  "2": 48,
+  "3": 84,
+  "4": 151,
+  "5": 229,
+  "6": 286,
+  "7": 329,
+  "8": 434,
+  "9": 467,
+  "10": 547,
+  "11": 632,
+  "12": 710,
+  "13": 788,
+  "14": 834
+ },
+ "words": [
+  {
+   "scene": 1,
+   "text": "Ikki",
+   "show": "Ikki",
+   "key": true,
+   "t": 0.0,
+   "f": 0,
+   "f_end": 8
+  },
+  {
+   "scene": 1,
+   "text": "ming",
+   "show": "ming",
+   "key": true,
+   "t": 0.28,
+   "f": 8,
+   "f_end": 17
+  },
+  {
+   "scene": 1,
+   "text": "yigirma",
+   "show": "yigirma",
+   "key": true,
+   "t": 0.58,
+   "f": 17,
+   "f_end": 26
+  },
+  {
+   "scene": 1,
+   "text": "oltinchi",
+   "show": "oltinchi",
+   "key": true,
+   "t": 0.86,
+   "f": 26,
+   "f_end": 37
+  },
+  {
+   "scene": 1,
+   "text": "yil",
+   "show": "yil",
+   "key": false,
+   "t": 1.22,
+   "f": 37,
+   "f_end": 43
+  },
+  {
+   "scene": 1,
+   "text": "ham",
+   "show": "ham",
+   "key": false,
+   "t": 1.42,
+   "f": 43,
+   "f_end": 48
+  },
+  {
+   "scene": 2,
+   "text": "tugay",
+   "show": "tugay",
+   "key": false,
+   "t": 1.6,
+   "f": 48,
+   "f_end": 59
+  },
+  {
+   "scene": 2,
+   "text": "deb",
+   "show": "deb",
+   "key": false,
+   "t": 1.97,
+   "f": 59,
+   "f_end": 64
+  },
+  {
+   "scene": 2,
+   "text": "qoldi.",
+   "show": "qoldi",
+   "key": false,
+   "t": 2.14,
+   "f": 64,
+   "f_end": 84
+  },
+  {
+   "scene": 3,
+   "text": "Sen",
+   "show": "Sen",
+   "key": false,
+   "t": 2.8,
+   "f": 84,
+   "f_end": 91
+  },
+  {
+   "scene": 3,
+   "text": "esa",
+   "show": "esa",
+   "key": false,
+   "t": 3.02,
+   "f": 91,
+   "f_end": 98
+  },
+  {
+   "scene": 3,
+   "text": "maqsadlaringga",
+   "show": "maqsadlaringga",
+   "key": false,
+   "t": 3.28,
+   "f": 98,
+   "f_end": 119
+  },
+  {
+   "scene": 3,
+   "text": "yetolmading.",
+   "show": "yetolmading",
+   "key": false,
+   "t": 3.97,
+   "f": 119,
+   "f_end": 151
+  },
+  {
+   "scene": 4,
+   "text": "Yanvarda",
+   "show": "Yanvarda",
+   "key": false,
+   "t": 5.02,
+   "f": 151,
+   "f_end": 171
+  },
+  {
+   "scene": 4,
+   "text": "«shu",
+   "show": "«shu",
+   "key": false,
+   "t": 5.71,
+   "f": 171,
+   "f_end": 178
+  },
+  {
+   "scene": 4,
+   "text": "yil",
+   "show": "yil",
+   "key": false,
+   "t": 5.95,
+   "f": 178,
+   "f_end": 183
+  },
+  {
+   "scene": 4,
+   "text": "boshlayman»",
+   "show": "boshlayman»",
+   "key": false,
+   "t": 6.09,
+   "f": 183,
+   "f_end": 198
+  },
+  {
+   "scene": 4,
+   "text": "degan",
+   "show": "degan",
+   "key": false,
+   "t": 6.59,
+   "f": 198,
+   "f_end": 207
+  },
+  {
+   "scene": 4,
+   "text": "eding-a?",
+   "show": "eding-a?",
+   "key": false,
+   "t": 6.9,
+   "f": 207,
+   "f_end": 229
+  },
+  {
+   "scene": 5,
+   "text": "Lekin",
+   "show": "Lekin",
+   "key": false,
+   "t": 7.62,
+   "f": 229,
+   "f_end": 240
+  },
+  {
+   "scene": 5,
+   "text": "ikki",
+   "show": "ikki",
+   "key": true,
+   "t": 8.0,
+   "f": 240,
+   "f_end": 247
+  },
+  {
+   "scene": 5,
+   "text": "ming",
+   "show": "ming",
+   "key": true,
+   "t": 8.23,
+   "f": 247,
+   "f_end": 256
+  },
+  {
+   "scene": 5,
+   "text": "yigirma",
+   "show": "yigirma",
+   "key": true,
+   "t": 8.53,
+   "f": 256,
+   "f_end": 264
+  },
+  {
+   "scene": 5,
+   "text": "yettinchi",
+   "show": "yettinchi",
+   "key": true,
+   "t": 8.79,
+   "f": 264,
+   "f_end": 276
+  },
+  {
+   "scene": 5,
+   "text": "yil",
+   "show": "yil",
+   "key": false,
+   "t": 9.2,
+   "f": 276,
+   "f_end": 286
+  },
+  {
+   "scene": 6,
+   "text": "sening",
+   "show": "sening",
+   "key": false,
+   "t": 9.53,
+   "f": 286,
+   "f_end": 299
+  },
+  {
+   "scene": 6,
+   "text": "yiling",
+   "show": "yiling",
+   "key": true,
+   "t": 9.97,
+   "f": 299,
+   "f_end": 308
+  },
+  {
+   "scene": 6,
+   "text": "bo'ladi.",
+   "show": "boʻladi",
+   "key": false,
+   "t": 10.27,
+   "f": 308,
+   "f_end": 329
+  },
+  {
+   "scene": 7,
+   "text": "Ha,",
+   "show": "Ha",
+   "key": false,
+   "t": 10.97,
+   "f": 329,
+   "f_end": 347
+  },
+  {
+   "scene": 7,
+   "text": "ichingda",
+   "show": "ichingda",
+   "key": false,
+   "t": 11.57,
+   "f": 347,
+   "f_end": 357
+  },
+  {
+   "scene": 7,
+   "text": "o'ylab",
+   "show": "oʻylab",
+   "key": false,
+   "t": 11.9,
+   "f": 357,
+   "f_end": 368
+  },
+  {
+   "scene": 7,
+   "text": "yurgan,",
+   "show": "yurgan",
+   "key": false,
+   "t": 12.25,
+   "f": 368,
+   "f_end": 386
+  },
+  {
+   "scene": 7,
+   "text": "hech",
+   "show": "hech",
+   "key": false,
+   "t": 12.87,
+   "f": 386,
+   "f_end": 394
+  },
+  {
+   "scene": 7,
+   "text": "kimga",
+   "show": "kimga",
+   "key": false,
+   "t": 13.15,
+   "f": 394,
+   "f_end": 405
+  },
+  {
+   "scene": 7,
+   "text": "aytmagan",
+   "show": "aytmagan",
+   "key": false,
+   "t": 13.49,
+   "f": 405,
+   "f_end": 416
+  },
+  {
+   "scene": 7,
+   "text": "niyatlaring",
+   "show": "niyatlaring",
+   "key": false,
+   "t": 13.86,
+   "f": 416,
+   "f_end": 434
+  },
+  {
+   "scene": 8,
+   "text": "amalga",
+   "show": "amalga",
+   "key": false,
+   "t": 14.48,
+   "f": 434,
+   "f_end": 447
+  },
+  {
+   "scene": 8,
+   "text": "oshadi.",
+   "show": "oshadi",
+   "key": false,
+   "t": 14.91,
+   "f": 447,
+   "f_end": 467
+  },
+  {
+   "scene": 9,
+   "text": "Hozir",
+   "show": "Hozir",
+   "key": false,
+   "t": 15.57,
+   "f": 467,
+   "f_end": 478
+  },
+  {
+   "scene": 9,
+   "text": "ichingda",
+   "show": "ichingda",
+   "key": false,
+   "t": 15.92,
+   "f": 478,
+   "f_end": 494
+  },
+  {
+   "scene": 9,
+   "text": "«menga",
+   "show": "«menga",
+   "key": false,
+   "t": 16.45,
+   "f": 494,
+   "f_end": 506
+  },
+  {
+   "scene": 9,
+   "text": "bo'lmaydi»",
+   "show": "boʻlmaydi»",
+   "key": false,
+   "t": 16.88,
+   "f": 506,
+   "f_end": 521
+  },
+  {
+   "scene": 9,
+   "text": "deding-a?",
+   "show": "deding-a?",
+   "key": false,
+   "t": 17.37,
+   "f": 521,
+   "f_end": 547
+  },
+  {
+   "scene": 10,
+   "text": "Seni",
+   "show": "Seni",
+   "key": false,
+   "t": 18.22,
+   "f": 547,
+   "f_end": 565
+  },
+  {
+   "scene": 10,
+   "text": "«odam",
+   "show": "«odam",
+   "key": false,
+   "t": 18.82,
+   "f": 565,
+   "f_end": 575
+  },
+  {
+   "scene": 10,
+   "text": "bo'lmaysan»",
+   "show": "boʻlmaysan»",
+   "key": false,
+   "t": 19.17,
+   "f": 575,
+   "f_end": 591
+  },
+  {
+   "scene": 10,
+   "text": "deganlar",
+   "show": "deganlar",
+   "key": false,
+   "t": 19.71,
+   "f": 591,
+   "f_end": 604
+  },
+  {
+   "scene": 10,
+   "text": "maqtaydi.",
+   "show": "maqtaydi",
+   "key": false,
+   "t": 20.15,
+   "f": 604,
+   "f_end": 632
+  },
+  {
+   "scene": 11,
+   "text": "Hatto",
+   "show": "Hatto",
+   "key": false,
+   "t": 21.08,
+   "f": 632,
+   "f_end": 643
+  },
+  {
+   "scene": 11,
+   "text": "qo'shningning",
+   "show": "qoʻshningning",
+   "key": false,
+   "t": 21.44,
+   "f": 643,
+   "f_end": 659
+  },
+  {
+   "scene": 11,
+   "text": "o'g'li",
+   "show": "oʻgʻli",
+   "key": false,
+   "t": 21.98,
+   "f": 659,
+   "f_end": 672
+  },
+  {
+   "scene": 11,
+   "text": "ham",
+   "show": "ham",
+   "key": false,
+   "t": 22.39,
+   "f": 672,
+   "f_end": 676
+  },
+  {
+   "scene": 11,
+   "text": "hayron",
+   "show": "hayron",
+   "key": true,
+   "t": 22.52,
+   "f": 676,
+   "f_end": 689
+  },
+  {
+   "scene": 11,
+   "text": "qoladi!",
+   "show": "qoladi!",
+   "key": false,
+   "t": 22.96,
+   "f": 689,
+   "f_end": 710
+  },
+  {
+   "scene": 12,
+   "text": "Videoni",
+   "show": "Videoni",
+   "key": false,
+   "t": 23.65,
+   "f": 710,
+   "f_end": 721
+  },
+  {
+   "scene": 12,
+   "text": "yaqinlaringga",
+   "show": "yaqinlaringga",
+   "key": false,
+   "t": 24.03,
+   "f": 721,
+   "f_end": 740
+  },
+  {
+   "scene": 12,
+   "text": "tashla",
+   "show": "tashla",
+   "key": false,
+   "t": 24.68,
+   "f": 740,
+   "f_end": 759
+  },
+  {
+   "scene": 12,
+   "text": "bilib",
+   "show": "bilib",
+   "key": false,
+   "t": 25.29,
+   "f": 759,
+   "f_end": 766
+  },
+  {
+   "scene": 12,
+   "text": "qo'yishsin.",
+   "show": "qoʻyishsin",
+   "key": false,
+   "t": 25.55,
+   "f": 766,
+   "f_end": 788
+  },
+  {
+   "scene": 13,
+   "text": "Ishonsang,",
+   "show": "Ishonsang",
+   "key": false,
+   "t": 26.27,
+   "f": 788,
+   "f_end": 808
+  },
+  {
+   "scene": 13,
+   "text": "repost",
+   "show": "repost",
+   "key": true,
+   "t": 26.94,
+   "f": 808,
+   "f_end": 818
+  },
+  {
+   "scene": 13,
+   "text": "qil",
+   "show": "qil",
+   "key": false,
+   "t": 27.27,
+   "f": 818,
+   "f_end": 834
+  },
+  {
+   "scene": 14,
+   "text": "qo'shningning",
+   "show": "qoʻshningning",
+   "key": false,
+   "t": 27.79,
+   "f": 834,
+   "f_end": 849
+  },
+  {
+   "scene": 14,
+   "text": "o'g'li",
+   "show": "oʻgʻli",
+   "key": false,
+   "t": 28.3,
+   "f": 849,
+   "f_end": 859
+  },
+  {
+   "scene": 14,
+   "text": "ham",
+   "show": "ham",
+   "key": false,
+   "t": 28.64,
+   "f": 859,
+   "f_end": 865
+  },
+  {
+   "scene": 14,
+   "text": "ko'rsin!",
+   "show": "koʻrsin!",
+   "key": false,
+   "t": 28.82,
+   "f": 865,
+   "f_end": 884
+  }
+ ]
+}

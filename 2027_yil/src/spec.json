@@ -1,0 +1,53 @@
+{
+  "task": "Build an animated vertical video from the attached voice-over audio, the attached frame images 001-014 and the scenes below.",
+  "output": {
+    "container": "mp4",
+    "resolution": "1080x1920",
+    "fps": 30,
+    "video_codec": "h264",
+    "pix_fmt": "yuv420p",
+    "audio_codec": "aac",
+    "duration": "equal to audio duration"
+  },
+  "style": {
+    "look": "2D kino-flat, snowy Uzbek winter: clean flat colour shapes with soft two-tone cel shading, cinematic lighting and depth; the hero's green chapan is the most saturated colour",
+    "palette": "dusk → night → first light → sunrise. dusk: peach-to-gold sky, sun #F2A55C→#E1742F; night: sky #1F2A3A→#3A4A5C, glow #E7A05C; first light and sunrise: sky #F3E3D3→#E6EDEF, sun #F6C98A; snow white #F5F5F1 with blue-grey shadows; overlay accent (icons, key subtitle words) #E1742F",
+    "weather": "snow lies in every frame image; falling snow is added in code in every scene: 3 depth layers of soft-edged flakes with parallax, fixed random seeds, light by day, gentle at night (scenes 5-7); flakes stay thin enough to keep faces and subtitles clear",
+    "motion": "every scene has movement, no static frames"
+  },
+  "subtitles": {
+    "mode": "one word at a time; a standalone '—' is a pause, never shown as a word; « » stay attached to their words",
+    "look": "cream rounded pill #F4EDDF at 85% opacity, text #1F292C; key words (ikki ming yigirma oltinchi, ikki ming yigirma yettinchi, yiling, hayron, repost) in #E1742F",
+    "keywords": ["ikki", "ming", "yigirma", "oltinchi", "yettinchi", "yiling", "hayron", "repost"]
+  },
+  "overlays": {
+    "on_screen_text": "upper third inside the safe zone, bold rounded sans that renders oʻ gʻ ʼ, cream #F4EDDF with a soft dark shadow, 0.15 s pop-in, always clear of the subtitles",
+    "icons": "flat paper-plane, repost and '?!' icons in #E1742F, drawn in code, appearing exactly on their cta words"
+  },
+  "sfx": {
+    "level": "well below voice (e.g. -18 dB), ducked under speech",
+    "forbidden": "harsh, piercing or annoying sounds"
+  },
+  "music": { "enabled": false, "level": "below sfx" },
+  "hook": {
+    "visual": "frame 001 at 0.0 s already moving: the '2026' sun sinking behind the peak while the hero in the green chapan runs up the snowy path toward the small flag",
+    "on_screen_text": "Yana bir yil… va sen?",
+    "sfx_accent": "one soft accent at 0.0 s"
+  },
+  "scenes": [
+    { "id": 1, "role": "hook", "image": "001", "text": "Ikki ming yigirma oltinchi yil ham", "visual": "slow push-in 1.00→1.06 with a slight upward drift; soft warm glow pulsing around the sun; fine snow blowing left to right off the slope", "camera": "wide, push-in", "on_screen_text": "Yana bir yil… va sen?", "sfx": "cold wind + soft snow crunch + one soft accent at 0.0 s" },
+    { "id": 2, "role": "hook", "image": "002", "text": "tugay deb qoldi.", "visual": "faster push toward the sun 1.00→1.08; a dusk-darkening overlay rises from 0 to 15% across the scene; a white breath puff drifts and fades; light snow blowing", "camera": "medium-wide, push-in", "on_screen_text": "Yana bir yil… va sen?" },
+    { "id": 3, "role": "body", "image": "003", "text": "Sen esa maqsadlaringga yetolmading.", "visual": "slow pull-out 1.06→1.00; colours cool and darken slightly; light snow keeps falling, slower", "camera": "medium, pull-out", "sfx": "wind fading out" },
+    { "id": 4, "role": "body", "image": "004", "text": "Yanvarda «shu yil boshlayman» degan eding-a?", "visual": "flashback: warm soft tint, gentle grain flicker; light snowfall; slow pan left→right following the pointing hand", "camera": "wide, lateral pan", "on_screen_text": "Yanvar: «shu yil…»", "sfx": "soft snow crunch" },
+    { "id": 5, "role": "body", "image": "005", "text": "Lekin ikki ming yigirma yettinchi yil —", "visual": "slow push-in; small stars twinkle; gentle snowfall; the amber glow on the right horizon brightens; '2027' fades in over the glow", "camera": "wide, push-in", "on_screen_text": "2027", "sfx": "soft chime" },
+    { "id": 6, "role": "body", "image": "006", "text": "sening yiling bo'ladi.", "visual": "low-angle push-in 1.00→1.08; the glow behind the hero brightens and widens; snowflakes swirl in the wind", "camera": "medium, push-in", "on_screen_text": "SENING YILING" },
+    { "id": 7, "role": "body", "image": "007", "text": "Ha, ichingda o'ylab yurgan, hech kimga aytmagan niyatlaring", "visual": "very slow push-in on the hands; a soft radial glow breathes over the orb; falling snowflakes catch its warm light as they pass", "camera": "medium close, push-in", "on_screen_text": "Faqat sen bilasan", "sfx": "low warm hum" },
+    { "id": 8, "role": "body", "image": "008", "text": "amalga oshadi.", "visual": "tilt up from the hero to the flag; a golden particle trail rises along the streak; a soft flash at the flag tip at the end; the snow sparkles", "camera": "wide, tilt up", "sfx": "rising soft whoosh" },
+    { "id": 9, "role": "re_hook", "image": "009", "text": "Hozir ichingda «menga bo'lmaydi» deding-a?", "visual": "slow push-in; 'Bo'ladi.' pops in with a small scale bounce on the last word", "camera": "medium, push-in", "on_screen_text": "Bo'ladi." },
+    { "id": 10, "role": "body", "image": "010", "text": "Seni «odam bo'lmaysan» deganlar maqtaydi.", "visual": "slow lateral pan right→left with the walking hero; light snowfall; thin chimney smoke drifts; white breath puffs from the two men", "camera": "medium-wide, lateral pan", "on_screen_text": "Endi maqtashyapti", "sfx": "soft applause" },
+    { "id": 11, "role": "payoff", "image": "011", "text": "Hatto qo'shningning o'g'li ham hayron qoladi!", "visual": "quick punch-in 1.00→1.12 toward the neighbour's son on 'hayron'; a '?!' icon pops in the clear sky above his head", "camera": "medium, punch-in", "on_screen_text": "Qo'shnining o'g'li ham?!", "sfx": "soft thud of bread into snow" },
+    { "id": 12, "role": "cta", "image": "012", "text": "Videoni yaqinlaringga tashla — bilib qo'yishsin.", "visual": "on 'tashla' a paper-plane icon leaves the hero's hand and flies to the upper right and out of frame; slow pan up following it; light snowfall", "camera": "medium-wide, pan up", "on_screen_text": "Yaqinlaringga yubor", "sfx": "soft paper whoosh" },
+    { "id": 13, "role": "cta", "image": "013", "text": "Ishonsang, repost qil —", "visual": "on 'repost' a repost icon (circle of two arrows) appears in the open sky above the pointing hero and spins one full turn; slow push-in; snow glitter on the summit", "camera": "medium-wide, push-in", "on_screen_text": "Repost", "sfx": "soft swish" },
+    { "id": 14, "role": "cta", "image": "014", "text": "qo'shningning o'g'li ham ko'rsin!", "visual": "slow pull-out 1.08→1.00 into a wide framing that mirrors scene 1; the sun glow brightens; fine snow glitter in the sunrise light; the last frame cuts straight back to 0.0 s on loop, with zero fade", "camera": "wide, pull-out", "on_screen_text": "2027 — sening yiling", "sfx": "gentle wind" }
+  ]
+}
