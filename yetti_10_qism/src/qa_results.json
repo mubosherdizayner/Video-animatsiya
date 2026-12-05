@@ -53,7 +53,7 @@
   "psnr_vs_render": 40.4
  },
  "joins": {
-  "min_psnr": 37.8,
+  "min_psnr": 37.9,
   "checked": 60
  },
  "silent_scenes": {
@@ -80,9 +80,9 @@
  },
  "levels_db": {
   "voice_rms_in_speech": -20.9,
-  "sfx_rms_in_speech": -39.9,
-  "margin": 19.0,
-  "roar_peak_silent": -8.5
+  "sfx_rms_in_speech": -40.1,
+  "margin": 19.2,
+  "roar_peak_silent": -9.4
  },
  "subtitle_max_width_px": {
   "max": 946,

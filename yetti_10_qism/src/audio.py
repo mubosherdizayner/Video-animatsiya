@@ -87,9 +87,12 @@ def build():
     hb_end = next(w for w in V.WORDS if w["scene"] == 14 and w["text"].startswith("Mubosher"))["end"]
     t = T(12)
     while t < hb_end - .2: put(t, heartbeat(), -16); t += .82
-    rr = roar(3.4); fl = n_(V.dur(15) + V.FX[16]["flash"]); g = np.ones(len(rr))
+    rr = roar(3.4); fl = n_(V.dur(15) + V.FX[16]["peak"]); g = np.ones(len(rr))
     g[:n_(1.4)] = np.linspace(.05, .8, n_(1.4)) ** 1.6; g[n_(1.4):fl] = np.linspace(.8, 1, fl - n_(1.4)); g[fl:fl + n_(.04)] = np.linspace(1, 0, n_(.04)); g[fl + n_(.04):] = 0
     put(T(15), rr * g, -8, loud)
+    rs = t_(1.45); put(T(15) - .05, norm(filt(noise(1.45), "bandpass", [150, 1800]) * (rs / 1.45) ** 2.5), -13, loud)
+    put(T(16), thud(48, 26, 1.1, .6), -9, loud); put(T(16, V.FX[16]["peak"]) - .02, thud(60, 30, .3, .5), -10, loud)
+    i0 = int((T(16, V.FX[16]["peak"]) + .25) * SR); loud[i0:i0 + n_(.05)] *= np.linspace(1, 0, n_(.05)); loud[i0 + n_(.05):int(T(17) * SR)] = 0
     put(T(19), drone(V.dur(19) + 1.0), -21)
     put(T(20, "topishdi"), root(), -17)
     put(T(22, .02), cough(), -21)
@@ -101,6 +104,7 @@ def build():
     put(T(29), wind(V.dur(29) + .3), -22)
     put(T(30) - .05, static(V.dur(30) + .05, 1.0) * .5, -24); put(T(30) - .06, click(), -20)
     put(T(31, "Davomi"), click(), -16)
+    L = 10 ** (-8.2 / 20); loud = L * np.tanh(loud / L)  # roar + booms never pass -8 dB
     return bus, loud
 
 def main(voice_f32, out_wav):

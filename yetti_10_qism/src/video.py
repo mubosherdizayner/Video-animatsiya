@@ -60,10 +60,18 @@ FX = {
  14: dict(cam=[(0, 1.04, .50, .45), ("end", 1.10, .49, .45)],
           glow=[dict(at=[(.473, .461)], kind="star", col=(255, 255, 245), sig=(1.2, 9), a=lambda u: max(bump(u, .22, .12, .12), bump(u, .6, .1, .15))),
                 dict(at=[(.49, .419)], col=(255, 255, 250), sig=(1.0, 4), a=lambda u: .7 * bump(u, .4, .15, .2))]),
- 15: dict(cam=[(0, 1.06, .55, .40), ("end", 1.12, .56, .38)], flick=dict(rate=5, depth=.62, seed=15, frames=(1, 4)),
-          shake=dict(rise=11), warp=[dict(kind="haze", box=(.45, .12, .71, .63), amp=(1.5, 6.0))]),
- 16: dict(cam=[(0, 1.06, .50, .42), ("end", 1.12, .50, .42)], flash=1.05,
-          parts=[dict(kind="rise", boxes=[(.17, .30, .37, .72), (.62, .22, .93, .72)], n=260, size=(.9, 2.8), col=(150, 150, 150), alpha=.9, stop=1.05, seed=16)]),
+ 15: dict(cam=[(0, 1.04, .55, .40), ("end", 1.26, .58, .33, "in")], flick=dict(rate=7, depth=.7, seed=15, frames=(1, 4)),
+          shake=dict(rise=20), vig=lambda u: .55 * (u / dur(15)) ** 1.5, warp=[dict(kind="haze", box=(.46, .10, .84, .66), amp=(1.2, 4.2))],
+          glow=[dict(at=[(.53, .415)], col=(205, 235, 255), sig=(4, 16), a=lambda u: (.35 + .9 * (u / dur(15)) ** 1.3) * (.8 + .2 * math.sin(2 * math.pi * 9 * u))),
+                dict(at=[(.641, .236), (.615, .243)], col=(255, 40, 25), sig=(2.5, 10), a=lambda u: .5 + .8 * (u / dur(15)) ** 2)],
+          parts=[dict(kind="stream", a=(.53, .415), b=(.655, .30), n=80, size=(1.0, 2.2), life=.45, cols=[(190, 230, 255), (235, 248, 255)], alpha=.85, add=True,
+                      grow=lambda u: .25 + .75 * (u / dur(15)) ** 1.2, seed=151)]),
+ 16: dict(cam=[(0, 1.10, .50, .42), (1.05, 1.20, .50, .40, "out"), ("end", 1.205, .50, .40)], peak=1.05,
+          flash=[(0, .5, .07), (1.05, 1.0, .22)], still=1.05, shake=dict(hits=[0], amp=16), vig=lambda u: .5 * math.exp(-u / .5),
+          warp=[dict(kind="shock", c=(.50, .42), speed=1.4, w=.05, amp=14, until=.6, box=(0, 0, 1, 1))],
+          glow=[dict(at=[(.681, .266), (.716, .266)], col=(255, 40, 25), sig=(2.5, 9), a=lambda u: (.7 + .3 * math.sin(2 * math.pi * 6 * u)) * (u < 1.05))],
+          parts=[dict(kind="rise", boxes=[(.17, .30, .37, .72), (.62, .22, .93, .72)], n=520, size=(1.0, 3.6), vy=(90, 260), alpha=.92, stop=1.05, seed=16,
+                      cols=[(92, 92, 96), (138, 138, 140), (182, 182, 184), (214, 212, 208)])]),
  17: dict(cam=[(0, 1.25, .45, .58), ("end", 1.04, .48, .55)],
           parts=[dict(kind="drift", box=(0, 0, 1, 1), n=55, size=(1.2, 3.0), v=(4, 14), sway=10, col=(165, 165, 165), alpha=.75, flake=.5, seed=17)]),
  18: dict(cam=[(0, 1.0, .50, .45), (.35, 1.1, .5, .42, "out"), ("end", 1.12, .5, .42)],
@@ -148,7 +156,7 @@ def camera(k, c, u):
     for a, b in zip(ks, ks[1:]):
         if u <= b[0] or b is ks[-1]:
             e = np.clip((u - a[0]) / max(b[0] - a[0], 1e-6), 0, 1)
-            e = {"lin": e, "io": sm(e), "out": 1 - (1 - e) ** 3}[b[4]]
+            e = {"lin": e, "io": sm(e), "out": 1 - (1 - e) ** 3, "in": e ** 2.2}[b[4]]
             z, cx, cy = (a[i] + (b[i] - a[i]) * e for i in (1, 2, 3)); break
     sx = sy = 0.0; s = FX[k].get("shake")
     if s:
@@ -198,6 +206,10 @@ def disp(k, c, wp, px, py, u):
             th = -math.radians(wp["amp"]) * sm((u - t0) / .3)
         ex, ey = px - qx, py - qy; cs, sn = math.cos(th), math.sin(th)
         return (cs * ex + sn * ey - ex) * w, (-sn * ex + cs * ey - ey) * w, np.minimum(1, w * 3)
+    if kind == "shock":
+        ox, oy = pt(wp["c"]); ex, ey = px - ox, py - oy; d = np.hypot(ex, ey) + 1e-6
+        prof = np.exp(-((d - wp["speed"] * iw * u) / (wp["w"] * iw)) ** 2) * wp["amp"] * max(0, 1 - u / wp["until"])
+        return ex / d * prof, ey / d * prof, np.clip(prof / wp["amp"] * 6, 0, 1)
     if kind == "mblur":
         m = 0
         for a, b in wp["segs"]:
@@ -212,6 +224,7 @@ def apply_warps(k, c, cam, img, u):
         if wp["kind"] == "mblur":
             amt = bump(u, tref(k, wp["t"]), .03, .07)
             if amt < .02: continue
+        if u > wp.get("until", 1e9): continue
         x0, y0 = c["P"](*wp["box"][:2]); x1, y1 = c["P"](*wp["box"][2:])
         ox0, oy0 = to_out(c, cam, x0, y0); ox1, oy1 = to_out(c, cam, x1, y1)
         X0, Y0, X1, Y1 = max(0, int(ox0)), max(0, int(oy0)), min(W, int(ox1) + 1), min(H, int(oy1) + 1)
@@ -272,8 +285,13 @@ def particles(k, c, cam, img, u, p):
         x0 = bb[:, 0] + r.uniform(0, 1, n) * (bb[:, 2] - bb[:, 0]); y0 = bb[:, 1] + r.uniform(0, 1, n) * (bb[:, 3] - bb[:, 1])
         t0 = ph * .7; ue = np.clip(u - t0, 0, None); st = p["stop"]
         ue = np.where(u > st, np.clip(st - t0, 0, None) + (u - np.maximum(st, t0)).clip(0) * .08, ue)
-        vy = r.uniform(60, 170, n); x = x0 + (jx * 40 * ue + 9 * np.sin(3 * ue + 6 * jy)) / iw; y = y0 - (vy * ue + 40 * ue * ue) / ih
+        vy = r.uniform(*p.get("vy", (60, 170)), n); x = x0 + (jx * 40 * ue + 9 * np.sin(3 * ue + 6 * jy)) / iw; y = y0 - (vy * ue + 40 * ue * ue) / ih
         a = p["alpha"] * sm((u - t0) / .12) * (1 - .35 * sm((ue - .6) / .8)); sa, sb = size * 1.3, size * .7; ang = jx * 3 + ue * jy * 2
+    elif kind == "stream":
+        (ax, ay), (bx, by) = c["P"](*p["a"]), c["P"](*p["b"]); dx, dy = (bx - ax) * iw, (by - ay) * ih; L = math.hypot(dx, dy)
+        life = p["life"]; age = (u + ph * life) % life; e = (age / life) ** 1.6; wob = 22 * jx * np.sin(np.pi * e) + 5 * np.sin(9 * age + 6 * jy)
+        x = ax + (dx * e - dy / L * wob) / iw; y = ay + (dy * e + dx / L * wob) / ih
+        a = p["alpha"] * p["grow"](u) * sm(age / .06) * (1 - e) ** .6; sa, sb = size * 2.6, size * .8; ang = math.atan2(dy, dx) + 0 * x
     elif kind in ("breath", "smoke"):
         ems = [p["at"]] if kind == "breath" else p["at"]; per = p["per"]; xs, ys, ss, aa = [], [], [], []
         for e, (ex, ey) in enumerate(ems):
@@ -291,10 +309,10 @@ def particles(k, c, cam, img, u, p):
         x, y, size, a = map(np.array, (xs, ys, ss, aa)); sa = sb = size; ang = 0 * size
         if len(x) == 0: return
     X, Y = to_out(c, cam, x, y)
-    col = p["col"]
+    cols = p.get("cols", [p.get("col")])
     for i in range(len(X)):
         splat(img, X[i], Y[i], max(.7, float(np.broadcast_to(sa, X.shape)[i]) * s / 1.6), max(.7, float(np.broadcast_to(sb, X.shape)[i]) * s / 1.6),
-              float(np.broadcast_to(ang, X.shape)[i]), col, float(np.broadcast_to(a, X.shape)[i]))
+              float(np.broadcast_to(ang, X.shape)[i]), cols[i % len(cols)], float(np.broadcast_to(a, X.shape)[i]), p.get("add", False))
 
 def glows(k, c, cam, img, u, gl, lit=1.0):
     s = c["s0"] * cam[0] / 1.6; a = gl["a"](u) * (lit if gl.get("lit") else 1)
@@ -365,7 +383,7 @@ def subtitle(img, i):
     for n, w in enumerate(WORDS):
         if w["f"] > i: break
         nxt = WORDS[n + 1]["f"] if n + 1 < len(WORDS) else NF
-        hold = nxt if (nxt - w["f"]) <= .9 * FPS else round((w["end"] + .3) * FPS)
+        hold = min(END[w["scene"]], nxt if (nxt - w["f"]) <= .9 * FPS else round((w["end"] + .3) * FPS))
         if i < hold: cur = w
     if not cur: return
     txt = uz(cur["text"].strip("«»,.:")); txt = txt + "..." if cur["text"].rstrip("»").endswith("...") and not txt.endswith("...") else txt
@@ -399,6 +417,13 @@ def bubble(c, cam, img, u, k, bb):
     if "pulse" in bb: sc *= 1 + .14 * math.sin(math.pi * min(1, max(0, u - tref(k, bb["pulse"])) / .45))
     place(img, _B["spr"], float(X), float(Y), sc)
 
+_V = []
+def vignette():
+    if not _V:
+        yy, xx = np.mgrid[0:H, 0:W].astype(np.float32); d = np.hypot((xx - W / 2) / (W / 2), (yy - H / 2) / (W / 2) * .62)
+        _V.append(np.clip((d - .35) / .75, 0, 1) ** 1.6)
+    return _V[0]
+
 # ---------- frame ----------
 def scene_of(i): return max(k for k in IDS if START[k] <= i)
 def frame(i):
@@ -413,12 +438,15 @@ def frame(i):
         img *= (f + (1 - f) * .08) * (1 + (1 - f) * np.array([-.06, 0, .06], np.float32)) * (1 - (1 - f) * .5 * hot)
     if "desat" in fx:
         a = fx["desat"] * sm(u / .8); img += (img.mean(2, keepdims=True) - img) * a
+    if "vig" in fx: img *= 1 - fx["vig"](u) * vignette()[..., None]
     for p in fx.get("parts", []): particles(k, c, cam, img, u, p)
     for j, bm in enumerate(fx.get("beams", [])): beams(c, cam, img, u, bm, j)
     for gl in fx.get("glow", []): glows(k, c, cam, img, u, gl, f)
     if "bulbs" in fx: bulbs(k, c, cam, img, u)
-    if "flash" in fx:
-        a = .92 * bump(u, fx["flash"], .07, .1); img += (255 - img) * a
+    if "still" in fx:
+        a = sm((u - fx["still"]) / .15); img += (img.mean(2, keepdims=True) - img) * .5 * a; img *= 1 - .12 * a
+    for t, pk, fall in fx.get("flash", []):
+        a = pk * bump(u, t, .08, fall); img += (np.float32([245, 250, 255]) - img) * a
     if "bubble" in fx: bubble(c, cam, img, u, k, fx["bubble"])
     onscreen(img, k, i); subtitle(img, i)
     return np.clip(img + .5, 0, 255).astype(np.uint8)
