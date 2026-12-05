@@ -1,0 +1,103 @@
+{
+ "frames_dir": "/tmp/claude-0/s/075483337231/scratchpad/frames_in2",
+ "frames": {
+  "1": "Three_children_in_sports_hall_b1951916.jpg",
+  "2": "Girl_lying_in_bathtub_562eb2ec.jpg",
+  "3": "Four_children_in_school_hall_f3b78b3f.jpg",
+  "4": "Woman_and_man_staring_at_92794d9b.jpg",
+  "5": "Two_hands_touching_on_tub_f1120e38.jpg",
+  "6": "Woman_leaning_over_bathtub_crying_6287a549.jpg",
+  "7": "Boy_and_girl_in_tub_c6c593f3.jpg",
+  "8": "Boy_and_girl_in_gym_bd45b4c5.jpg",
+  "9": "Girl_submerged_in_water_bathtub_8d0e6200.jpg",
+  "10": "Girl_standing_in_empty_street_5b732269.jpg",
+  "11": "Broken_glasses_on_dirt_street_d236bec0.jpg",
+  "12": "Girl_hugging_arms_in_street_29d1cd3b.jpg",
+  "13": "Girl_walking_toward_hut_ef1a691a.jpg",
+  "14": "Boy_shivering_inside_tiny_hut_0983e2a2.jpg",
+  "15": "Girl_reaching_out_to_boy_ed81366b.jpg",
+  "16": "Two_children_hiding_in_hut_76045036.jpg",
+  "17": "Two_people_hurrying_past_wall_f156c961.jpg",
+  "18": "Two_people_at_gate_8949f709.jpg",
+  "19": "Two_people_sitting_in_interrogat#U2026_655bdeec.jpg",
+  "20": "People_sitting_in_interrogation_#U2026_822a70ec.jpg",
+  "21": "Man_closing_eyes_in_interrogatio#U2026_b2522750.jpg",
+  "22": "Man_opening_eyes_in_room_371aa693.jpg",
+  "23": "Two_people_walking_toward_rift_763eec04.jpg",
+  "24": "Cars_driving_on_night_road_50abc244.jpg",
+  "25": "Girl_and_boy_in_hall_a8c9cc39.jpg",
+  "26": "Red_glowing_eyes_in_corridor_933680bc.jpg",
+  "27": "Soviet_walkie-talkie_glowing_light_5efa1bdf.jpg"
+ },
+ "scenes": [
+  { "id": 1, "role": "hook", "text": "Bu qiz tuzli suvga yotdi.", "on_screen_text": "Suvda uni topadimi?", "cam": [  1.0,  1.08,  0.5,  0.5,  0.53,  0.54 ], "fx": [  {   "t": "salt",   "p0": [    0.639,    0.478   ],   "p1": [    0.621,    0.622   ],   "w": 0.034,   "n": 80  },  {   "t": "ripple",   "box": [    0.28,    0.6,    0.735,    0.648   ],   "amp": 2.2,   "c": [    0.618,    0.624   ]  } ], "sfx": [  {   "k": "static",   "at": 0,   "db": -16  },  {   "k": "hiss",   "db": -28  } ], "linear": true
+  },
+  { "id": 2, "role": "hook", "text": "Sababi bitta.", "on_screen_text": "Suvda uni topadimi?", "cam": [  1.0,  1.12,  0.5,  0.5,  0.49,  0.44 ], "fx": [  {   "t": "shimmer",   "box": [    0.1,    0.06,    0.88,    1.0   ],   "mask": "water",   "amp": 0.09  } ], "sfx": [  {   "k": "lap",   "db": -24  } ], "linear": true
+  },
+  { "id": 3, "role": "body", "text": "Endi hamma birga edi: bolalar,", "cam": [  1.12,  1.0,  0.5,  0.47,  0.5,  0.5 ], "fx": [  {   "t": "gain",   "amp": 0.03,   "mode": "flicker"  } ]
+  },
+  { "id": 4, "role": "body", "text": "Zulfiya opa va Baxtiyor aka.", "cam": [  1.12,  1.12,  0.455,  0.47,  0.545,  0.47 ], "fx": []
+  },
+  { "id": 5, "role": "body", "text": "Zulfiya opa Yettining qo'lini ushlab yalindi:", "cam": [  1.0,  1.15,  0.5,  0.5,  0.565,  0.569 ], "fx": [  {   "t": "drops",   "pts": [    [     0.668,     0.646    ],    [     0.69,     0.648    ],    [     0.712,     0.645    ]   ],   "len": 0.022  } ]
+  },
+  { "id": 6, "role": "body", "text": "«Bolamni topib ber, qizim.»", "cam": [  1.0,  1.1,  0.5,  0.5,  0.53,  0.47 ], "fx": [  {   "t": "shake",   "amp": 1.5,   "hz": 0.35  } ]
+  },
+  { "id": 7, "role": "body", "text": "Mubosher uning yonida o'tirdi:", "cam": [  1.12,  1.12,  0.47,  0.48,  0.554,  0.46 ], "fx": []
+  },
+  { "id": 8, "role": "body", "text": "«Qo'rqma. Men shu yerdaman.»", "cam": [  1.0,  1.15,  0.5,  0.5,  0.565,  0.431 ], "fx": []
+  },
+  { "id": 9, "role": "body", "cam": [  1.0,  1.1,  0.5,  0.5,  0.53,  0.47 ], "fx": [  {   "t": "wave",   "amp": 7  },  {   "t": "bubbles",   "c": [    0.53,    0.47   ],   "n": 22  },  {   "t": "flash",   "dur": 0.2,   "col": [    150,    160,    172   ]  } ], "sfx": [  {   "k": "plunge",   "at": 0,   "db": -12  } ]
+  },
+  { "id": 10, "role": "body", "cam": [  1.0,  1.1,  0.5,  0.5,  0.5,  0.55 ], "fx": [  {   "t": "fibres",   "n": 34  } ], "sfx": [  {   "k": "wind",   "db": -24  } ]
+  },
+  { "id": 11, "role": "re_hook", "text": "Teskari dunyoda Yetti avval Feruzaning ko'zoynagini ko'rdi.", "cam": [  1.0,  1.15,  0.5,  0.5,  0.47,  0.569 ], "fx": [  {   "t": "fibres",   "n": 34,   "settle": [    [     0.36,     0.655    ],    [     0.55,     0.668    ],    [     0.42,     0.69    ]   ]  } ], "sfx": [  {   "k": "drone",   "db": -24  } ]
+  },
+  { "id": 12, "role": "re_hook", "text": "Feruza endi qaytmasdi.", "cam": [  1.0,  1.08,  0.5,  0.5,  0.5,  0.46 ], "fx": [  {   "t": "fibres",   "n": 34  },  {   "t": "shake",   "amp": 1.2,   "hz": 9  } ], "sfx": [  {   "k": "drone",   "db": -24  } ]
+  },
+  { "id": 13, "role": "payoff", "text": "Keyin u kichik chaylani topdi.", "cam": [  1.0,  1.15,  0.5,  0.5,  0.565,  0.47 ], "fx": [  {   "t": "fibres",   "n": 34  } ]
+  },
+  { "id": 14, "role": "payoff", "text": "Ichida Sardor qaltirab o'tirardi.", "cam": [  1.0,  1.1,  0.5,  0.5,  0.455,  0.5 ], "fx": [  {   "t": "fibres",   "n": 34  },  {   "t": "gain",   "mask": "bright",   "amp": 0.12,   "mode": "flicker"  },  {   "t": "shake",   "amp": 0.7,   "hz": 11  } ]
+  },
+  { "id": 15, "role": "body", "text": "Yetti dedi: «Onang kelyapti. Chida.»", "cam": [  1.0,  1.08,  0.5,  0.5,  0.5,  0.52 ], "fx": [  {   "t": "fibres",   "n": 34  } ]
+  },
+  { "id": 16, "role": "body", "text": "Sardor pichirladi: «Tezroq. U qaytib keladi.»", "cam": [  1.0,  1.12,  0.5,  0.5,  0.447,  0.443 ], "fx": [  {   "t": "fibres",   "n": 34  },  {   "t": "redpulse",   "word": "qaytib",   "at": [    1.05,    0.42   ]  } ], "sfx": [  {   "k": "growl",   "at": "qaytib",   "db": -16  } ]
+  },
+  { "id": 17, "role": "body", "text": "Sardorni olib chiqish uchun", "cam": [  1.15,  1.15,  0.435,  0.52,  0.565,  0.52 ], "fx": [  {   "t": "gain",   "mask": "bright",   "box": [    0.0,    0.52,    0.45,    0.72   ],   "amp": 0.18,   "mode": "flicker"  } ]
+  },
+  { "id": 18, "role": "body", "text": "Zulfiya opa va Baxtiyor aka bazaga borishdi", "cam": [  1.0,  1.1,  0.5,  0.5,  0.545,  0.549 ], "fx": [  {   "t": "gain",   "mask": "bright",   "box": [    0.2,    0.08,    0.98,    0.76   ],   "amp": 0.22,   "mode": "ramp"  } ]
+  },
+  { "id": 19, "role": "body", "text": "va qo'lga tushishdi.", "cam": [  1.0,  1.1,  0.5,  0.5,  0.45,  0.48 ], "fx": [  {   "t": "sway",   "c": [    0.5,    0.42   ],   "amp": 0.035  } ], "sfx": [  {   "k": "clunk",   "at": "tushishdi.",   "db": -13  } ]
+  },
+  { "id": 20, "role": "body", "text": "Doktor Salimov so'radi: «Qiz qayerda?»", "cam": [  1.0,  1.12,  0.5,  0.5,  0.485,  0.45 ], "fx": []
+  },
+  { "id": 21, "role": "twist", "text": "Baxtiyor aka bir soniya jim turdi va aytdi:", "cam": [  1.0,  1.05,  0.5,  0.5,  0.52,  0.475 ], "fx": [], "sfx": [  {   "k": "tick",   "db": -21  } ]
+  },
+  { "id": 22, "role": "twist", "text": "«Maktabda.»", "cam": [  1.0,  1.15,  0.5,  0.5,  0.5,  0.45 ], "fx": []
+  },
+  { "id": 23, "role": "body", "text": "Evaziga ularni Teskari dunyoga qo'yib yuborishdi.", "cam": [  1.0,  1.12,  0.5,  0.5,  0.55,  0.45 ], "fx": [  {   "t": "gain",   "mask": "red",   "box": [    0.35,    0.0,    0.75,    0.7   ],   "amp": 0.3,   "mode": "pulse"  },  {   "t": "fibres",   "n": 26,   "src": [    0.55,    0.33   ]  } ]
+  },
+  { "id": 24, "role": "body", "text": "Maktabga esa qora «Volga»lar yo'l oldi.", "cam": [  1.12,  1.2,  0.554,  0.554,  0.47,  0.47 ], "fx": [  {   "t": "flares",   "pts": [    [     0.757,     0.617,     0    ],    [     0.955,     0.611,     0    ],    [     0.568,     0.548,     0    ],    [     0.62,     0.545,     1    ]   ]  } ], "sfx": [  {   "k": "engines",   "db": -17  } ]
+  },
+  { "id": 25, "role": "cta", "text": "Baxtiyor aka to'g'ri qildimi? Izohda yozing.", "cam": [  1.0,  1.08,  0.5,  0.5,  0.463,  0.459 ], "fx": [  {   "t": "band",   "at": [    0.05,    0.55   ],   "dur": 1.4  },  {   "t": "bubble",   "word": "Izohda"  } ], "sfx": [  {   "k": "engines",   "db": -26  } ]
+  },
+  { "id": 26, "role": "teaser", "text": "Keyingi qismda: maktabda chiroqlar o'chadi.", "on_screen_text": "Keyingi qismda:", "cam": [  1.0,  1.15,  0.5,  0.5,  0.5,  0.48 ], "fx": [  {   "t": "steps",   "words": [    "maktabda",    "chiroqlar",    "o'chadi."   ],   "levels": [    0.72,    0.5,    0.3   ]  } ], "sfx": [  {   "k": "lamp",   "at": "maktabda",   "db": -20  },  {   "k": "lamp",   "at": "chiroqlar",   "db": -20  },  {   "k": "lamp",   "at": "o'chadi.",   "db": -20  } ]
+  },
+  { "id": 27, "role": "cta", "text": "Davomi bor — obuna bo'ling.", "on_screen_text": "Davomi bor", "cam": [  1.0,  1.06,  0.5,  0.5,  0.5,  0.46 ], "fx": [  {   "t": "redfade",   "word": "Davomi"  } ], "sfx": [  {   "k": "click",   "at": "Davomi",   "db": -12  } ], "text_at": "Davomi"
+  }
+ ],
+ "timing_overrides": [[8, 1, 15.14], [8, 2, 15.3], [8, 3, 15.47]],
+ "silent_gap": {
+  "after": 8,
+  "before": 11,
+  "scenes": [ 9, 10 ],
+  "split": 0.45,
+  "min": 2.4,
+  "target": 2.6
+ },
+ "layout": {
+  "sub_y": 0.72,
+  "top_y": 0.19,
+  "sub_size": 88,
+  "top_size": 104
+ }
+}
