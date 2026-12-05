@@ -1,0 +1,1105 @@
+{
+ "duration": 55.9333,
+ "gaps": [
+  {
+   "word": 14,
+   "scenes": [
+    5,
+    6
+   ],
+   "len": 3.0,
+   "t0": 6.3
+  },
+  {
+   "word": 47,
+   "scenes": [
+    15,
+    16
+   ],
+   "len": 3.4,
+   "t0": 24.98
+  }
+ ],
+ "scenes": [
+  {
+   "id": 1,
+   "t0": 0.0
+  },
+  {
+   "id": 2,
+   "t0": 1.465
+  },
+  {
+   "id": 3,
+   "t0": 3.04
+  },
+  {
+   "id": 4,
+   "t0": 5.29
+  },
+  {
+   "id": 5,
+   "t0": 6.3
+  },
+  {
+   "id": 6,
+   "t0": 7.7
+  },
+  {
+   "id": 7,
+   "t0": 9.3
+  },
+  {
+   "id": 8,
+   "t0": 11.535
+  },
+  {
+   "id": 9,
+   "t0": 13.205
+  },
+  {
+   "id": 10,
+   "t0": 14.78
+  },
+  {
+   "id": 11,
+   "t0": 16.62
+  },
+  {
+   "id": 12,
+   "t0": 18.765
+  },
+  {
+   "id": 13,
+   "t0": 20.995
+  },
+  {
+   "id": 14,
+   "t0": 24.11
+  },
+  {
+   "id": 15,
+   "t0": 24.98
+  },
+  {
+   "id": 16,
+   "t0": 26.38
+  },
+  {
+   "id": 17,
+   "t0": 28.38
+  },
+  {
+   "id": 18,
+   "t0": 30.83
+  },
+  {
+   "id": 19,
+   "t0": 31.885
+  },
+  {
+   "id": 20,
+   "t0": 35.28
+  },
+  {
+   "id": 21,
+   "t0": 36.555
+  },
+  {
+   "id": 22,
+   "t0": 38.93
+  },
+  {
+   "id": 23,
+   "t0": 41.335
+  },
+  {
+   "id": 24,
+   "t0": 43.595
+  },
+  {
+   "id": 25,
+   "t0": 44.545
+  },
+  {
+   "id": 26,
+   "t0": 45.94
+  },
+  {
+   "id": 27,
+   "t0": 48.75
+  },
+  {
+   "id": 28,
+   "t0": 49.845
+  },
+  {
+   "id": 29,
+   "t0": 50.74
+  },
+  {
+   "id": 30,
+   "t0": 52.205
+  },
+  {
+   "id": 31,
+   "t0": 54.01
+  }
+ ],
+ "words": [
+  {
+   "scene": 1,
+   "text": "Dev",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 0.0,
+   "end": 0.334
+  },
+  {
+   "scene": 1,
+   "text": "sinfga",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 0.334,
+   "end": 0.735
+  },
+  {
+   "scene": 1,
+   "text": "kirdi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 0.735,
+   "end": 1.16
+  },
+  {
+   "scene": 2,
+   "text": "Qochadigan",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 1.465,
+   "end": 2.185
+  },
+  {
+   "scene": 2,
+   "text": "joy",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 2.185,
+   "end": 2.34
+  },
+  {
+   "scene": 2,
+   "text": "qolmadi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 2.34,
+   "end": 2.7
+  },
+  {
+   "scene": 3,
+   "text": "Bir",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 3.04,
+   "end": 3.435
+  },
+  {
+   "scene": 3,
+   "text": "soat",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 3.435,
+   "end": 3.659
+  },
+  {
+   "scene": 3,
+   "text": "oldin",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 3.659,
+   "end": 4.037
+  },
+  {
+   "scene": 3,
+   "text": "maktabga",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 4.037,
+   "end": 4.484
+  },
+  {
+   "scene": 3,
+   "text": "bazaning",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 4.484,
+   "end": 4.862
+  },
+  {
+   "scene": 3,
+   "text": "odamlari",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 4.862,
+   "end": 5.24
+  },
+  {
+   "scene": 4,
+   "text": "bostirib",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 5.29,
+   "end": 5.753
+  },
+  {
+   "scene": 4,
+   "text": "kirgan",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 5.753,
+   "end": 6.005
+  },
+  {
+   "scene": 4,
+   "text": "edi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 6.005,
+   "end": 6.3
+  },
+  {
+   "scene": 7,
+   "text": "Yetti",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 9.3,
+   "end": 9.893
+  },
+  {
+   "scene": 7,
+   "text": "hammasini",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 9.893,
+   "end": 10.469
+  },
+  {
+   "scene": 7,
+   "text": "bir",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 10.469,
+   "end": 10.649
+  },
+  {
+   "scene": 7,
+   "text": "o'zi",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 10.649,
+   "end": 10.828
+  },
+  {
+   "scene": 7,
+   "text": "to'xtatdi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 10.828,
+   "end": 11.17
+  },
+  {
+   "scene": 8,
+   "text": "Lekin",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 11.535,
+   "end": 11.925
+  },
+  {
+   "scene": 8,
+   "text": "kuchi",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 12.0,
+   "end": 12.36
+  },
+  {
+   "scene": 8,
+   "text": "tugab",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 12.36,
+   "end": 12.435
+  },
+  {
+   "scene": 8,
+   "text": "qoldi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 12.505,
+   "end": 12.805
+  },
+  {
+   "scene": 9,
+   "text": "Shunda",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 13.205,
+   "end": 13.64
+  },
+  {
+   "scene": 9,
+   "text": "Dev",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 13.74,
+   "end": 14.207
+  },
+  {
+   "scene": 9,
+   "text": "keldi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 14.207,
+   "end": 14.44
+  },
+  {
+   "scene": 10,
+   "text": "Botir",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 14.78,
+   "end": 15.144
+  },
+  {
+   "scene": 10,
+   "text": "rogatkadan",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 15.144,
+   "end": 15.629
+  },
+  {
+   "scene": 10,
+   "text": "tosh",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 15.629,
+   "end": 15.952
+  },
+  {
+   "scene": 10,
+   "text": "otdi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 15.952,
+   "end": 16.275
+  },
+  {
+   "scene": 11,
+   "text": "Dev",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 16.62,
+   "end": 16.905
+  },
+  {
+   "scene": 11,
+   "text": "qayrilib",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 17.005,
+   "end": 17.633
+  },
+  {
+   "scene": 11,
+   "text": "ham",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 17.633,
+   "end": 17.756
+  },
+  {
+   "scene": 11,
+   "text": "qaramadi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 17.756,
+   "end": 18.105
+  },
+  {
+   "scene": 12,
+   "text": "Mana",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 18.765,
+   "end": 19.264
+  },
+  {
+   "scene": 12,
+   "text": "shu",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 19.264,
+   "end": 19.447
+  },
+  {
+   "scene": 12,
+   "text": "soniyada",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 19.447,
+   "end": 19.746
+  },
+  {
+   "scene": 12,
+   "text": "hammasi",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 19.746,
+   "end": 20.211
+  },
+  {
+   "scene": 12,
+   "text": "o'zgardi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 20.211,
+   "end": 20.66
+  },
+  {
+   "scene": 13,
+   "text": "Yetti",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 20.995,
+   "end": 21.53
+  },
+  {
+   "scene": 13,
+   "text": "o'rnidan",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 21.53,
+   "end": 22.12
+  },
+  {
+   "scene": 13,
+   "text": "turdi",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 22.12,
+   "end": 22.452
+  },
+  {
+   "scene": 13,
+   "text": "va",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 22.452,
+   "end": 22.839
+  },
+  {
+   "scene": 13,
+   "text": "Mubosherga",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 22.839,
+   "end": 23.503
+  },
+  {
+   "scene": 13,
+   "text": "qaradi:",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 23.503,
+   "end": 23.78
+  },
+  {
+   "scene": 14,
+   "text": "«Xayr,",
+   "first": true,
+   "quote": true,
+   "brk": false,
+   "start": 24.11,
+   "end": 24.415
+  },
+  {
+   "scene": 14,
+   "text": "Mubosher.»",
+   "first": false,
+   "quote": true,
+   "brk": false,
+   "start": 24.415,
+   "end": 24.98
+  },
+  {
+   "scene": 17,
+   "text": "Mubosher",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 28.38,
+   "end": 29.057
+  },
+  {
+   "scene": 17,
+   "text": "bo'm-bo'sh",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 29.057,
+   "end": 29.698
+  },
+  {
+   "scene": 17,
+   "text": "joyga",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 29.698,
+   "end": 29.918
+  },
+  {
+   "scene": 17,
+   "text": "qarab",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 29.918,
+   "end": 30.229
+  },
+  {
+   "scene": 17,
+   "text": "qichqirdi:",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 30.229,
+   "end": 30.595
+  },
+  {
+   "scene": 18,
+   "text": "«Yetti!»",
+   "first": true,
+   "quote": true,
+   "brk": false,
+   "start": 30.83,
+   "end": 31.56
+  },
+  {
+   "scene": 19,
+   "text": "Shu",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 31.885,
+   "end": 32.1
+  },
+  {
+   "scene": 19,
+   "text": "payt",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 32.1,
+   "end": 32.531
+  },
+  {
+   "scene": 19,
+   "text": "Teskari",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 32.531,
+   "end": 33.066
+  },
+  {
+   "scene": 19,
+   "text": "dunyoda",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 33.066,
+   "end": 33.398
+  },
+  {
+   "scene": 19,
+   "text": "Zulfiya",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 33.398,
+   "end": 33.988
+  },
+  {
+   "scene": 19,
+   "text": "opa",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 33.988,
+   "end": 34.154
+  },
+  {
+   "scene": 19,
+   "text": "va",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 34.154,
+   "end": 34.431
+  },
+  {
+   "scene": 19,
+   "text": "Baxtiyor",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 34.431,
+   "end": 34.874
+  },
+  {
+   "scene": 19,
+   "text": "aka",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 34.874,
+   "end": 35.04
+  },
+  {
+   "scene": 20,
+   "text": "Sardorni",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 35.28,
+   "end": 35.849
+  },
+  {
+   "scene": 20,
+   "text": "topishdi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 35.849,
+   "end": 36.245
+  },
+  {
+   "scene": 21,
+   "text": "Zulfiya",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 36.555,
+   "end": 37.062
+  },
+  {
+   "scene": 21,
+   "text": "opa",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 37.062,
+   "end": 37.181
+  },
+  {
+   "scene": 21,
+   "text": "yalindi:",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 37.181,
+   "end": 37.57
+  },
+  {
+   "scene": 21,
+   "text": "«Nafas",
+   "first": false,
+   "quote": true,
+   "brk": false,
+   "start": 37.855,
+   "end": 38.129
+  },
+  {
+   "scene": 21,
+   "text": "ol,",
+   "first": false,
+   "quote": true,
+   "brk": false,
+   "start": 38.129,
+   "end": 38.231
+  },
+  {
+   "scene": 21,
+   "text": "bolam!»",
+   "first": false,
+   "quote": true,
+   "brk": false,
+   "start": 38.42,
+   "end": 38.66
+  },
+  {
+   "scene": 22,
+   "text": "Sardor",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 38.93,
+   "end": 39.395
+  },
+  {
+   "scene": 22,
+   "text": "ko'zini",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 39.465,
+   "end": 39.874
+  },
+  {
+   "scene": 22,
+   "text": "ochdi:",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 39.874,
+   "end": 40.17
+  },
+  {
+   "scene": 22,
+   "text": "«Oyi...»",
+   "first": false,
+   "quote": true,
+   "brk": false,
+   "start": 40.465,
+   "end": 41.0
+  },
+  {
+   "scene": 23,
+   "text": "Yangi",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 41.335,
+   "end": 41.773
+  },
+  {
+   "scene": 23,
+   "text": "yil",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 41.773,
+   "end": 42.046
+  },
+  {
+   "scene": 23,
+   "text": "kechasi",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 42.046,
+   "end": 42.265
+  },
+  {
+   "scene": 23,
+   "text": "Sardor",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 42.265,
+   "end": 42.885
+  },
+  {
+   "scene": 23,
+   "text": "yo'taldi",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 42.885,
+   "end": 43.395
+  },
+  {
+   "scene": 24,
+   "text": "va",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 43.595,
+   "end": 43.873
+  },
+  {
+   "scene": 24,
+   "text": "bir",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 43.873,
+   "end": 44.1
+  },
+  {
+   "scene": 24,
+   "text": "soniya",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 44.1,
+   "end": 44.465
+  },
+  {
+   "scene": 25,
+   "text": "Teskari",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 44.545,
+   "end": 45.029
+  },
+  {
+   "scene": 25,
+   "text": "dunyoni",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 45.029,
+   "end": 45.369
+  },
+  {
+   "scene": 25,
+   "text": "ko'rdi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 45.369,
+   "end": 45.71
+  },
+  {
+   "scene": 26,
+   "text": "Baxtiyor",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 45.94,
+   "end": 46.438
+  },
+  {
+   "scene": 26,
+   "text": "aka",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 46.438,
+   "end": 46.625
+  },
+  {
+   "scene": 26,
+   "text": "esa",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 46.625,
+   "end": 46.885
+  },
+  {
+   "scene": 26,
+   "text": "o'rmonga",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 47.02,
+   "end": 47.545
+  },
+  {
+   "scene": 26,
+   "text": "vafli",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 47.545,
+   "end": 48.014
+  },
+  {
+   "scene": 26,
+   "text": "qoldirdi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 48.014,
+   "end": 48.445
+  },
+  {
+   "scene": 27,
+   "text": "Vafli",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 48.75,
+   "end": 49.136
+  },
+  {
+   "scene": 27,
+   "text": "kim",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 49.136,
+   "end": 49.297
+  },
+  {
+   "scene": 27,
+   "text": "uchun?",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 49.297,
+   "end": 49.57
+  },
+  {
+   "scene": 28,
+   "text": "Izohda",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 49.845,
+   "end": 50.28
+  },
+  {
+   "scene": 28,
+   "text": "yozing.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 50.28,
+   "end": 50.505
+  },
+  {
+   "scene": 29,
+   "text": "Birinchi",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 50.74,
+   "end": 51.148
+  },
+  {
+   "scene": 29,
+   "text": "fasl",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 51.148,
+   "end": 51.42
+  },
+  {
+   "scene": 29,
+   "text": "tugadi.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 51.56,
+   "end": 51.925
+  },
+  {
+   "scene": 30,
+   "text": "«Yetti...",
+   "first": true,
+   "quote": true,
+   "brk": false,
+   "start": 52.205,
+   "end": 52.645
+  },
+  {
+   "scene": 30,
+   "text": "eshityapsanmi?»",
+   "first": false,
+   "quote": true,
+   "brk": false,
+   "start": 52.955,
+   "end": 53.68
+  },
+  {
+   "scene": 31,
+   "text": "Davomi",
+   "first": true,
+   "quote": false,
+   "brk": false,
+   "start": 54.01,
+   "end": 54.566
+  },
+  {
+   "scene": 31,
+   "text": "bor",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 54.566,
+   "end": 54.675
+  },
+  {
+   "scene": 31,
+   "text": "obuna",
+   "first": false,
+   "quote": false,
+   "brk": true,
+   "start": 54.965,
+   "end": 55.399
+  },
+  {
+   "scene": 31,
+   "text": "bo'ling.",
+   "first": false,
+   "quote": false,
+   "brk": false,
+   "start": 55.399,
+   "end": 55.585
+  }
+ ]
+}
