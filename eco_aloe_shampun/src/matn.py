@@ -4,7 +4,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 USLUB = {
  1: dict(font="Nunito.ttf",      size=(103, 96), fill=(255, 247, 232), urgu=(255, 247, 232), chet=0,  chet_rang=None,         qiya=0,  anim="pop"),
- 2: dict(font="LilitaOne.ttf",   size=(116, 104), fill=(255, 255, 255), urgu=(255, 255, 255), chet=11, chet_rang=(27, 58, 30), qiya=-3, anim="prujina"),
+ 2: dict(font="Fredoka.ttf",     size=(114, 114), fill=(255, 255, 255), urgu=(255, 255, 255), chet=11, chet_rang=(27, 58, 30), qiya=-3, anim="prujina"),
  3: dict(font="InterDisplay-Black.otf", size=(100, 88), fill=(255, 255, 255), urgu=(255, 207, 77), chet=0, chet_rang=None,     qiya=0,  anim="surilish"),
 }
 
@@ -43,7 +43,7 @@ class Matn:
         a, S = s.u["anim"], s.S; ms, dy, al, bur = 1., 0., 1., 0.
         e = lambda p: 1 - (1 - p) ** 3
         if s.birinchi:                    # birinchi kadrdayoq to'liq turadi, faqat yengil "o'tirish" harakati
-            p = np.clip((t - s.bosh) / .45, 0, 1); ms = 1 + .07 * (1 - e(p)) if a != "surilish" else 1; dy = -14 * S * (1 - e(p)) if a == "surilish" else 0
+            p = np.clip((t - s.bosh) / .45, 0, 1); ms = 1 + .045 * (1 - e(p)) if a != "surilish" else 1; dy = -14 * S * (1 - e(p)) if a == "surilish" else 0
         else:
             p = (t - s.bosh - (k * .07 if a != "surilish" else qi * .11)) / (.30 if a == "pop" else .55 if a == "prujina" else .34)
             if p <= 0: return 0, 0, 0, 0
