@@ -321,6 +321,8 @@ def yig(ro, f, B, N, klip_ovoz, hisobot=print):
     W = shamol(N / FPS + 3)[:len(M)]; w = np.full(len(W), db(-31)); w[int(f(4, 46) * SR / FPS):int(f(5, 28) * SR / FPS)] = db(-25); w[int(B[8] * SR / FPS):int(B[9] * SR / FPS)] = 0; w[int(f(9, 80) * SR / FPS):int(B[10] * SR / FPS)] = db(-28); W = W * uniform_filter1d(w, 2400)[:, None]
     V = klip_ovoz * db(ro["klip_tovushi"]["dB"]); V = np.r_[V, np.zeros((len(M) - len(V), 2))]
     i, j = int(B[8] * SR / FPS), int(B[9] * SR / FPS); V[i:j] = filtr(V[i:j], None, 400)
+    # klipning o'z taqillashlari mening effektim bilan qo'shaloq eshitilmasin: cho'qqilari -36 dB dan oshmaydi
+    ch = -minimum_filter1d(-np.abs(V).max(1), 720); V *= uniform_filter1d(minimum_filter1d(np.minimum(1, db(-36) / (ch + 1e-9)), 960), 480)[:, None]
     yol = dict(effekt=S.y, musiqa=M, naushnik=H.y, sizish=L.y, shamol=W, klip=V); X = sum(yol.values())[:n]; X = filtr(X, 32, None)
     e = np.ones(n); m = int(.035 * SR); e[-m:] = np.cos(np.linspace(0, np.pi / 2, m)); e[:48] = np.linspace(0, 1, 48); X *= e[:, None]
     g = 0.
