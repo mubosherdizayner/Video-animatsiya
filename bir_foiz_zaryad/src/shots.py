@@ -21,6 +21,7 @@ def lid(o,c):                                     # c: 0 open .. 1 closed
     for s in('Left','Right'):o[s+'UpperLidClosed']=o.get(s+'UpperLidClosed',0)+c;o[s+'LowerLidUp']=o.get(s+'LowerLidUp',0)+.35*c
     return o
 def blink(f,*at):return max([max(0,1-abs(f-a)/2.6) for a in at]+[0])
+look=lambda p:np.array([p[0],-.78,.43])   # softened downward gaze so the irises stay visible
 EYE0=(ch.eyC[0]+ch.eyC[1])/2
 HOLD={1:((.05,.20,.30),0),2:((-.10,.0,.0),.10),3:((-.08,.02,.0),.02),4:((-.04,.06,.05),-.05),5:((.02,.12,.12),-.12)}
 OPN={1:((-.25,-.1,-.05),0),2:(-.04,.20),3:(-.08,.03),4:(-.05,-.14),5:(0,-.30)}
@@ -52,7 +53,7 @@ class Film:
         hf=dict(HOLD);hf[1]=((.10+th,.25+th,.35),0)
         rh=dict(M=handM('R',(.62,-.42,.10),(-.1,-.35,.95)),p=(-.165,-.44,TT+.045),pole=(-1,.2,-.4),fing={1:(.2,0),2:(.3,.05),3:(.35,0),4:(.4,-.03),5:(.45,-.08)})
         fc=face(smile=.75+.1*np.sin(f*.12),CheekUp=.35,inner=.25);fc=lid(fc,.12+.88*blink(i,15))
-        F.b.set(gaze=p+M[:,1]*.03*np.sin(f*.5),face=fc,hands={'L':lhand(p,M,hf),'R':rh},rot={'neck01':(nod,.03,.03*np.sin(f*.09)),'head':(.10,.04*np.sin(f*.09),0)},offs=np.array([0,0,br]));F.phone(p,M);F.noplug()
+        F.b.set(gaze=look(p)+np.array([0,0,.03*np.sin(f*.5)]),face=fc,hands={'L':lhand(p,M,hf),'R':rh},rot={'neck01':(nod,.03,.03*np.sin(f*.09)),'head':(.10,.04*np.sin(f*.09),0)},offs=np.array([0,0,br]));F.phone(p,M);F.noplug()
         z=ss(0,1,i/n)*.9;cam(F.sc,(-.03+.05*z,-3.05+.42*z,.80-.03*z),(.05,0,.64-.03*z),65,0,4.,2.95-.42*z)
         R=F.R;R.cat and R.cat.dark(0.,blink(i,26))
     # ------------------------------------------------ 2: his view of the phone, 1%
@@ -71,7 +72,7 @@ class Film:
     def S3(F,i,t,n,f):
         k=spring(t,.10,3.4,7.);p=np.array([.01,-.36,.36]);M=phoneM(p,EYE0);F.hoff=np.zeros(3);sh=.0025*np.sin(i*2.9)*ss(5,8,i)
         fc=face(smile=.7*(1-min(k*1.6,1)),UpperLidOpen=.95*k,browUp=.85*k,InnerBrowUp=.3*k,JawDrop=.38*k,LipsKiss=.35*k,CheekUp=.3*(1-k));fc=lid(fc,.25*(1-min(k,1)))
-        F.b.set(gaze=np.array([.0,-1.2,.60])*(k>.3)+p*(k<=.3) if k>.3 else p+0.,glint=1+.5*k,face=fc,warp=F.bulge(0,.30*k,.55*k),hands={'L':lhand(p,M)},rot={'neck01':(.10*(1-k),sh*4,0)},offs=np.array([sh,0,.01*k]));F.phone(p,M,'low',1.,1.6);F.noplug()
+        F.b.set(gaze=np.array([.0,-1.2,.60])if k>.3 else look(p),glint=1+.5*k,face=fc,warp=F.bulge(0,.30*k,.55*k),hands={'L':lhand(p,M)},rot={'neck01':(.10*(1-k),sh*4,0)},offs=np.array([sh,0,.01*k]));F.phone(p,M,'low',1.,1.6);F.noplug()
         z=ss(0,1,i/n);cam(F.sc,(.0,-1.24+.10*z,.70),(0,0,.695+.03*k),62,0,3.5,1.02-.1*z)
     # ------------------------------------------------ 4: rubber arm across the room
     def S4(F,i,t,n,f):
@@ -107,17 +108,17 @@ class Film:
         p=np.array([.01,-.33,.335+.004*np.sin(f*.2)]);M=phoneM(p,EYE0);t0=p+M@np.array([0,-.0965,0]);q=np.linspace(0,1,40)[:,None];tail=t0-M[:,1]*.03;F.plug(t0,M,(1-q)**3*tail+3*q*(1-q)**2*(tail-M[:,1]*.09)+3*q*q*(1-q)*np.array([-.10,-.50,TT+.02])+q**3*np.array([-.20,-1.0,TT+.012]));rh=dict(M=handM('R',M@np.array([-.46,.88,.02]),M@np.array([-.05,0,-1.])),p=p+M@np.array([.056,-.108,-.044]),pole=(-.8,.15,-1),fing=HOLD);return p,M,{'L':lhand(p,M),'R':rh}
     # ------------------------------------------------ 6: bliss
     def S6(F,i,t,n,f):
-        p,M,h=F.held(f);k=ss(0,7,i);s=.05*np.sin(i*.42);F.b.set(gaze=p,glint=1,face=lid(face(smile=.55+.45*k,JawDrop=.17*k,CheekUp=.45*k,inner=.75*k,browUp=.35*k),.25+.80*ss(3,8,i)),hands=h,rot={'neck01':(-.10*k,s,0),'head':(-.10*k,s*1.2,0)},offs=np.array([0,0,.012*k]));F.phone(p,M,'chg',1.,.4)
+        p,M,h=F.held(f);k=ss(0,7,i);s=.05*np.sin(i*.42);F.b.set(gaze=look(p),glint=1,face=lid(face(smile=.55+.45*k,JawDrop=.17*k,CheekUp=.45*k,inner=.75*k,browUp=.35*k),.25+.80*ss(3,8,i)),hands=h,rot={'neck01':(-.10*k,s,0),'head':(-.10*k,s*1.2,0)},offs=np.array([0,0,.012*k]));F.phone(p,M,'chg',1.,.4)
         z=ss(0,1,i/n);cam(F.sc,(.0,-1.66+.12*z,.66),(0,0,.585),58,0,3.5,1.42-.12*z)
     # ------------------------------------------------ 7: lights out
     def S7(F,i,t,n,f):
         p,M,h=F.held(f);fl={8:.25,9:.9,10:.12,11:.0};k=1. if i<8 else fl.get(i,0.);off=i>=17;R=F.R;d=ss(12,22,i);b=blink(i,15.5,23)
         up=1-d;fc=face(smile=1.0*(1-d),JawDrop=.17*(1-d),CheekUp=.45*(1-d),inner=.7,browUp=.3+.3*d,UpperLidOpen=.5*d,sad=.3*d);cl=max(.95*(1-ss(9,12,i)),b);tr=ss(17,24,i)
-        F.b.set(gaze=np.array([0,-3.,.75]) if i>=17 else p,face=lid(fc,cl),hands=h,rot={'neck01':(-.08*(1-tr)+.12*tr*0,0,0),'head':(-.08*(1-tr),0,0)});F.phone(p,M,'off' if off else 'chg',1. if i<14 else float(np.interp(i,[14,15,16,17],[1,.35,.9,.15])),.4);R.light(k,1-k if i<11 else 1.);R.cat and i>=10 and R.cat.dark(1.,blink(i,20.5))
-        F.exp=.80*ss(10,22,i);z=ss(0,1,i/n);cam(F.sc,(.0,-2.75+.12*z,.77),(.05,0,.635),58,0,4.,2.65-.12*z)
+        F.b.set(gaze=np.array([0,-3.,.75]) if i>=17 else look(p),face=lid(fc,cl),hands=h,rot={'neck01':(-.08*(1-tr)+.12*tr*0,0,0),'head':(-.08*(1-tr),0,0)});F.phone(p,M,'off' if off else 'chg',1. if i<14 else float(np.interp(i,[14,15,16,17],[1,.35,.9,.15])),.4);R.light(k,1-k if i<11 else 1.);R.cat and i>=10 and R.cat.dark(1.,blink(i,20.5))
+        F.exp=1.10*ss(10,22,i);z=ss(0,1,i/n);cam(F.sc,(.0,-2.75+.12*z,.77),(.05,0,.635),58,0,4.,2.65-.12*z)
     # ------------------------------------------------ 8: the scream
     def S8(F,i,t,n,f):
-        p,M,h=F.held(f);R=F.R;R.light(0.,1.);R.mfill.data.energy=16;F.exp=.95;a=ss(0,8,i)*(1-ss(9,12,i));k=spring(t,10/24,3.,6.5);k=max(k,0);sh=(np.sin(i*2.7)*.007*min(k,1),np.sin(i*3.3+1)*.005*min(k,1))
+        p,M,h=F.held(f);R=F.R;R.light(0.,1.);R.mfill.data.energy=16;F.exp=1.10;a=ss(0,8,i)*(1-ss(9,12,i));k=spring(t,10/24,3.,6.5);k=max(k,0);sh=(np.sin(i*2.7)*.013*min(k,1),np.sin(i*3.3+1)*.009*min(k,1))
         fc=face(InnerBrowUp=1.*min(k+.5,1),inner=.6,sad=.9*a,bulge=.34*k,mwide=.24*k,JawDrop=.78*k,JawDropStretched=.50*k,UpperLidOpen=.3+.6*k,browUp=.25*k,CheekUp=.05*k,UpperLipUp=.6*k,NoseWrinkler=.15*k);fc=lid(fc,.2*a)
         mz=ch.HD[ID['oris05']][2]
         off=dict(p=p);dp=np.array([0,.0,-.10])*min(k,1);hands={s:dict(v,p=v['p']+dp) for s,v in h.items()};F.b.set(gaze=np.array([0,-3,.8]),glint=1.2,eyescale=1+.34*k,face=fc,hands=hands,tr={b:(0,-.055*k,.040*k) for b in('neck02','neck03','head')},scl={'head':1+.42*k,'neck03':1+.05*k},rot={'neck01':(.10*a-.22*k,sh[0]*4,0),'head':(-.12*k,0,sh[0]*3)},offs=np.array([sh[0],0,sh[1]-.012*a]));F.phone(p+dp,M,'off');F.pl.o.hide_render=False
