@@ -282,7 +282,7 @@ def lufs(y):
     z = lfilter(b2, a2, lfilter(b1, a1, y, axis=0), axis=0) ** 2; w, h = int(.4 * SR), int(.1 * SR); c = np.r_[np.zeros((1, 2)), np.cumsum(z, 0)]; e = np.array([(c[i + w] - c[i]).sum() / w for i in range(0, len(z) - w, h)])
     L = -.691 + 10 * np.log10(e + 1e-12); g = e[L > -70]; g = e[L > -.691 + 10 * np.log10(g.mean()) - 10]; return -.691 + 10 * np.log10(g.mean()), L
 
-def limiter(y, tepa=-1.6, yum=-4.5):
+def limiter(y, tepa=-1.8, yum=-4.5):
     """Zarbalarni yumshoq yig'ish (4x, yum dBFS dan yuqorisi) + oldindan ko'ruvchi true-peak limiter."""
     u = resample_poly(y, 4, 1, axis=0); a, th, c = np.abs(u), db(yum), db(1.5); u = np.where(a > th, np.sign(u) * (th + (c - th) * np.tanh((a - th) / (c - th))), u); y = resample_poly(u, 1, 4, axis=0)[:len(y)]
     b = 16; n = len(y) // b; p = np.abs(resample_poly(y, 4, 1, axis=0)).max(1)[:n * b * 4].reshape(n, -1).max(1); o = 1 - minimum_filter1d(np.minimum(1, db(tepa) / np.maximum(p, 1e-9)), 25); r = np.exp(-b / (.09 * SR)); v = 0.

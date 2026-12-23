@@ -6,7 +6,7 @@ import sys, json, hashlib, subprocess, time, wave
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor, as_completed
 import numpy as np, cv2
-sys.path.insert(0, str(Path(__file__).parent)); from matn import Matn
+sys.path.insert(0, str(Path(__file__).parent)); from matn import Matn; import tozalash
 
 SHU = Path(__file__).parent; RO = json.loads((SHU / "royxat.json").read_text()); FPS = 24
 SAH = {k["n"]: k for k in RO["kesim"]}; UZ = {n: sum(b - a + 1 for a, b in k["qism"]) for n, k in SAH.items()}
@@ -42,10 +42,10 @@ def tozala(F, kadr, p):
 
 def sahna(n, klip, shrift, chiq, en):
     """Bitta sahna -> bitta segment."""
-    k = SAH[n]; boy = en * 16 // 9; S = en / 1080; q = json.dumps([k, RO["rang"][k["klip"]], RO["matn"], B[n], en, "v3"]) + (SHU / "matn.py").read_text()
+    k = SAH[n]; boy = en * 16 // 9; S = en / 1080; q = json.dumps([k, RO["rang"][k["klip"]], RO["matn"], B[n], en, "v3"]) + (SHU / "matn.py").read_text(); toza = tozalash.kerak(k["klip"], k["qism"]); q += (SHU / "tozalash.py").read_text() if toza else ""
     chiqish = Path(chiq) / f"seg_{en}_{n:02d}_{hashlib.md5(q.encode()).hexdigest()[:8]}.mp4"
     if chiqish.exists(): return n, chiqish, 0.
-    t0 = time.time(); F = oqi(Path(klip) / f"{k['klip']}.mp4"); L = lut(RO["rang"][k["klip"]])
+    t0 = time.time(); F = oqi(Path(klip) / f"{k['klip']}.mp4"); F = tozalash.tuzat(k["klip"], F, klip, chiq) if toza else F; L = lut(RO["rang"][k["klip"]])
     M = [Matn(m.get("uslub", RO["matn"]["uslub"]), [[tuple(w) for w in r] for r in m["qator"]], m["y"], m["bosh"], m["oxir"], shrift, S, m.get("kat", 0), birinchi=m.get("birinchi", False), tugaydi=m.get("tugaydi", True))
          for m in RO["matn"]["yozuv"] if m["bosh"] * FPS < B[n] + UZ[n] and m["oxir"] * FPS > B[n]]
     vaqtincha = chiqish.with_suffix(".tmp.mp4")
