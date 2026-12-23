@@ -1,0 +1,59 @@
+{
+  "enabledPlugins": {
+    "claude-video-vision@claude-video-vision": true,
+    "gsap-skills@gsap-skills": true,
+    "impeccable@impeccable": true,
+    "claude-mem@thedotmack": true,
+    "tiktok-video-skills@motion-skills": true,
+    "text-message-video-skills@motion-skills": true,
+    "youtube-video-skills@motion-skills": true,
+    "ecommerce-video-skills@motion-skills": true,
+    "ad-video-skills@motion-skills": true,
+    "data-animation-skills@motion-skills": true,
+    "explainer-video-skills@motion-skills": true,
+    "map-animation-skills@motion-skills": true,
+    "web-animation-skills@motion-skills": true,
+    "motion-design-skills@motion-skills": true,
+    "kinetic-typography-skills@motion-skills": true,
+    "freelance-motion-skills@motion-skills": true,
+    "webgl-animation-skills@motion-skills": true,
+    "manim-skills@motion-skills": true,
+    "generative-illustration-skills@motion-skills": true,
+    "javascript-animation-skills@motion-skills": true,
+    "lower-thirds-skills@motion-skills": true,
+    "b-roll-skills@motion-skills": true,
+    "talking-head-skills@motion-skills": true
+  },
+  "extraKnownMarketplaces": {
+    "claude-video-vision": {
+      "source": {
+        "source": "github",
+        "repo": "jordanrendric/claude-video-vision"
+      }
+    },
+    "gsap-skills": {
+      "source": {
+        "source": "github",
+        "repo": "greensock/gsap-skills"
+      }
+    },
+    "motion-skills": {
+      "source": {
+        "source": "github",
+        "repo": "iart-ai/motion-skills"
+      }
+    },
+    "thedotmack": {
+      "source": {
+        "source": "github",
+        "repo": "thedotmack/claude-mem"
+      }
+    },
+    "impeccable": {
+      "source": {
+        "source": "github",
+        "repo": "pbakaus/impeccable"
+      }
+    }
+  }
+}
